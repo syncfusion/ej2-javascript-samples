@@ -1,0 +1,19 @@
+<div class="control-section">
+    <div class="content-wrapper">
+        <div id="CustomAggregateColumn">
+        </div>
+    </div>
+</div>
+
+<div id="action-description">
+    <p>This example demonstrates how to use a custom aggregate column in the Gantt Chart to calculate Budget Utilization (%) based on the planned budget and actual cost of project tasks.</p>
+</div>
+
+<div id="description">
+    <p>The Aggregate Column feature enables users to display summarized values directly within the Gantt hierarchy. In this example, a custom aggregate is used to calculate <code>Budget Utilization (%)</code> by evaluating the relationship between the <code>Actual Cost</code> and <code>Planned Budget</code> of child tasks within each project phase.</p>
+    <p>The custom aggregate logic is defined using the <code>customAggregate</code> property within the <code>aggregates</code> configuration. This allows domain-specific calculations beyond the built-in aggregate types such as Sum, Average, Minimum, and Maximum.</p>
+    <p>The <code>showChildSummary</code> property is enabled to display aggregate results for both parent and child summary rows. As project data changes, the custom aggregate values are automatically recalculated, providing an up-to-date view of budget performance throughout the project hierarchy.</p>
+    <p>This sample also demonstrates editing support, allowing users to add, edit, or delete tasks while dynamically updating the Budget Utilization (%) summary values based on the latest project data.</p>
+    <p>More information on the Essential<sup>®</sup> JS2 Gantt Chart can be found in the <a target="_blank" href="https://ej2.syncfusion.com/javascript/documentation/gantt/es5-getting-started">Gantt Chart documentation</a>.</p>
+    <p>Looking for the full JavaScript Gantt Chart component overview, features, pricing, and documentation? Visit the <a target="_blank" href="https://www.syncfusion.com/javascript-ui-controls/js-gantt-chart">JavaScript Gantt Chart</a> page.</p>
+</div>

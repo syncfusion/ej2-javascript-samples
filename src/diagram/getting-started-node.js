@@ -96,6 +96,7 @@ function applyStyleForNodes(node, width, array, con, type) {
         { id: 'connector4', sourceID: 'deploy', targetID: 'support' },
         { id: 'connector5', sourceID: 'support', targetID: 'analysis' }
     ];
+    var diagramCreated = false;
     //Initialize the diagram
    var diagram = new ej.diagrams.Diagram({
         width: '100%', height: '645px', nodes: nodes, connectors: connections,
@@ -113,7 +114,15 @@ function applyStyleForNodes(node, width, array, con, type) {
             return { style: { strokeColor: '#024249', strokeWidth: 2 } };
         },
         snapSettings: { constraints: ej.diagrams.SnapConstraints.None },
-        created: function () { diagram.fitToPage({ mode: 'Width' }); },
+        created: function () {
+            diagramCreated = true;
+            diagram.fitToPage({ mode: 'Width' });
+        },
+        load: function () {
+            if (diagramCreated) {
+                setTimeout(function () { diagram.fitToPage(); }, 100);
+            }
+        },
 
          //Function to Enable or disable the AspectRatio if multiple nodes or connectors is selected .
         selectionChange: function (){

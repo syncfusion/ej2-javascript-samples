@@ -37,6 +37,8 @@ this.default = function () {
         allowDataCompression: true,
         allowExcelExport: true,
         allowPdfExport: true,
+        allowHtmlExport: true,
+        allowImageExport: true,
         showToolbar: true,
         gridSettings: {
             columnWidth: ej.base.Browser.isDevice ? 100 : 120,

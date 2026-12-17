@@ -47,6 +47,7 @@ this.default = function () {
         },
         allowResizing: true,
         allowUnscheduledTasks: true,
+        allowTaskCopyPaste: true,
         columns: [
             { field: 'TaskID', width: 80, visible: false },
             { field: 'TaskName', headerText: 'Job Name', width: 250, clipMode: 'EllipsisWithTooltip' },

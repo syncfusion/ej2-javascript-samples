@@ -1,0 +1,39 @@
+<div class="control-section">
+    <div class="checkpoints-aiassistview">
+        <div id="aiAssistView"></div>
+    </div>
+</div>
+
+<style>
+.checkpoints-aiassistview {
+    height: 620px;
+    width: 70vw;
+    margin: 0 auto;
+}
+
+.checkpoints-aiassistview .banner-content .e-redo:before {
+    font-size: 35px;
+}
+
+@media only screen and (max-width: 750px) {
+    .checkpoints-aiassistview {
+        width: 100%;
+    }
+}
+</style>
+
+<div id="action-description">
+    <p>This sample demonstrates checkpoints in the AI AssistView control. A restore point is recorded before each README edit, and Restore puts the document back.</p>
+</div>
+<div id="description">
+    <p>In this example, send a suggestion to edit an in-memory README. <code>addCheckpoint</code> saves the document before each change, and <code>addDiff</code> shows the edit. <code>showCheckpoints</code> keeps those restore points available. Restore raises <code>checkpointRestore</code>, which writes the saved text back. The assistant reply comes from the AI service through <code>addPromptResponse</code>.</p>
+    <p><a target="_blank" href="https://ej2.syncfusion.com/javascript/documentation/api/ai-assistview#promptrequest">promptRequest</a> handles the prompt, and <code>stopRespondingClick</code> aborts the request. <a target="_blank" href="https://ej2.syncfusion.com/javascript/documentation/api/ai-assistview#bannertemplate">bannerTemplate</a> customizes the banner, and <a target="_blank" href="https://ej2.syncfusion.com/javascript/documentation/api/ai-assistview#promptsuggestions">promptSuggestions</a> offers the README edits. <code>conversationStorage</code> set to <code>Memory</code> keeps the conversation for the session.</p>
+    <p><b>Checkpoint details</b></p>
+    <ul>
+        <li><code>showCheckpoints</code> is <code>false</code> by default. Set it to <code>true</code> to show checkpoint markers with a Restore button in the responses.</li>
+        <li>Each prompt creates a restore point for the conversation. <code>addCheckpoint(label, checkpointId)</code> adds a named restore point inside a response, and <code>addDiff</code> shows the change that was made.</li>
+        <li>Select <b>Restore</b> on a marker, send <code>/rewind</code>, or press <kbd>Esc</kbd> twice with an empty prompt box to open the checkpoint history. Restore is disabled while a response is running.</li>
+        <li><code>checkpointRestore</code> fires before a restore. Write the saved data back there, or set <code>args.cancel</code> to <code>true</code> to keep the current data.</li>
+        <li><code>restoreCheckpoint(checkpointId)</code> restores a checkpoint from code.</li>
+    </ul>
+</div>

@@ -3,7 +3,7 @@
     "directory": "rich-text-editor-ui",
     "category": "File Viewers & Editors",
     "ftName": "rich-text-editor-ui",
-    "type": "preview",
+    "type": "update",
     "samples": [
         {
             "url": "basic-editing",
@@ -19,8 +19,9 @@
         {
             "url": "full-featured-editing",
             "name": "Full-Featured Editing",
-            "description": "This demo shows how to render the Modern Rich Text Editor with a minimum configuration setting.",
+            "description": "This demo shows how to render the Modern Rich Text Editor with the standard extension set, including the everyday toolbar, quick toolbar, slash commands, Format Painter and Mention.",
             "category": "Editor",
+            "type": "update",
             "sourceFiles": [
                 { "displayName": "full-featured.html", "path": "src/rich-text-editor-ui/full-featured-editing.html" },
                 { "displayName": "full-featured.js", "path": "src/rich-text-editor-ui/full-featured-editing.js" },
@@ -32,6 +33,7 @@
             "name": "Inline Editing",
             "description": "An inline Modern Rich Text Editor sample configured for in-place editing with a compact toolbar.",
             "category": "Editor",
+            "type": "update",
             "sourceFiles": [
                 { "displayName": "inline-editing.html", "path": "src/rich-text-editor-ui/inline-editing.html" },
                 { "displayName": "inline-editing.js", "path": "src/rich-text-editor-ui/inline-editing.js" },
@@ -39,10 +41,185 @@
             ]
         },
         {
+            "url": "markdown-editor",
+            "name": "Markdown Editor",
+            "description": "This demo shows how to create and edit Markdown content using the Modern Rich Text Editor with a real-time Markdown source preview and Markdown import and export functionality.",
+            "category": "Editor",
+            "type": "new",
+            "sourceFiles": [
+                { "displayName": "markdown-editor.html", "path": "src/rich-text-editor-ui/markdown-editor.html" },
+                { "displayName": "markdown-editor.js", "path": "src/rich-text-editor-ui/markdown-editor.js" }
+            ]
+        },
+        {
+            "url": "ai-assistant",
+            "name": "AI Assistant",
+            "description": "This demo shows how to add an AI Assistant to the Rich Text Editor UI with AI chat, AI commands, document and selection context, and Insert or Replace of responses, using your own AI backend.",
+            "category": "AI & Productivity",
+            "type": "new",
+            "sourceFiles": [
+                { "displayName": "ai-assistant.html", "path": "src/rich-text-editor-ui/ai-assistant.html" },
+                { "displayName": "ai-assistant.js", "path": "src/rich-text-editor-ui/ai-assistant.js" }
+            ]
+        },
+        {
+            "url": "find-replace",
+            "name": "Find and Replace",
+            "description": "This demo shows how to find and replace text in the Modern Rich Text Editor using search options such as Match Case, Match Whole Word, and Find in Selection.",
+            "category": "Editing & Productivity",
+            "type": "new",
+            "sourceFiles": [
+                { "displayName": "find-replace.html", "path": "src/rich-text-editor-ui/find-replace.html" },
+                { "displayName": "find-replace.js", "path": "src/rich-text-editor-ui/find-replace.js" }
+            ]
+        },
+        {
+            "url": "slash-commands",
+            "name": "Slash Commands",
+            "description": "This demo shows how to enable the Slash Commands feature in the Modern Rich Text Editor, which lets users open a command palette by typing \"/\" to quickly insert and format content.",
+            "category": "Editing & Productivity",
+            "type": "update"
+        },
+        {
+            "url": "paste-cleanup",
+            "name": "Paste Cleanup",
+            "description": "This demo explains how to clean up HTML when pasting content from Microsoft Word, Visual Studio Code, or a web page in the Rich Text Editor UI component.",
+            "category": "Editing & Productivity",
+            "type": "new",
+            "sourceFiles": [
+                { "displayName": "paste-cleanup.html", "path": "src/rich-text-editor-ui/paste-cleanup.html" },
+                { "displayName": "paste-cleanup.js", "path": "src/rich-text-editor-ui/paste-cleanup.js" },
+                { "displayName": "paste-cleanup-content.json", "path": "src/rich-text-editor-ui/data/paste-cleanup-content.json" }
+            ]
+        },
+        {
+            "url": "format-painter",
+            "name": "Format Painter",
+            "description": "This demo shows how to copy the formatting of a selection and apply it to other content with the Format Painter in the Modern Rich Text Editor. Use the include and exclude settings to control which marks, blocks and attributes are copied.",
+            "category": "Editing & Productivity",
+            "type": "new",
+            "sourceFiles": [
+                { "displayName": "format-painter.html", "path": "src/rich-text-editor-ui/format-painter.html" },
+                { "displayName": "format-painter.js", "path": "src/rich-text-editor-ui/format-painter.js" },
+                { "displayName": "format-painter-content.json", "path": "src/rich-text-editor-ui/data/format-painter-content.json" }
+            ]
+        },
+        {
+            "url": "comments",
+            "name": "Comments & Review",
+            "description": "This demo explains how to add collaborative comments to selected content in the Rich Text Editor UI component.",
+            "category": "Collaboration & Review",
+            "type": "new",
+            "sourceFiles": [
+                { "displayName": "comments.html", "path": "src/rich-text-editor-ui/comments.html" },
+                { "displayName": "comments.js", "path": "src/rich-text-editor-ui/comments.js" }
+            ]
+        },
+        {
+            "url": "mention",
+            "name": "Mention",
+            "description": "This demo shows how to mention users in the Modern Rich Text Editor. Type @ and select a user from the suggestion list, which shows each user with an avatar.",
+            "category": "Collaboration & Review",
+            "type": "new",
+            "sourceFiles": [
+                { "displayName": "mention.html", "path": "src/rich-text-editor-ui/mention.html" },
+                { "displayName": "mention.js", "path": "src/rich-text-editor-ui/mention.js" }
+            ]
+        },
+        {
+            "url": "track-changes",
+            "name": "Track Changes",
+            "description": "This demo shows how to review tracked changes in the Rich Text Editor UI component. The editor opens with pending insertions, deletions, replacements, formatting, alignment and block changes by three authors.",
+            "category": "Collaboration & Review",
+            "type": "new",
+            "sourceFiles": [
+                { "displayName": "track-changes.html", "path": "src/rich-text-editor-ui/track-changes.html" },
+                { "displayName": "track-changes.js", "path": "src/rich-text-editor-ui/track-changes.js" },
+                { "displayName": "track-changes-content.json", "path": "src/rich-text-editor-ui/data/track-changes-content.json" }
+            ]
+        },
+        {
+            "url": "version-history",
+            "name": "Version History",
+            "description": "This demo shows how to save and restore versions of a document in the Modern Rich Text Editor. Open the History panel from the VersionHistory toolbar item and select a user to record who saves each version.",
+            "category": "Collaboration & Review",
+            "type": "new",
+            "sourceFiles": [
+                { "displayName": "version-history.html", "path": "src/rich-text-editor-ui/version-history.html" },
+                { "displayName": "version-history.js", "path": "src/rich-text-editor-ui/version-history.js" }
+            ]
+        },
+        {
+            "url": "word-import-export",
+            "name": "Word Import & Export",
+            "description": "This demo shows how to import Word documents into the Rich Text Editor UI component and export its content as a Word document.",
+            "category": "Import & Export",
+            "type": "new",
+            "sourceFiles": [
+                { "displayName": "word-import-export.html", "path": "src/rich-text-editor-ui/word-import-export.html" },
+                { "displayName": "word-import-export.js", "path": "src/rich-text-editor-ui/word-import-export.js" }
+            ]
+        },
+        {
+            "url": "html-import-export",
+            "name": "HTML Import & Export",
+            "description": "This demo shows how to import HTML files into the Rich Text Editor UI component and export its content as an HTML file.",
+            "category": "Import & Export",
+            "type": "new",
+            "sourceFiles": [
+                { "displayName": "html-import-export.html", "path": "src/rich-text-editor-ui/html-import-export.html" },
+                { "displayName": "html-import-export.js", "path": "src/rich-text-editor-ui/html-import-export.js" }
+            ]
+        },
+        {
+            "url": "markdown-import-export",
+            "name": "Markdown Import & Export",
+            "description": "This demo shows how to import Markdown files into the Rich Text Editor UI component and export its content as a Markdown file.",
+            "category": "Import & Export",
+            "type": "new",
+            "sourceFiles": [
+                { "displayName": "html-import-export.html", "path": "src/rich-text-editor-ui/markdown-import-export.html" },
+                { "displayName": "html-import-export.js", "path": "src/rich-text-editor-ui/markdown-import-export.js" }
+            ]
+        },
+        {
+            "url": "pdf-export",
+            "name": "PDF Export",
+            "description": "This demo shows how to export Rich Text Editor UI content as a PDF document.",
+            "category": "Import & Export",
+            "type": "new",
+            "sourceFiles": [
+                { "displayName": "pdf-export.html", "path": "src/rich-text-editor-ui/pdf-export.html" },
+                { "displayName": "pdf-export.js", "path": "src/rich-text-editor-ui/pdf-export.js" }
+            ]
+        },
+        {
+            "url": "insert-media",
+            "name": "Insert Media",
+            "description": "This demo shows how to insert video and audio into the Modern Rich Text Editor and customize them using the quick toolbar.",
+            "category": "Content Insertion",
+            "type": "new",
+            "sourceFiles": [
+                { "displayName": "insert-media.html", "path": "src/rich-text-editor-ui/insert-media.html" },
+                { "displayName": "insert-media.js", "path": "src/rich-text-editor-ui/insert-media.js" }
+            ]
+        },
+        {
+            "url": "insert-special-characters",
+            "name": "Insert Special Characters",
+            "description": "This demo shows how to add a custom command to the Modern Rich Text Editor toolbar that opens a special character picker and inserts the selected character at the caret position through the public insertContent command.",
+            "category": "Content Insertion",
+            "type": "new",
+            "sourceFiles": [
+                { "displayName": "insert-special-characters.html", "path": "src/rich-text-editor-ui/insert-special-characters.html" },
+                { "displayName": "insert-special-characters.js", "path": "src/rich-text-editor-ui/insert-special-characters.js" }
+            ]
+        },
+        {
             "url": "toolbar",
             "name": "Toolbar",
             "description": "This demo shows how to configure the toolbar type and position of the Modern Rich Text Editor.",
-            "category": "Features",
+            "category": "UI Customization & Layout",
             "sourceFiles": [
                 { "displayName": "toolbar.html", "path": "src/rich-text-editor-ui/toolbar.html" },
                 { "displayName": "toolbar.js", "path": "src/rich-text-editor-ui/toolbar.js" },
@@ -50,28 +227,36 @@
             ]
         },
         {
-            "url": "slash-commands",
-            "name": "Slash Commands",
-            "description": "This demo shows how to enable the Slash Commands feature in the Modern Rich Text Editor, which lets users open a command palette by typing \"/\" to quickly insert and format content.",
-            "category": "Features"
+            "url": "resizable-editor",
+            "name": "Resizable Editor",
+            "description": "This demo shows how to enable the resize feature in the Rich Text Editor UI component, which lets users resize the editor container by dragging the handle placed at the bottom corner of the editor.",
+            "category": "UI Customization & Layout",
+            "type": "new",
+            "sourceFiles": [
+                { "displayName": "resizable-editor.html", "path": "src/rich-text-editor-ui/resizable-editor.html" },
+                { "displayName": "resizable-editor.js", "path": "src/rich-text-editor-ui/resizable-editor.js" }
+            ]
         },
         {
             "url": "properties",
             "name": "Properties",
             "description": "This demo shows how to render the Modern Rich Text Editor component with a minimum configuration setting.",
-            "category": "API"
+            "category": "API Reference",
+            "type": "update"
         },
         {
             "url": "methods",
             "name": "Methods",
-            "description": "This demo shows how to programmatically interact with the Modern Rich Text Editor component using its public methods such as getHtml, getText, getSelection, selectAll, focus, blur, save, updateToolbarItems and the commands() helper.",
-            "category": "API"
+            "description": "This demo shows how to programmatically interact with the Modern Rich Text Editor component using its public methods such as getHtml, getText, getDocument, focusIn and focusOut.",
+            "category": "API Reference",
+            "type": "update"
         },
         {
             "url": "events",
             "name": "Events",
             "description": "This demo explains client-side events of Modern Rich Text Editor that is triggered on editing and formatting operations with an event tracer.",
-            "category": "API"
+            "category": "API Reference",
+            "type": "update"
         },
         {
             "url": "email-composer",
@@ -86,10 +271,33 @@
             "category": "Use Cases"
         },
         {
+            "url": "form-validation",
+            "name": "Form Validation",
+            "description": "This demo shows how the Rich Text Editor UI integrates with HTML forms using its `enableFormSupport` property and Syncfusion's `FormValidator`.",
+            "category": "Use Cases",
+            "type": "new",
+            "sourceFiles": [
+                { "displayName": "form-validation.html", "path": "src/rich-text-editor-ui/form-validation.html" },
+                { "displayName": "form-validation.js", "path": "src/rich-text-editor-ui/form-validation.js" }
+            ]
+        },
+        {
             "url": "html-preview",
             "name": "HTML Preview ",
             "description": "The online HTML editor is a demo that provides LIVE experience for both content and HTML editing with Modern Rich Text Editor features in a real-world scenario.",
             "category": "Use Cases"
+        },
+        {
+            "url": "custom-extension",
+            "name": "Custom Extensions",
+            "description": "This demo inserts a Syncfusion Chart from a custom toolbar button through a custom extension that defines a block node with its own schema, HTML mapping, and node view.",
+            "category": "Use Cases",
+            "type": "new",
+            "sourceFiles": [
+                { "displayName": "custom-extension.html", "path": "src/rich-text-editor-ui/custom-extension.html" },
+                { "displayName": "custom-extension.js", "path": "src/rich-text-editor-ui/custom-extension.js" },
+                { "displayName": "custom-extension-content.json", "path": "src/rich-text-editor-ui/data/custom-extension-content.json" }
+            ]
         },
         {
             "url": "editor-in-dialog",

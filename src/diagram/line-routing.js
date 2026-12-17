@@ -78,6 +78,7 @@ this.default = function () {
         return connector;
     }
 
+    var diagramCreated = false;
     //initialize the diagram control
     var diagram = new ej.diagrams.Diagram({
         width: '100%', height: '500px', nodes: nodes, connectors: connectors,
@@ -91,11 +92,17 @@ this.default = function () {
         getConnectorDefaults: getConnectorDefaults,
          // Callback function triggered when the diagram is created
         created: onCreated,
+         load: function () {
+             if (diagramCreated) {
+                 setTimeout(function () { diagram.fitToPage(); }, 100);
+             }
+         },
     });
     // Append the diagram to the element with id 'diagram'
     diagram.appendTo('#diagram');
     // Function called when the diagram is created
     function onCreated() {
+        diagramCreated = true;
         // Fit the diagram to the page after it is created
         diagram.fitToPage();
     }

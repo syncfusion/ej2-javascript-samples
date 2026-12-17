@@ -19,4 +19,23 @@ this.default = function () {
         pageSettings: { pageCount: 5 }
     });
     grid.appendTo('#Grid');
+
+    var searchModes = [
+        { id: 'Default', type: 'Default' },
+        { id: 'Immediate', type: 'Immediate' }
+    ];
+    var searchModeDropDown = new ej.dropdowns.DropDownList({
+        dataSource: searchModes,
+        fields: { text: 'type', value: 'id' },
+        value: 'Default',
+        width: '200px',
+        change: function (e) {
+            var searchSettings = Object.assign({}, grid.searchSettings, { mode: e.value });
+            if (e.value === 'Immediate') {
+                searchSettings.immediateModeDelay = 1500;
+            }
+            grid.searchSettings = searchSettings;
+        }
+    });
+    searchModeDropDown.appendTo('#searchMode');
 };

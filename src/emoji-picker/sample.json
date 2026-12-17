@@ -1,0 +1,42 @@
+{
+    "name": "Emoji Picker",
+    "directory": "emoji-picker",
+    "category": "Inputs",
+    "ftName": "emoji-picker",
+    "type": "preview",
+    "samples": [
+        {
+            "url": "overview",
+            "name": "Overview",
+            "category": "Emoji Picker",
+            "api": { "EmojiPicker": ["select", "enableSearch", "showRecent"] },
+            "description": "Explore the Syncfusion JavaScript Emoji Picker with built-in categories, search, recent emoji, and selected emoji details.",
+            "sourceFiles": [
+                { "displayName": "overview.html", "path": "src/emoji-picker/overview.html" },
+                { "displayName": "overview.js", "path": "src/emoji-picker/overview.js" }
+            ]
+        },
+        {
+            "url": "chat-ui",
+            "name": "Chat UI",
+            "category": "Emoji Picker",
+            "api": { "EmojiPicker": ["items", "enableSearch", "showRecent", "popupWidth", "select"] },
+            "description": "Integrate the Emoji Picker with Chat UI to insert emojis into the message composer and add reactions to individual messages.",
+            "sourceFiles": [
+                { "displayName": "chat-ui.html", "path": "src/emoji-picker/chat-ui.html" },
+                { "displayName": "chat-ui.js", "path": "src/emoji-picker/chat-ui.js" }
+            ]
+        },
+        {
+            "url": "api",
+            "name": "API",
+            "category": "Emoji Picker",
+            "api": { "EmojiPicker": ["enableSearch", "showRecent", "disabled", "enableRtl", "enablePersistence", "items", "iconCss", "cssClass", "popupWidth", "popupHeight", "locale", "show", "hide", "toggle", "focusIn", "destroy"] },
+            "description": "Explore Emoji Picker properties, methods, events, custom item sets, and German and Arabic localization in a live API playground.",
+            "sourceFiles": [
+                { "displayName": "api.html", "path": "src/emoji-picker/api.html" },
+                { "displayName": "api.js", "path": "src/emoji-picker/api.js" }
+            ]
+        }
+    ]
+}

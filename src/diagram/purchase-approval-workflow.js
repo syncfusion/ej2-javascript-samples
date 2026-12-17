@@ -269,6 +269,7 @@ this.default = function () {
     },
   ];
 
+  var diagramCreated = false;
   // Initialize the diagram, templates, tools, and event handlers.
   var diagram = new ej.diagrams.Diagram({
     width: "100%",
@@ -283,9 +284,15 @@ this.default = function () {
       ej.diagrams.DiagramTools.SingleSelect | ej.diagrams.DiagramTools.ZoomPan,
     snapSettings: { gridType: "Dots" },
     created: function () {
+      diagramCreated = true;
       diagram.zoomTo({ zoomFactor: 0.45 });
       diagram.fitToPage();
       refreshAllContent();
+    },
+    load: function () {
+      if (diagramCreated) {
+        setTimeout(function () { diagram.fitToPage(); }, 100);
+      }
     },
     selectionChange: function () {
       window.setTimeout(updateManagerHandles, 0);

@@ -29,6 +29,8 @@ var pivotObj = new ej.pivotview.PivotView({
     allowExcelExport: true,
     allowConditionalFormatting: true,
     allowPdfExport: true,
+    allowHtmlExport: true,
+    allowImageExport: true,
     enableFieldSearching: true,
     showToolbar: true,
     displayOption:{view:'Both'},

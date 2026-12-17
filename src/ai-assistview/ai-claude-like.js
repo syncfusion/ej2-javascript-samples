@@ -5,8 +5,8 @@ this.default = function() {
     var abortController;
 
     var claudeAIAssistView = new ej.interactivechat.AIAssistView({
+        showConversationHistory: true,
         promptRequest: onPromptRequest,
-        enableStreaming: true,
         showHeader: false,
         promptPlaceholder: 'How can i help you today?', 
         enableAttachments: true,
@@ -17,20 +17,7 @@ this.default = function() {
             saveUrl: 'https://services.syncfusion.com/js/production/api/FileUploader/Save',
             removeUrl: 'https://services.syncfusion.com/js/production/api/FileUploader/Remove'
         },
-        footerToolbarSettings: {
-            toolbarPosition: 'Bottom',
-            items: [
-                {
-                    iconCss: 'e-icons e-assist-attachment-icon',
-                    align: 'Left'
-                },
-                {
-                    align: 'Right',
-                    template: '<button id="custombtn">Opus 4.6</button>'
-                }
-
-            ]
-        }
+        footerToolbarSettings: { toolbarPosition: 'Bottom' }
     });
 
     claudeAIAssistView.appendTo('#claude_aiassistview');
@@ -116,7 +103,7 @@ this.default = function() {
                 btnObj.content = args.item.text;
             },
         });
-        btnObj.appendTo('#custombtn');
+        // btnObj.appendTo('#custombtn');
         
         function onModelDropdownOpen() {
             var toggleInput = document.getElementById('extended-thinking-switch');

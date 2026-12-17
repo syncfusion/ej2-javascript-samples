@@ -3,18 +3,13 @@ loadExternalFile();
 
 var abortController;
 var aiAssistView = new ej.interactivechat.AIAssistView({
+    showConversationHistory: true,
+    conversationStorage: 'Memory',
     toolbarSettings: {
         items: [{ iconCss: 'e-icons e-refresh', align: 'Right' }],
         itemClicked: toolbarItemClicked,
     },
-    footerToolbarSettings: {
-        toolbarPosition: 'Bottom',
-        items: [
-            { iconCss: 'e-icons e-assist-send', align: 'Right' },
-            { iconCss: 'e-icons e-assist-attachment-icon', align: 'Left', tooltip: 'Attach File' },
-            { iconCss: 'e-icons e-assist-speech-to-text', align: 'Left'}
-        ]
-    },
+    footerToolbarSettings: { toolbarPosition: 'Bottom' },
     enableAttachments: true,
     attachmentSettings: {
         saveUrl: 'https://services.syncfusion.com/js/production/api/FileUploader/Save',
@@ -26,7 +21,6 @@ var aiAssistView = new ej.interactivechat.AIAssistView({
     bannerTemplate: bannerContent,
     stopRespondingClick: stopAIResponse,
     promptRequest: onPromptRequest,
-    enableStreaming: true
 });
 aiAssistView.appendTo('#aiAssistView');
 
@@ -40,8 +34,11 @@ function toolbarItemClicked(args) {
 async function onPromptRequest(args) {
     if (!args?.prompt?.trim() || !aiAssistView) return;
     abortController = new AbortController();
-    var response = await window.getAIResponse(args, abortController);
-    aiAssistView.addPromptResponse(response);
+    var result = await window.getOpenAIModelAssistview(args, abortController);
+    if (!result) {
+        return;
+    }
+    aiAssistView.addPromptResponse(result.response);
 }
 
 function loadExternalFile() {
@@ -54,7 +51,7 @@ function bannerContent() {
     return `<div class="banner-content">
                 <div class="e-icons e-listen-icon">
                 </div><h3>Speech To Text</h3>
-                <i>Click the below mic-button to convert your voice to text.</i>
+                <p>Click the below mic-button to convert your voice to text.</p>
             </div>`;
 }
 

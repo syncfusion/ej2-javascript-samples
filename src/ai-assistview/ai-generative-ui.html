@@ -4,32 +4,16 @@
     </div>
 </div>
 
-<script id="bannerContent" type="text/x-jsrender">
-    <div class="banner-content">
-        <div class="e-icons e-assistview-icon"></div>
-        <h3>AI Assistance Generative UI</h3>
-        <i>Render interactive tools such as weather cards, charts, data grids etc directly inside AI responses.</i>
-    </div>
-</script>
-
 <style>
 
     .generative-aiassistview {
-        height: 600px;
-        width: 60vw;
+        height: 620px;
+        width: 70vw;
         margin: 0 auto;
     }
 
     .generative-aiassistview .banner-content .e-assistview-icon:before {
         font-size: 35px;
-    }
-
-    .generative-aiassistview .banner-content {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        height: 330px;
-        text-align: center;
     }
 
     @media only screen and (max-width: 750px) {
@@ -94,16 +78,14 @@
 
 
 <div id="action-description">
-    <p>This sample demonstrates how to render interactive generative UI tools directly within AI responses using user prompts in the AI AssistView control. By configuring an appropriate <code>system prompt</code>, the AI can generate well-structured prompts that automatically invoke the registered tools, enabling seamless integration of dynamic and interactive UI elements within responses.</p>
+    <p>This sample demonstrates generative UI responses in AI AssistView. Ask for weather, a chart, or sales data and the answer renders a card, chart, or grid inside the conversation.</p>
 </div>
 <div id="description">
-    <p>In this example, the AI AssistView is configured with the UI tools:</p>
+    <p>In this example, the sample demonstrates the following:</p>
     <ul>
-        <li>The <code>addPromptResponse</code> method adds AI responses to the AIAssistView by accepting a blocks array that defines content structure. Tools are registered using <code>registerToolUI()</code>, which defines a template and handler function for rendering.</li>
-        <li>Tool registration - Three registered tools deliver rich content: <code>weather-card</code> for forecast displays, <code>chart-tool</code> for GDP growth visualization, and <code>sales-grid</code> for regional performance data.</li>
-        <li><a target="_blank" href="https://ej2.syncfusion.com/javascript/documentation/api/ai-assistview#bannertemplate">bannerTemplate</a> - Customizes the initial banner content with icon and heading.</li>
-        <li><a target="_blank" href="https://ej2.syncfusion.com/javascript/documentation/api/ai-assistview#promptsuggestions">promptSuggestions</a> - Provides predefined prompts for weather forecasts, sales analysis, and economic trend data.</li>
-        <li><a target="_blank" href="https://ej2.syncfusion.com/javascript/documentation/api/ai-assistview#promptrequest">promptRequest</a> - Handles prompt execution and dynamically renders custom tools.</li>
-        <li><a target="_blank" href="https://ej2.syncfusion.com/javascript/documentation/api/ai-assistview#enablestreaming">enableStreaming</a> - Enables real-time response streaming with simulated delay.</li>
+        <li><code>uiTemplates</code> renders <code>weather-card</code>, <code>chart-tool</code>, and <code>grid-tool</code>. The template is selected by <code>UiSpec.type</code>.</li>
+        <li><code>addPromptResponse</code> adds the streamed answer. <code>enableStreaming</code> turns streaming on, and <code>stopRespondingClick</code> aborts the request.</li>
+        <li><a target="_blank" href="https://ej2.syncfusion.com/javascript/documentation/api/ai-assistview#bannertemplate">bannerTemplate</a> customizes the banner. <a target="_blank" href="https://ej2.syncfusion.com/javascript/documentation/api/ai-assistview#promptsuggestions">promptSuggestions</a> offers weather, chart, and sales prompts.</li>
+        <li><a target="_blank" href="https://ej2.syncfusion.com/javascript/documentation/api/ai-assistview#toolbarsettings">toolbarSettings</a> adds a right-aligned Refresh button that clears the prompts.</li>
     </ul>
 </div>

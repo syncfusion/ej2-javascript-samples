@@ -1,4 +1,4 @@
-this.default = function () {   
+this.default = function () {
     var ganttChart = new ej.gantt.Gantt({
         dataSource: window.splitTasksData,
         taskFields: {
@@ -8,6 +8,7 @@ this.default = function () {
             endDate: 'EndDate',
             duration: 'Duration',
             progress: 'Progress',
+            dependency: 'Predecessor',
             child: 'subtasks',
             segments: 'Segments'
         },
@@ -30,6 +31,10 @@ this.default = function () {
         toolbar: ['Add', 'Edit', 'Update', 'Delete', 'Cancel', 'ExpandAll', 'CollapseAll'],
         enableContextMenu: true,
         allowSelection: true,
+        tooltipSettings: {
+            showTooltip: true,
+            showSegmentTooltip: true
+        },
         height: '650px',
         rowHeight: 46,
         taskbarHeight: 25,
@@ -43,7 +48,16 @@ this.default = function () {
             taskLabel: '${Progress}%'
         },
         projectStartDate: new Date('01/29/2025'),
-        projectEndDate: new Date('03/30/2025')
-     });
+        projectEndDate: new Date('04/20/2025')
+    });
     ganttChart.appendTo('#SplitTasks');
+
+    var segmentTooltip = new ej.buttons.Switch({
+        value: 'segmentTooltip',
+        checked: true,
+        change: function (args) {
+            ganttChart.tooltipSettings.showSegmentTooltip = args.checked;
+        }
+    });
+    segmentTooltip.appendTo('#segmentTooltip');
 };

@@ -10,10 +10,11 @@
                 uploadUrl: hostUrl + 'api/FileManager/Upload',
                 downloadUrl: hostUrl + 'api/FileManager/Download'    
             },
-            toolbarSettings: { items: ['NewFolder', 'SortBy', 'Refresh', 'Cut', 'Copy', 'Paste', 'Delete', 'Download', 'Rename', 'Selection', 'View', 'Details'] },
+            toolbarSettings: { items: ['NewFolder', 'SortBy', 'Refresh', 'Cut', 'Copy', 'Paste', 'Move', 'Delete', 'Download', 'Rename', 'Selection', 'View', 'Details'] },
             view: 'Details',
             contextMenuSettings: {
-                file: [ "Cut", "Copy", "|", "Delete", "Download", "Rename", "|", "Details"],
+                file: [ "Cut", "Copy", "Move", "|", "Delete", "Download", "Rename", "|", "Details"],
+                folder: [ "Cut", "Copy", "Paste", "Move", "|", "Delete", "Download", "Rename", "|", "Details"],
                 layout: ["SortBy", "View", "Refresh", "|", "Paste", "|", "NewFolder", "|", "Details", "|", "SelectAll"],
                 visible: true
             },

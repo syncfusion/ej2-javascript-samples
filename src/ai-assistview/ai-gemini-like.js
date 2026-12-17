@@ -4,6 +4,7 @@ this.default = function() {
     var abortController;
 
     var geminiAIAssistView = new ej.interactivechat.AIAssistView({
+        showConversationHistory: true,
         promptRequest: onPromptRequest,
         promptChanged: toggleButtons,
         showHeader: false,
@@ -19,23 +20,7 @@ this.default = function() {
             saveUrl: 'https://ej2services.syncfusion.com/js/development/api/FileUploader/Save',
             removeUrl: 'https://ej2services.syncfusion.com/js/development/api/FileUploader/Remove'
         },
-        footerToolbarSettings: {
-            toolbarPosition: 'Bottom',
-            items: [
-                {
-                    iconCss: 'e-icons e-assist-attachment-icon',
-                    align: 'Left'
-                },
-                {
-                    align: 'Right',
-                    template: '<button id="custombtn">Fast</button>'
-                },
-                {
-                    iconCss: 'e-icons e-assist-speech-to-text',
-                    align: 'right'
-                },
-            ]
-        }
+        footerToolbarSettings: { toolbarPosition: 'Bottom' }
     });
 
     geminiAIAssistView.appendTo('#gemini_aiassistview');
@@ -122,7 +107,7 @@ this.default = function() {
                 btnObj.content = args.item.text;
             },
         });
-        btnObj.appendTo('#custombtn');         
+        // btnObj.appendTo('#custombtn');         
         toggleButtons();
     } 
 

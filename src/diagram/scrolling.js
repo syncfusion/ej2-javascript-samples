@@ -38,6 +38,34 @@ this.default = function () {
         setConnectorStyles(connector, '#757575');
         return connector;
     }
+    // Sets the default values for a node.
+    function getNodeDefaults() {
+        var node = {};
+        if (node.width === undefined) {
+            node.width = 145;
+        } else {
+            var ratio = 100 / node.width;
+            node.width = 100;
+    
+            if (node.height) {
+                node.height *= ratio;
+            }
+        }
+    
+        node.style = {
+            fill: '#357BD2',
+            strokeColor: 'white'
+        };
+    
+        node.annotations = [{
+            style: {
+                color: 'white',
+                fill: 'transparent'
+            }
+        }];
+    
+        return node;
+    }
     //set styles for connector
     function setConnectorStyles(connector, color) {
         connector.style.strokeWidth = 1;
@@ -48,15 +76,39 @@ this.default = function () {
     var scrollableArea = new ej.diagrams.Rect(0, 0, 1500, 1500);
 
     //Initializes diagram control
+    //Default order processing flowchart
+    var flowNodes = [
+        { id: 'start', offsetX: 300, offsetY: 60, width: 120, height: 40, shape: { type: 'Flow', shape: 'Terminator' }, annotations: [{ content: 'Order Received' }] },
+        { id: 'inventory', offsetX: 300, offsetY: 160, width: 120, height: 50, shape: { type: 'Flow', shape: 'Process' }, annotations: [{ content: 'Check Inventory' }] },
+        { id: 'decision', offsetX: 300, offsetY: 270, width: 130, height: 70, shape: { type: 'Flow', shape: 'Decision' }, annotations: [{ content: 'Item Available?' }] },
+        { id: 'pack', offsetX: 180, offsetY: 390, width: 120, height: 50, shape: { type: 'Flow', shape: 'Process' }, annotations: [{ content: 'Pack Order' }] },
+        { id: 'backorder', offsetX: 420, offsetY: 390, width: 120, height: 50, shape: { type: 'Flow', shape: 'Process' }, annotations: [{ content: 'Backorder Item' }] },
+        { id: 'end', offsetX: 300, offsetY: 500, width: 120, height: 40, shape: { type: 'Flow', shape: 'Terminator' }, annotations: [{ content: 'Order Fulfilled' }] },
+    ];
+    var flowConnectors = [
+        { id: 'c1', sourceID: 'start', targetID: 'inventory', type: 'Orthogonal' },
+        { id: 'c2', sourceID: 'inventory', targetID: 'decision', type: 'Orthogonal' },
+        { id: 'c3', sourceID: 'decision', targetID: 'pack', type: 'Orthogonal', annotations: [{ content: 'Yes' }] },
+        { id: 'c4', sourceID: 'decision', targetID: 'backorder', type: 'Orthogonal', annotations: [{ content: 'No' }] },
+        { id: 'c5', sourceID: 'pack', targetID: 'end', type: 'Orthogonal' },
+        { id: 'c6', sourceID: 'backorder', targetID: 'end', type: 'Orthogonal' },
+    ];
+    var rulerUnitDatasource = [
+        { text: 'Pixel', value: 'Pixel' }, { text: 'Point', value: 'Point' }, { text: 'Inch', value: 'Inch' },
+        { text: 'Centimeter', value: 'Centimeter' }, { text: 'Millimeter', value: 'Millimeter' }
+    ];
     var diagram = new ej.diagrams.Diagram({
         width: '100%', height: '700px',
-        rulerSettings: { showRulers: true },
+        rulerSettings: { showRulers: true, measurementUnit: 'Pixel' },
+        nodes: flowNodes,
+        connectors: flowConnectors,
         pageSettings: { width: 1500, height: 1500 },
         scrollSettings: {
             scrollLimit: 'Infinity', canAutoScroll: true, autoScrollBorder: { left: 30, right: 30, top: 30, bottom: 30 },
             scrollableArea: scrollableArea
         },
         getConnectorDefaults: getConnectorDefaults,
+         getNodeDefaults: getNodeDefaults,
         //Sets the node style for DragEnter element.
         dragEnter: function (args) {
             var node = args.element;
@@ -76,6 +128,7 @@ this.default = function () {
         created: function (args) {
             var scrollElement = document.getElementById('scrollableDiv');
             scrollElement.className = "disabledbutton";
+            diagram.fitToPage({ region: 'Content' });
         }
     });
     diagram.appendTo('#diagram');
@@ -221,6 +274,24 @@ this.default = function () {
         }
     });
     scrollLimit.appendTo('#scrollLimit');
+
+    var restrictNegativeAxis = new ej.buttons.CheckBox({
+        checked: false,
+        change: function (args) {
+            diagram.scrollSettings.restrictNegativeAxis = args.checked;
+        }
+    });
+    restrictNegativeAxis.appendTo('#restrictNegativeAxis');
+
+    var rulerUnit = new ej.dropdowns.DropDownList({
+        dataSource: rulerUnitDatasource,
+        fields: { text: 'text', value: 'value' },
+        value: 'Pixel',
+        change: function (args) {
+            diagram.rulerSettings.measurementUnit = args.value;
+        }
+    });
+    rulerUnit.appendTo('#rulerUnit');
     //Initializes a checkbox to enable or disable autoscroll
     var checkBoxObj = new ej.buttons.CheckBox({
         checked: true,

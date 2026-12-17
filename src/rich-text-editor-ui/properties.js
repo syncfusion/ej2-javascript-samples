@@ -2,11 +2,18 @@ this.default = function () {
     var propertiesRTE = new ej.richtexteditorui.RichTextEditorUI({
         value: '<p>Welcome to Rich Text Editor</p>',
         valueFormat: 'html',
+        fullScreenMode: 'fullView',
+        toolbarSettings: {
+            items: [
+                'Bold', 'Italic', 'Underline', 'Strikethrough', '|', 'FontColor', 'BackgroundColor',  '|', 'Formats', 'BulletList', 'NumberedList', 'Checklist', '|', 'Link', 'Image', 'Video', 'Audio', 'Table', '|', 'Undo', 'Redo', 'FullScreen'
+            ]
+        },
         enablePersistence: true,
         saveInterval: 100,
         change: function () {
             log(propertiesRTE.value);
-        }
+        },
+        extensions: [ej.richtexteditorui.basicExtension, ej.richtexteditorui.fullScreenExtension, ej.richtexteditorui.markdownExtension, ej.richtexteditorui.backgroundColorExtension, ej.richtexteditorui.fontColorExtension, ej.richtexteditorui.imageExtension, ej.richtexteditorui.videoExtension, ej.richtexteditorui.audioExtension, ej.richtexteditorui.tableExtension, ej.richtexteditorui.checklistExtension]
     });
     propertiesRTE.appendTo('#editor');
 
@@ -28,7 +35,8 @@ this.default = function () {
 
     var valueFormatData = [
         { text: 'HTML', value: 'html' },
-        { text: 'JSON', value: 'json' }
+        { text: 'JSON', value: 'json' },
+        { text: 'MARKDOWN', value: 'markdown' }
     ];
 
     var valueFormatDropdown = new ej.dropdowns.DropDownList({
@@ -49,25 +57,44 @@ this.default = function () {
 
     valueFormatDropdown.appendTo('#valueFormat');
 
-    var enableCheckbox = new ej.buttons.CheckBox({
+    var fullScreenModeData = [
+        { text: 'Full View', value: 'fullView' },
+        { text: 'Document', value: 'document' }
+    ];
+
+    var fullScreenModeDropdown = new ej.dropdowns.DropDownList({
+        dataSource: fullScreenModeData,
+        fields: { text: 'text', value: 'value' },
+        value: 'fullView',
+        popupHeight: '150px',
+        floatLabelType: 'Auto',
+        change: function (args) {
+            propertiesRTE.fullScreenMode = args.value;
+            propertiesRTE.dataBind();
+        }
+    });
+
+    fullScreenModeDropdown.appendTo('#fullScreenMode');
+
+    var enabledCheckbox = new ej.buttons.CheckBox({
         checked: true,
-        label: 'Enable',
+        label: 'Enabled',
         change: function (args) {
-            propertiesRTE.enable = args.checked;
+            propertiesRTE.enabled = args.checked;
         }
     });
 
-    enableCheckbox.appendTo('#enable');
+    enabledCheckbox.appendTo('#enabled');
 
-    var readonlyCheckbox = new ej.buttons.CheckBox({
+    var readOnlyCheckbox = new ej.buttons.CheckBox({
         checked: false,
-        label: 'Readonly',
+        label: 'ReadOnly',
         change: function (args) {
-            propertiesRTE.readonly = args.checked;
+            propertiesRTE.readOnly = args.checked;
         }
     });
 
-    readonlyCheckbox.appendTo('#readonly');
+    readOnlyCheckbox.appendTo('#readOnly');
 
     var enableRTLCheckbox = new ej.buttons.CheckBox({
         checked: false,

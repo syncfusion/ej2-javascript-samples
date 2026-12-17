@@ -3,7 +3,7 @@
     "Smart AI Solutions": [ "AI-Powered Samples"],
     "Grids": ["Data Grid", "Pivot Table", "Tree Grid"],
     "Interactive Chat": [ "AI AssistView", "Chat UI", "Inline AI Assist"],
-    "Data Visualization": ["Chart", "3D Chart", "3D Circular Chart", "Stock Chart", "Arc Gauge", "Circular Gauge", "Diagram", "HeatMap Chart", "Linear Gauge", "Maps", "Range Selector", "Smith Chart", "Barcode", "Sparkline Charts", "TreeMap", "Bullet Chart", "Kanban", "Sankey"],
+    "Data Visualization": ["Chart", "3D Chart", "3D Circular Chart", "Stock Chart", "Arc Gauge", "Circular Gauge", "Diagram", "Workflow Designer", "HeatMap Chart", "Linear Gauge", "Maps", "Range Selector", "Smith Chart", "Barcode", "QR Code", "Data Matrix", "DotCode", "Aztec", "Sparkline Charts", "TreeMap", "Bullet Chart", "Kanban", "Sankey"],
     "Forms": ["Form Validation", "Query Builder", "Form Builder", "Form Renderer"],
     "File Viewers & Editors": ["Rich Text Editor", "Modern Rich Text Editor", "Markdown Editor", "Image Editor", "Block Editor", "Headless Editor"],
     "Calendars": ["Scheduler", "Gantt Chart", "Calendar", "DatePicker", "DateRangePicker", "DateTimePicker", "TimePicker"],
@@ -11,6 +11,6 @@
     "Dropdowns": ["AutoComplete", "ComboBox", "Dropdown List", "Dropdown Tree", "MultiSelect Dropdown", "List Box", "Mention", "MultiColumn Combobox"],
     "Navigation": ["Accordion", "AppBar", "Breadcrumb", "Carousel", "Context Menu", "Menu Bar", "Sidebar", "Tabs", "Toolbar", "Ribbon", "Stepper", "TreeView", "File Manager"],
     "Notifications": ["Badge", "Message", "Toast", "Progress Bar", "Skeleton"],
-    "Inputs": ["TextBox", "TextArea", "Input Mask", "Numeric Textbox", "Color Picker", "File Upload", "Range Slider", "Signature", "In-place Editor", "Rating", "OTP Input", "Speech To Text"],
+    "Inputs": ["TextBox", "TextArea", "Input Mask", "Numeric Textbox", "Color Picker", "File Upload", "Range Slider", "Signature", "In-place Editor", "Rating", "OTP Input", "Speech To Text", "Emoji Picker"],
     "Layout": ["Avatar", "Card", "Dialog", "Predefined Dialogs", "ListView",  "Tooltip", "Splitter", "Dashboard Layout", "Timeline"]
 }

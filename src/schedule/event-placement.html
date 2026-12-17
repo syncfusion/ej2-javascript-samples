@@ -1,0 +1,72 @@
+<script id="resource-template" type="text/x-template">
+    <div class="template-wrap">
+        <div class="employee-category">
+            ${getEmployeeImage(data)}
+            <div class="employee-name">${getEmployeeName(data)}</div>
+            <div class="employee-designation">${getEmployeeDesignation(data)}</div>
+        </div>
+    </div>
+</script>
+<div class="col-lg-9 control-section">
+    <div class="content-wrapper">
+        <div id="Schedule"></div>
+    </div>
+</div>
+<div class="col-lg-3 property-section">
+    <table id="property" title="Properties">
+        <tbody>
+            <tr style="height: 50px">
+                <td style="width: 100%">
+                    <input id="exact-placement" type="checkbox" />
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<div id="action-description">
+    <p>
+        This sample demonstrates on how the events are rendered at exact time placement in day based slot views. With Exact placement, each appointment is drawn from its actual start time to its end time within the
+        day cell. With Slot placement, each appointment fills the whole day cell. Use the <b>Exact Placement</b> check
+        box in the property panel to switch between the two placements.
+    </p>
+</div>
+
+<div id="description">
+    <p>
+        The placement is set with the <code>placement</code> option of <code>eventSettings</code>, which accepts
+        <code>Exact</code> or <code>Slot</code>. When the check box is selected, its <code>change</code> event
+        sets <code>eventSettings.placement</code> to <code>Exact</code>, and when it is cleared, to <code>Slot</code>.
+        It then calls <code>dataBind</code> to apply the change.
+    </p>
+    <p>Looking for a complete overview of the JavaScript Scheduler component, including its features, documentation, demos, and pricing? Visit the <a href="https://www.syncfusion.com/scheduler-sdk/javascript-scheduler" target="_blank">JavaScript Scheduler</a> page.</p>
+</div>
+
+<style>
+    .event-placement.e-schedule .e-timeline-month-view .e-resource-left-td {
+        width: 180px;
+    }
+
+    .event-placement.e-schedule .employee-image {
+        width: 40px;
+        height: 40px;
+        float: left;
+        border-radius: 50%;
+        margin-right: 10px;
+    }
+
+    .event-placement.e-schedule .employee-name {
+        font-size: 13px;
+        font-weight: 500;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .event-placement.e-schedule .employee-designation {
+        font-size: 12px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+</style>

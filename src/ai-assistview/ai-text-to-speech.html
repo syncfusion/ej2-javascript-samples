@@ -5,8 +5,8 @@
 </div>
 <style>
 .integration-texttospeech-section {
-  height: 450px;
-  width: 450px;
+  height: 620px;
+  width: 70vw;
   margin: 0 auto;
 }
 .integration-texttospeech-section .banner-content {
@@ -22,48 +22,14 @@
 }
 </style>
 <div id="action-description">
-        <p>
-            This sample demonstrates the integration of
-            <code>Text-to-Speech</code> functionality with the AI AssistView
-            component. It allows users to convert AI-generated responses into
-            spoken audio using the browser's Web Speech API.
-        </p>
-    </div>
-    <div id="description">
-        <p>
-            In this example, the AI AssistView component is integrated with
-            <code>Text-to-Speech</code> functionality to enable voice-based
-            interaction with AI-generated responses.
-        </p>
-        <p>
-            The sample demonstrates the following features:
-        </p>
-        <ul>
-            <li>
-                The <code>responseToolbarSettings</code> includes a custom
-                <code>Read Aloud</code> button that extracts plain text from the
-                AI response and uses the browser's <code>SpeechSynthesis</code>
-                API to vocalize it.
-            </li>
-            <li>
-                The <code>SpeechSynthesisUtterance</code> interface is used to
-                manage speech playback, including toggling between play and stop
-                states.
-            </li>
-            <li>
-                The <code>toolbarSettings</code> adds a right-aligned
-                <code>Refresh</code> button to clear previous prompts.
-            </li>
-            <li>
-                Responses are streamed dynamically using the
-                <code>addPromptResponse</code> method, and the
-                <code>scrollToBottom</code> method ensures the latest response
-                is always visible.
-            </li>
-            <li>
-                Markdown content is rendered using the <code>Marked</code>
-                plugin for rich formatting in AI responses.
-            </li>
-        </ul>
-    </div>
+    <p>This sample demonstrates text-to-speech in AI AssistView. A seeded answer can be read aloud, and new prompts stream a response you can stop while it is generating.</p>
+</div>
+<div id="description">
+    <p>In this example, the sample demonstrates the following:</p>
+    <ul>
+        <li><code>responseToolbarSettings</code> adds Copy, Read Aloud, Like, and Need Improvement on each response.</li>
+        <li><code>prompts</code> seeds one question and answer so Read Aloud is available immediately.</li>
+        <li><a target="_blank" href="https://ej2.syncfusion.com/javascript/documentation/api/ai-assistview#promptrequest">promptRequest</a> handles new prompts. <code>enableStreaming</code> streams the answer through <code>addPromptResponse</code>, and <code>stopRespondingClick</code> aborts it.</li>
+        <li>The Marked library is loaded for Markdown in the response. <code>conversationStorage</code> set to <code>Memory</code> keeps the conversation for the session.</li>
+    </ul>
 </div>

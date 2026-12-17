@@ -17,6 +17,37 @@
     </div>
 </div>
 
+<div id="action-description">
+    <p>
+        This sample demonstrates real-time HTML preview functionality in the Rich Text Editor UI component using a side-by-side layout. Changes made to the editor content are reflected in the HTML source view.
+    </p>
+</div>
+
+<div id="description">
+    <p>
+        This sample integrates the Rich Text Editor UI component with the Splitter component and CodeMirror to provide a real-time HTML preview experience. The left pane contains the Rich Text Editor with formatting and content insertion tools, while the right pane displays the corresponding HTML source code.
+    </p>
+
+    <p>
+        The HTML preview functionality is achieved using the following configuration:
+    </p>
+
+    <ul>
+        <li>
+            <code>valueFormat</code> - Specifies HTML as the editor content format.
+        </li>
+        <li>
+            <code>getHtml()</code> - Retrieves the current HTML content of the editor.
+        </li>
+        <li>
+            <code>commandExecuted</code> and <code>change</code> - Synchronize the editor content with the HTML source view when editing and formatting operations are performed.
+        </li>
+    </ul>
+    <p>
+        The Splitter allows users to resize the editor and HTML source panes. Click the <b>Copy</b> button to copy the generated HTML source code to the clipboard.
+    </p>
+</div>
+
 <style>
   .html-preview-sample-view {
     width: 100%;
@@ -73,11 +104,6 @@
   .html-preview-splitter.e-splitter-horizontal,
   .html-preview-splitter.e-splitter-vertical {
     border-left: none;
-  }
-
-  .control-section {
-    padding: 0;
-    height: 450px;
   }
 
   .html-preview-splitter .CodeMirror {

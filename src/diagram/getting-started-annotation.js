@@ -191,6 +191,7 @@ this.default = function () {
         }
     ];
     // Initializes the diagram control
+    var diagramCreated = false;
     var diagram = new ej.diagrams.Diagram({
         // Set the dimensions of the diagram
         width: '100%', height: '550px',
@@ -271,7 +272,13 @@ this.default = function () {
             obj.constraints = ej.diagrams.ConnectorConstraints.None;
         },
         created: function (args) {
+            diagramCreated = true;
             diagram.fitToPage();
+        },
+        load: function () {
+            if (diagramCreated) {
+                setTimeout(function () { diagram.fitToPage(); }, 100);
+            }
         }
     });
     // Append the diagram to the HTML element with id 'diagram'

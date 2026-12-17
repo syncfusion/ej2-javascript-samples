@@ -1,8 +1,8 @@
 this.default = function () {
     var editor = new ej.richtexteditorui.RichTextEditorUI({
         placeholder: 'Compose your email...',
-        slashCommandSettings: {
-            enable: true
+        dialogSettings: {
+            target: 'body'
         },
         toolbarSettings: {
             items: [
@@ -11,11 +11,12 @@ this.default = function () {
                 'FontColor', 'BackgroundColor', '|',
                 'Formats', 'Alignment', '|',
                 'FontName', 'FontSize', '|',
-                'NumberFormatList', 'BulletFormatList', '|',
+                'NumberFormatList', 'BulletFormatList', 'Checklist', '|',
                 'Table', 'Image', 'Link', '|',
                 'Subscript', 'Superscript'
             ]
-        }
+        },
+        extensions: [ej.richtexteditorui.basicExtension, ej.richtexteditorui.slashCommandExtension, ej.richtexteditorui.fontFamilyExtension, ej.richtexteditorui.fontSizeExtension, ej.richtexteditorui.alignmentExtension, ej.richtexteditorui.backgroundColorExtension, ej.richtexteditorui.fontColorExtension, ej.richtexteditorui.imageExtension, ej.richtexteditorui.subscriptExtension, ej.richtexteditorui.superscriptExtension, ej.richtexteditorui.tableExtension, ej.richtexteditorui.calloutExtension, ej.richtexteditorui.checklistExtension, ej.richtexteditorui.collapsibleExtension, ej.richtexteditorui.checklistExtension]
     });
 
     editor.appendTo('#editor');

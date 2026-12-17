@@ -6,6 +6,23 @@
     </div>
 </div>
 
+<div id="action-description">
+    <p>This sample demonstrates the Chat UI component integrated with the Rich Text Editor UI component, where the
+        editor is placed in the chat footer to compose and send rich messages.</p>
+</div>
+
+<div id="description">
+    <p>The Rich Text Editor UI is hosted inside the chat footer, where the available width is limited by the chat
+        panel. The built-in dialogs are therefore hosted on the document body so that they are not clipped by the
+        narrow footer.</p>
+    <ul>
+        <li>
+            <code>dialogSettings.target</code> - Set to <code>'body'</code> to host the built-in dialogs on
+            <code>document.body</code> instead of inside the editor container.
+        </li>
+    </ul>
+</div>
+
 <style>
     .chat-section {
         height: 600px;

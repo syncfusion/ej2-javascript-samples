@@ -425,6 +425,7 @@ this.default = function () {
             }
         }
         //Initializes the diagram
+        var diagramCreated = false;
         var diagram = new ej.diagrams.Diagram({
             width: '100%', height: '550px', nodes: nodes, connectors: connectors,
             contextMenuSettings: {
@@ -443,7 +444,13 @@ this.default = function () {
                 return nodeDefaults(nodes); // Set the default node settings
             },
             created: function () {
+                diagramCreated = true;
                 diagram.fitToPage(); // Fit the diagram to the page when created    
+            },
+            load: function () {
+                if (diagramCreated) {
+                    setTimeout(function () { diagram.fitToPage(); }, 100);
+                }
             }
         });
         diagram.appendTo('#diagram');

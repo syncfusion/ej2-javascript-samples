@@ -8,10 +8,12 @@ this.default = function () {
         toolbarSettings: {
             items: [
                 'Bold', 'Italic', 'Underline', '|',
-                'Formats', 'BulletFormatList', 'NumberFormatList', '|',
-                'Link', 'Undo', 'Redo'
+                'FontColor', 'BackgroundColor',  '|',
+                'Formats', 'BulletFormatList', 'NumberFormatList', 'Checklist', '|',
+                'Link', 'Image', 'Table', '|', 'Undo', 'Redo'
             ]
-        }
+        },
+        extensions: [ej.richtexteditorui.basicExtension, ej.richtexteditorui.imageExtension, ej.richtexteditorui.checklistExtension, ej.richtexteditorui.tableExtension, ej.richtexteditorui.backgroundColorExtension, ej.richtexteditorui.fontColorExtension]
     });
 
     editor.appendTo('#editor');

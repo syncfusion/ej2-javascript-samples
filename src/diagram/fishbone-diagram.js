@@ -157,6 +157,7 @@ this.default = function () {
         createConnector('connector41', '5,5', 'Standardization', 'ellipse11', '#A52A2A')
     ];
     //Initializes diagram control
+    var diagramCreated = false;
     var diagram = new ej.diagrams.Diagram({
         // sets the height and width of the diagram
         width: '100%',
@@ -174,9 +175,17 @@ this.default = function () {
                 connector.id !== 'connector25' && connector.id !== 'connector26') {
                 connector.targetDecorator.style = { strokeColor: '#A52A2A', fill: '#A52A2A' };
             }
+        },
+        created: function () {
+            diagramCreated = true;
+            diagram.fitToPage({ mode: 'Height' });
+        },
+        load: function () {
+            if (diagramCreated) {
+                setTimeout(function () { diagram.fitToPage(); }, 100);
+            }
         }
     });
     diagram.appendTo('#diagram');
-    diagram.fitToPage({ mode: 'Height' });
 };
 

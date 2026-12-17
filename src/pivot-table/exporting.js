@@ -102,6 +102,13 @@ this.default = function () {
         height: 350,
         allowExcelExport: true,
         allowPdfExport: true,
+        allowHtmlExport: true,
+        allowImageExport: true,
+        showToolbar: true,
+        toolbar: ['Export', 'FieldList'],
+        exportComplete: function (args) {
+            console.log('Export completed: ' + args.type);
+        },
         showFieldList: true,
         allowConditionalFormatting: true,
         gridSettings: { columnWidth: 140 }
@@ -142,6 +149,12 @@ this.default = function () {
         }
         else if (exportType.value === 'csv') {
             pivotObj.csvExport();
+        }
+        else if (exportType.value === 'html') {
+            pivotObj.exportToHTML();
+        }
+        else if (['png', 'jpeg', 'svg'].indexOf(exportType.value) > -1) {
+            pivotObj.exportToImage(exportType.value.toUpperCase());
         }
         else {
             var pdfExportProperties = {

@@ -7,21 +7,13 @@
 <style>
 
 .attachment-aiassistview {
-    height: 600px;
-    width: 60vw;
+    height: 620px;
+    width: 70vw;
     margin: 0 auto;
 }
 
 .attachment-aiassistview .banner-content .e-assistview-icon:before {
     font-size: 35px;
-}
-
-.attachment-aiassistview .banner-content {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    height: 330px;
-    text-align: center;
 }
 
 @media only screen and (max-width: 750px) {
@@ -33,8 +25,14 @@
 </style>
 
 <div id="action-description">
-    <p>This sample demonstrates how users can attach files while interacting with the AI AssistView. The control enables file uploads to enhance the context of conversations and responses.</p>
+    <p>This sample demonstrates file attachments in AI AssistView. Attach files with a prompt, or send a suggestion, and stop the streamed response while it is generating.</p>
 </div>
 <div id="description">
-    <p>In this example, the <a target="_blank" href="https://ej2.syncfusion.com/javascript/documentation/api/ai-assistview/#enableattachments">enableAttachments</a> property is set to <code>true</code> to enable file attachments. By, using the <a target="_blank" href="https://ej2.syncfusion.com/javascript/documentation/api/ai-assistview/#attachmentsettings">attachmentSettings</a> configure the <a target="_blank" href="https://ej2.syncfusion.com/javascript/documentation/api/ai-assistview/attachmentSettings/#saveurl">saveUrl</a> and <a target="_blank" href="https://ej2.syncfusion.com/javascript/documentation/api/ai-assistview/attachmentSettings/#removeurl">removeUrl</a> to allow file uploads for the attached files. Additionally, the <a target="_blank" href="https://ej2.syncfusion.com/javascript/documentation/api/ai-assistview/#bannertemplate">bannerTemplate</a> customizes the banner message, and <a target="_blank" href="https://ej2.syncfusion.com/javascript/documentation/api/ai-assistview/#toolbarsettings">toolbarSettings</a> includes a right-aligned <code>Refresh</code> button. The <a target="_blank" href="https://ej2.syncfusion.com/javascript/documentation/api/ai-assistview/#promptsuggestions">promptSuggestions</a> feature offers suggested prompts, while <a target="_blank" href="https://ej2.syncfusion.com/javascript/documentation/api/ai-assistview/#promptrequest">promptRequest</a> handles user queries.</p>
+    <p>In this example, the sample demonstrates the following:</p>
+    <ul>
+        <li><a target="_blank" href="https://ej2.syncfusion.com/javascript/documentation/api/ai-assistview/#enableattachments">enableAttachments</a> turns file attachments on.</li>
+        <li><a target="_blank" href="https://ej2.syncfusion.com/javascript/documentation/api/ai-assistview/#attachmentsettings">attachmentSettings</a> sets <code>saveUrl</code> and <code>removeUrl</code> for upload and removal.</li>
+        <li><a target="_blank" href="https://ej2.syncfusion.com/javascript/documentation/api/ai-assistview/#bannertemplate">bannerTemplate</a> customizes the banner, and <a target="_blank" href="https://ej2.syncfusion.com/javascript/documentation/api/ai-assistview/#promptsuggestions">promptSuggestions</a> offers suggested prompts.</li>
+        <li><a target="_blank" href="https://ej2.syncfusion.com/javascript/documentation/api/ai-assistview/#promptrequest">promptRequest</a> handles the prompt. <code>enableStreaming</code> streams the answer, and <code>stopRespondingClick</code> aborts it. <code>conversationStorage</code> set to <code>Memory</code> keeps the conversation for the session.</li>
+    </ul>
 </div>

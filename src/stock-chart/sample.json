@@ -188,6 +188,20 @@
             }
         },
         {
+            "url": "data-grouping",
+            "name": "Data Grouping",
+            "type": "new",
+            "description":"This demo for Essential<sup>®</sup> JS2 Stock Chart control shows hourly candle data grouped by interval (1H to 1M) and filtered by range (5D to All).",
+            "category": "Stock Chart",
+            "api": {
+                "StockChart": [
+                    "series.dataGrouping",
+                    "enablePeriodSelector",
+                    "zoomSettings"
+                ]
+            }
+        },
+        {
             "url": "stock-events",
             "name": "Stock Events",
             "description":"This demo for Essential JS2 Stock Chart control shows how to render and configure the stock events in stock chart.",
@@ -203,7 +217,6 @@
         {
             "url": "live-candlestick-chart",
             "name": "Live Candlestick Chart",
-             "type": "new",
             "description":"This demo for Essential JS2 Stock Chart control shows a real-time candlestick chart driven by a local data source and updated with series.setData and series.addPoint.",
             "category": "Stock Chart",
             "api": {

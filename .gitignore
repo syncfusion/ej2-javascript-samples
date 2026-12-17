@@ -10,3 +10,4 @@ src/common/api-table
 src/common/api-table.json
 !src/common/api-table-generator.js
 !styles/highlight.css
+!src/common/accessibility/axe.min.js

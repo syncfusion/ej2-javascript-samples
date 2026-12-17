@@ -2,16 +2,39 @@
     "name": "Form Builder",
     "directory": "form-builder",
     "category": "Forms",
-    "type": "preview",
+    "type": "update",
     "samples": [
         {
             "url": "default",
             "name": "Default Functionalities ",
             "category": "Form Builder",
-            "type": "new",
+            "type": "update",
              "sourceFiles":[
                 { "displayName": "default.html", "path":"src/form-builder/default.html" },
                 { "displayName": "default.js", "path":"src/form-builder/default.js" }
+            ]
+        },
+        {
+            "url": "ai-assistant",
+            "name": "AI Assistant",
+            "description": "This example demonstrates the AI Assistant functionality in the Form Builder component.",
+            "category": "Form Builder",
+            "type": "new",
+            "sourceFiles": [
+                { "displayName": "ai-assistant.html", "path": "src/form-builder/ai-assistant.html" },
+                { "displayName": "ai-assistant.js", "path": "src/form-builder/ai-assistant.js" },
+                { "displayName": "prompt.js", "path": "prompt.js" }
+            ]
+        },
+        {
+            "url": "inline-editing",
+            "name": "Inline Editing",
+            "description": "This example demonstrates the inline editing functionality in the Form Builder component.",
+            "category": "Form Builder",
+            "type": "new",
+            "sourceFiles": [
+                { "displayName": "inline-editing.html", "path": "src/form-builder/inline-editing.html" },
+                { "displayName": "inline-editing.js", "path": "src/form-builder/inline-editing.js" }
             ]
         }
     ]

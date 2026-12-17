@@ -136,7 +136,6 @@ var yesBranchDirection = new ej.dropdowns.DropDownList({
             }
         }
         diagram.dataBind();
-        diagram.doLayout();
     }
 });
 yesBranchDirection.appendTo('#yesBranchDirection');
@@ -159,7 +158,6 @@ var noBranchDirection = new ej.dropdowns.DropDownList({
             }
         }
         diagram.dataBind();
-        diagram.doLayout();
     }
 });
 noBranchDirection.appendTo('#noBranchDirection');

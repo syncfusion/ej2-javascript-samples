@@ -1,0 +1,157 @@
+<div class="col-lg-8 control-section" style="width:64%">
+    <style>
+        .barcode-sample-gs1datamatrix-preview {
+            margin: 14px 17px;
+            min-width: 280px;
+            min-height: 280px;
+            display: grid;
+            place-items: center;
+            border: 2px solid lightgray;
+            padding: 24px
+        }
+        
+        .barcode-sample-gs1datamatrix-preview .centercontrol {
+            margin: auto
+        }
+        
+        #propertypanel_gs1datamatrix .sb-child-row {
+            margin-top: 8px
+        }
+        
+        #propertypanel_gs1datamatrix .top {
+            margin-top: 10px
+        }
+        
+        #symbol-info-gs1datamatrix {
+            margin: 12px 0 0;
+            min-height: 20px;
+            font-size: 13px;
+            font-weight: 600
+        }
+        
+        #invalid-message-gs1datamatrix {
+            display: none;
+            margin: 12px 14px;
+            padding: 8px 10px;
+            color: #a4262c;
+            background: #fde7e9
+        }
+        
+        #invalid-message-gs1datamatrix.visible {
+            display: block
+        }
+        #propertypanel_gs1datamatrix label[for="textVisibility_gs1datamatrix"],
+        #propertypanel_gs1datamatrix label[for="svgMode_gs1datamatrix"] {
+            font-weight: normal;
+        }
+    </style>
+    <div class="content-wrapper" style="width:100%;min-height: 510px">
+        <div class="barcode-sample-gs1datamatrix-preview">
+            <div class="centercontrol" id="barcode_gs1datamatrix"></div>
+        </div>
+        <p id="symbol-info-gs1datamatrix" class="symbol-info" role="status"></p>
+        <div id="invalid-message-gs1datamatrix" role="alert"></div>
+    </div>
+</div>
+<div class="col-lg-4 property-section" style="padding-right:0;min-width:36%">
+    <div class="property-panel-header">Properties</div>
+    <div id="propertypanel_gs1datamatrix" class="e-remove-selection">
+        <div class="property-section-content">
+            <div class="row sb-child-row">
+                <div class="col-xs-2 top barcode-panel-left">Value</div>
+                <div class="col-xs-10 barcode-panel-left">
+                    <input id="barcodeValue_gs1datamatrix" type="text" class="form-control" />
+                </div>
+            </div>
+            <div class="row sb-child-row">
+                <div class="col-xs-2 top barcode-panel-left">Width</div>
+                <div class="col-xs-4 barcode-panel-left">
+                    <input id="width_gs1datamatrix" />
+                </div>
+                <div class="col-xs-2 top barcode-panel-left">Height</div>
+                <div class="col-xs-4 barcode-panel-left">
+                    <input id="height_gs1datamatrix" />
+                </div>
+            </div>
+            <div class="row sb-child-row">
+                <div class="col-xs-3 top barcode-panel-left">Display Text</div>
+                <div class="col-xs-9 barcode-panel-left">
+                    <input id="displayText_gs1datamatrix" />
+                </div>
+            </div>
+            <div class="row sb-child-row">
+                <div class="col-xs-6 barcode-panel-left">
+                    <input type="checkbox" id="textVisibility_gs1datamatrix" checked="checked" />
+                    <label for="textVisibility_gs1datamatrix">Text Visibility</label>
+                </div>
+                <div class="col-xs-6 barcode-panel-left">
+                    <input type="checkbox" id="svgMode_gs1datamatrix" checked="checked" />
+                    <label for="svgMode_gs1datamatrix">SVG Mode</label>
+                </div>
+            </div>
+            <div class="row sb-child-row">
+                <div class="col-xs-3 barcode-panel-left">Background</div>
+                <div class="col-xs-3 barcode-panel-left">
+                    <input id="bgColor_gs1datamatrix" type="color" />
+                </div>
+                <div class="col-xs-3 barcode-panel-left">Foreground</div>
+                <div class="col-xs-3 barcode-panel-left">
+                    <input id="foreColor_gs1datamatrix" type="color" />
+                </div>
+            </div>
+            <div class="row sb-child-row">
+                <div class="col-xs-4 top barcode-panel-left">Encoding</div>
+                <div class="col-xs-8 barcode-panel-left">
+                    <input id="encoding_gs1datamatrix" />
+                </div>
+            </div>
+            <div class="row sb-child-row">
+                <div class="col-xs-4 top barcode-panel-left">Symbol Size</div>
+                <div class="col-xs-8 barcode-panel-left">
+                    <input id="size_gs1datamatrix" />
+                </div>
+            </div>
+            <div class="property-panel-header">Margin</div>
+            <div class="row sb-child-row">
+                <div class="col-xs-2 top barcode-panel-left">Left</div>
+                <div class="col-xs-4 barcode-panel-left">
+                    <input id="marginLeft_gs1datamatrix" />
+                </div>
+                <div class="col-xs-2 top barcode-panel-left">Right</div>
+                <div class="col-xs-4 barcode-panel-left">
+                    <input id="marginRight_gs1datamatrix" />
+                </div>
+            </div>
+            <div class="row sb-child-row">
+                <div class="col-xs-2 top barcode-panel-left">Top</div>
+                <div class="col-xs-4 barcode-panel-left">
+                    <input id="marginTop_gs1datamatrix" />
+                </div>
+                <div class="col-xs-2 top barcode-panel-left">Bottom</div>
+                <div class="col-xs-4 barcode-panel-left">
+                    <input id="marginBottom_gs1datamatrix" />
+                </div>
+            </div>
+            <div class="row sb-child-row">
+                <div class="col-xs-6 top barcode-panel-left">
+                    <button id="downloadBtn_gs1datamatrix">Download PNG</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="action-description">
+    <p>This sample demonstrates how to generate a <code>GS1 DataMatrix</code> barcode. Its compact two-dimensional symbol encodes GS1 application identifiers for item identification and traceability labels.</p>
+</div>
+<div id="description">
+    <p>Customize the barcode with the following options:</p>
+    <ul>
+        <li>GS1 data: Enter a GS1 element string in <code>value</code>.</li>
+        <li>Size and encoding: Adjust the symbol <code>size</code> and data <code>encoding</code>.</li>
+        <li>Dimensions: Set <code>width</code> and <code>height</code> to control the rendered symbol size.</li>
+        <li>Colors: Set <code>backgroundColor</code> and <code>foreColor</code> to customize the symbol.</li>
+        <li>Text display: Edit <code>displayText.text</code> and toggle <code>displayText.visibility</code>.</li>
+        <li>Spacing: Adjust the left, right, top, and bottom values in <code>margin</code>.</li>
+        <li>Export: Use Download PNG to save the generated DataMatrix as an image.</li>
+    </ul>
+</div>

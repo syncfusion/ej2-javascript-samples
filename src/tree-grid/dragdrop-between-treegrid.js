@@ -6,7 +6,7 @@ this.default = function () {
         pageSettings: { pageCount: 2 },
         childMapping: 'subtasks',
         allowRowDragAndDrop: true,
-        rowDropSettings: { targetID: 'destTree' },
+        rowDropSettings: { targetID: ['destTree'] },
         selectionSettings: { type: 'Multiple' },
         columns: [
                 { field: 'taskID', headerText: 'Task ID', isPrimaryKey: true, width: 90, textAlign: 'Right' },
@@ -27,7 +27,7 @@ this.default = function () {
         pageSettings: { pageCount: 2 },
         childMapping: 'subtasks',
         allowRowDragAndDrop: true,
-        rowDropSettings: { targetID: 'TreeGrid' },
+        rowDropSettings: { targetID: ['TreeGrid'] },
         selectionSettings: { type: 'Multiple' },
         columns: [
                 { field: 'taskID', headerText: 'Task ID', isPrimaryKey: true, width: 90, textAlign: 'Right' },

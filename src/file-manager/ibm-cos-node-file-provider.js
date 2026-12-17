@@ -2,7 +2,7 @@
  * File Manager sample with IBM Cloud Object Storage service
  */
 this.default = function() {
-    var hostUrl = 'https://ej2-ibm-cos-node-file-provider.azurewebsites.net/';
+    var hostUrl = 'https://ibm-service.syncfusion.com/';
     var fileObject = new ej.filemanager.FileManager({
             ajaxSettings: {
                 url: hostUrl,

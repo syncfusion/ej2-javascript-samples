@@ -1,0 +1,67 @@
+<div class="col-lg-9 control-section">
+    <div class="content-wrapper">
+        <div id="Schedule"></div>
+    </div>
+</div>
+
+<div class="col-lg-3 property-section event-spacing-property">
+    <table id="property" title="Properties">
+        <tbody>
+            <tr>
+                <td>
+                    <div class="property-label" id="gap-label">Event Gap</div>
+                    <div id="gap-slider" role="slider" aria-labelledby="gap-label"></div>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <div class="property-label" id="lead-label">Event Leading Space</div>
+                    <div id="lead-slider" role="slider" aria-labelledby="lead-label"></div>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <div class="property-label" id="trail-label">Event Trailing Space</div>
+                    <div id="trail-slider" role="slider" aria-labelledby="trail-label"></div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<style>
+    /* Event Spacing property-panel styles */
+    .event-spacing-property td {
+        padding: 18px 16px 14px;
+    }
+
+    .event-spacing-property .property-label {
+        margin-bottom: 14px;
+    }
+
+    .event-spacing-property #gap-slider div,
+    .event-spacing-property #lead-slider div,
+    .event-spacing-property #trail-slider div {
+        padding: 0;
+    }
+</style>
+
+<div id="action-description">
+    <p>
+        This sample demonstrates the event spacing feature of the Scheduler, which controls the space around
+        overlapping appointments so they are easier to tell apart.
+    </p>
+</div>
+
+<div id="description">
+    <p>
+        Event spacing is set with the <code>eventSpacing</code> property, which has three options: <code>gap</code>,
+        <code>leadingSpace</code>, and <code>trailingSpace</code>.
+    </p>
+    <p>
+        Gap is the space between two adjacent appointments,
+        Leading Space is the space before the first appointment in a group of overlapping appointments, and Trailing
+        Space is the space after the last one. Use the sliders in the property panel to change each value.
+    </p>
+    <p>Looking for a complete overview of the JavaScript Scheduler component, including its features, documentation, demos, and pricing? Visit the <a href="https://www.syncfusion.com/scheduler-sdk/javascript-scheduler" target="_blank" rel="noopener noreferrer">JavaScript Scheduler</a> page.</p>
+</div>

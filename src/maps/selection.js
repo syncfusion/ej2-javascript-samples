@@ -37,17 +37,19 @@ this.default = function () {
                     popup.style.display = 'none';
                     closebutton.style.display = 'none';
                 };
-                if (browser !== 'mozilla') {
-                    state.innerText = args.data.State;
-                    winner.innerText = args.data.Candidate;
-                    trumpvote.innerText = args.data.Trump + '%';
-                    clintonvote.innerText = args.data.Clinton + '%';
-                }
-                else {
-                    state.textContent = args.data.State;
-                    winner.textContent = args.data.Candidate;
-                    trumpvote.textContent = args.data.Trump + '%';
-                    clintonvote.textContent = args.data.Clinton + '%';
+                if (!ej.base.isNullOrUndefined(args.data)) {
+                    if (browser !== 'mozilla') {
+                        state.innerText = args.data.State;
+                        winner.innerText = args.data.Candidate;
+                        trumpvote.innerText = args.data.Trump + '%';
+                        clintonvote.innerText = args.data.Clinton + '%';
+                    }
+                    else {
+                        state.textContent = args.data.State;
+                        winner.textContent = args.data.Candidate;
+                        trumpvote.textContent = args.data.Trump + '%';
+                        clintonvote.textContent = args.data.Clinton + '%';
+                    }
                 }
             }
         },

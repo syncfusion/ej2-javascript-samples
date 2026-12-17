@@ -7,7 +7,8 @@
 <style>
 
     .views-aiassistview {
-        width: max(50%, 500px);
+        height: 620px;
+        width: 70vw;
         margin: 30px auto;
     }
 
@@ -92,16 +93,13 @@
 </style>
 
 <div id="action-description">
-    <p>This sample demonstrates the different view available for the AI AssistView control.</p>
+    <p>This sample demonstrates custom views in AI AssistView. Switch between a prompt view, a response view, and a custom view from the view header.</p>
 </div>
 <div id="description">
-    <p>In this example, the AI AssistView control is configured with three distinct views using the  <a target="_blank" href="https://ej2.syncfusion.com/javascript/documentation/api/ai-assistview#views">views</a> property.</p>
-    <p>
-        Each view displays its own unique content:
-        <ul>
-            <li>The <code>prompt</code> view includes a textarea with a <code>Generate</code> button and displays a list of suggestions</li>
-            <li>The <code>response</code> view shows the generated response with a copy option.</li>
-            <li>The <code>custom</code> view allows to display the custom content.</li>
-        </ul>
-    </p>
+    <p>In this example, the <a target="_blank" href="https://ej2.syncfusion.com/javascript/documentation/api/ai-assistview#views">views</a> property defines three views, each with its own <code>viewTemplate</code>:</p>
+    <ul>
+        <li><b>Prompt</b> contains a textarea, a Generate Prompt button, and suggestions. Choosing a suggestion fills the textarea. Generate Prompt is enabled only when the textarea has text.</li>
+        <li><b>Response</b> is selected by setting <code>activeView</code> after Generate Prompt. It shows a loading skeleton, then the generated answer and a Copy button.</li>
+        <li><b>Custom</b> displays the custom view content.</li>
+    </ul>
 </div>

@@ -7,21 +7,13 @@
 <style>
 
 .telemetry-aiassistview {
-    height: 600px;
-    width: 60vw;
+    height: 620px;
+    width: 70vw;
     margin: 0 auto;
 }
 
 .telemetry-aiassistview .banner-content .e-assistview-icon:before {
     font-size: 35px;
-}
-
-.telemetry-aiassistview .banner-content {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    height: 330px;
-    text-align: center;
 }
 
 @media only screen and (max-width: 750px) {
@@ -33,8 +25,13 @@
 </style>
 
 <div id="action-description">
-    <p>This sample demonstrates the telemetry functionality in the AI AssistView. When enabled, it captures per-turn metrics such as response duration, streaming chunks, model identifier, and token usage, and reports them on every response.</p>
+    <p>This sample demonstrates response metrics in AI AssistView. Send a prompt or pick a suggestion and inspect the metrics reported for that turn.</p>
 </div>
 <div id="description">
-    <p>In this example, the <a target="_blank" href="https://ej2.syncfusion.com/javascript/documentation/api/ai-assistview#telemetrysettings">telemetrySettings</a> <code>enable</code> property is set to <code>true</code>, so each prompt/response turn automatically reports its metrics. Additionally, the <a target="_blank" href="https://ej2.syncfusion.com/javascript/documentation/api/ai-assistview#bannertemplate">bannerTemplate</a> customizes the banner content, and <a target="_blank" href="https://ej2.syncfusion.com/javascript/documentation/api/ai-assistview#toolbarsettings">toolbarSettings</a> adds custom toolbar items like a right-aligned <code>Refresh</code> button. The <a target="_blank" href="https://ej2.syncfusion.com/javascript/documentation/api/ai-assistview#promptsuggestions">promptSuggestions</a> provides AI prompt suggestions, and <a target="_blank" href="https://ej2.syncfusion.com/javascript/documentation/api/ai-assistview#promptrequest">promptRequest</a> handles prompt requests when triggered. Hover the duration chip shown in the response toolbar to inspect the metric breakdown for that turn.</p>
+    <p>In this example, the sample demonstrates the following:</p>
+    <ul>
+        <li><code>showResponseMetrics</code> is set to <code>true</code> so each response can show its turn metrics.</li>
+        <li><a target="_blank" href="https://ej2.syncfusion.com/javascript/documentation/api/ai-assistview#promptrequest">promptRequest</a> sends the prompt to the AI service. <code>enableStreaming</code> streams the answer through <code>addPromptResponse</code>.</li>
+        <li><a target="_blank" href="https://ej2.syncfusion.com/javascript/documentation/api/ai-assistview#bannertemplate">bannerTemplate</a> customizes the banner, and <a target="_blank" href="https://ej2.syncfusion.com/javascript/documentation/api/ai-assistview#promptsuggestions">promptSuggestions</a> offers suggested prompts. <code>conversationStorage</code> set to <code>Memory</code> keeps the conversation for the session.</li>
+    </ul>
 </div>

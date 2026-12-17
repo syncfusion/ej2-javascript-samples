@@ -134,6 +134,7 @@ this.default = function () {
     }
 
     //Initializes diagram control
+    var diagramCreated = false;
     var diagram = new ej.diagrams.Diagram({
         width: '100%', height: '550px', connectors: connectors, nodes: nodes,
         getConnectorDefaults: getConnectorDefaults,
@@ -142,6 +143,15 @@ this.default = function () {
         tooltip: {
             content: getcontent(), position: 'TopLeft', relativeMode: 'Object',
             animation: { open: { effect: 'FadeZoomIn', delay: 100 }, close: { effect: 'FadeZoomOut', delay: 100 } }
+        },
+        created: function () {
+            diagramCreated = true;
+            diagram.fitToPage({ mode: 'Width' });
+        },
+        load: function () {
+            if (diagramCreated) {
+                setTimeout(function () { diagram.fitToPage(); }, 100);
+            }
         }
     });
     diagram.appendTo('#diagram');
@@ -234,7 +244,6 @@ this.default = function () {
         }
     });
     animation.appendTo('#duration');
-    diagram.fitToPage({ mode: 'Width' });
     //checkbox is used to enable or disable the sticky mode.
     var stickyMode = new ej.buttons.CheckBox({
         checked: false,

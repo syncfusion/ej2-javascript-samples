@@ -124,9 +124,11 @@ this.default = function () {
                 placeholder: 'Type a message...',
                 valueFormat: 'html',
 
-                slashCommandSettings: {
-                    enable: true
+                dialogSettings: {
+                    target: 'body'
                 },
+
+                extensions: [ej.richtexteditorui.basicExtension, ej.richtexteditorui.slashCommandExtension, ej.richtexteditorui.fontSizeExtension, ej.richtexteditorui.codeBlockExtension, ej.richtexteditorui.backgroundColorExtension, ej.richtexteditorui.fontColorExtension, ej.richtexteditorui.imageExtension, ej.richtexteditorui.calloutExtension, ej.richtexteditorui.checklistExtension, ej.richtexteditorui.collapsibleExtension, ej.richtexteditorui.tableExtension],
 
                 toolbarSettings: {
                     position: 'Bottom',
@@ -138,6 +140,7 @@ this.default = function () {
                         '|',
                         'BulletFormatList',
                         'NumberFormatList',
+                        'Checklist',
                         '|',
                         'Formats',
                         'FontColor',
@@ -148,6 +151,7 @@ this.default = function () {
                         'Link',
                         'CodeBlock',
                         'Image',
+                        'Table',
                         '|',
                         {
                             align: 'Right',

@@ -6,32 +6,56 @@
         <table id="property" title="Properties" style="width: 100%">
             <tr style="height: 50px">
                 <td style="width: 50%">
-                    <div>Series Type:
-                    </div>
+                    <div>Series Type</div>
                 </td>
                 <td style="width: 50%;">
                     <div>
-                        <select id="SelectSeriesType">				 
-                                                <option>Column</option>
-                                                <option>SplineArea</option>
-                                                <option>Spline</option>
-                                            </select>
+                        <select id="SelectSeriesType">
+                            <option>Column</option>
+                            <option>Bar</option>
+                            <option>Area</option>
+                            <option>Line</option>
+                            <option>Spline</option>
+                        </select>
                     </div>
                 </td>
             </tr>
             <tr style="height: 50px">
                 <td style="width: 50%">
-                    <div>Empty Point Mode:
-                    </div>
+                    <div>Missing Y Values</div>
                 </td>
                 <td style="width: 50%;">
                     <div>
-                        <select id="emptypointmode">				 
-                                                    <option>Gap</option>
-                                                    <option>Drop</option>
-                                                    <option>Average</option>
-                                                    <option>Zero</option>
-                                                </select>
+                        <select id="emptypointmode">
+                            <option>Gap</option>
+                            <option>Drop</option>
+                            <option>Average</option>
+                            <option>Zero</option>
+                        </select>
+                    </div>
+                </td>
+            </tr>
+            <tr style="height: 50px">
+                <td style="width: 50%">
+                    <div>Missing X Values</div>
+                </td>
+                <td style="width: 50%;">
+                    <div>
+                        <select id="xvaluemode">
+                            <option>Gap</option>
+                            <option>Drop</option>
+                            <option>Show</option>
+                        </select>
+                    </div>
+                </td>
+            </tr>
+            <tr style="height: 50px">
+                <td style="width: 50%">
+                    <div>Replacement X Value Text</div>
+                </td>
+                <td style="width: 50%;">
+                    <div>
+                        <input type="text" id="xvaluetext" aria-label="Text shown for records without an X value" />
                     </div>
                 </td>
             </tr>
@@ -39,24 +63,30 @@
     </div>
 </div>
 <div id="action-description">
-    <p>
-        This sample illustrates the annual profit by product analysis of an organization with empty point functionality.
-    </p>
+<p>This sample shows how a Chart with a category axis handles missing values. Records whose X value is <code>null</code>, <code>undefined</code> or an empty string, and records whose Y value is <code>null</code> or <code>undefined</code>, are rendered as empty points according to <code>emptyPointSettings</code>.</p>
 </div>
 <div id="description">
-    <p>
-        In this example, you can see how to render and configure empty points for a chart. Users can customize the empty points using <code>ChartEmptyPointSettings</code> in series. Default empty point <a target="_blank" href="https://ej2.syncfusion.com/documentation/javascript/api/accumulation-chart/emptyPointSettings/#mode" aria-label="Navigate to the mode property reference for JavaScript Chart EmptyPointSettings">mode</a> is Gap.
-    </p>
-    <p>
-        <code>Tooltip</code> is enabled in this example, to see the tooltip in action, hover a point or tap on a point in touch enabled devices.
-    </p>
-    <br>
+<p>In this example, the medals won by leading nations at the Tokyo 2020 Olympic Games are plotted on a category axis. One record has no country name (X is <code>null</code>) and another has no medal count (Y is <code>null</code>). Use the property panel to choose how each kind of missing value is handled. The default empty point <code>mode</code> is Gap, and the default <code>xValueMode</code> in this sample is Show.</p>
+<ul>
+<li><a target="_blank" rel="noopener noreferrer" href="https://ej2.syncfusion.com/documentation/api/chart/emptypointsettings/#mode" aria-label="emptyPointSettings mode API reference"><code>mode</code></a> controls points with a missing Y value: <code>Gap</code>, <code>Drop</code>, <code>Average</code> or <code>Zero</code>.</li>
+<li><code>xValueMode</code> controls points with a missing X value: <code>Gap</code> keeps a blank category slot and breaks the series, <code>Drop</code> removes the point and its slot, and <code>Show</code> plots the point under the label given in <code>xValueText</code>.</li>
+<li><code>xValueText</code> is the text shown in the axis label, tooltip and data label when <code>xValueMode</code> is <code>Show</code>. Only this label is highlighted on the axis.</li>
+</ul>
+<p><code>xValueMode</code> and <code>xValueText</code> apply only to the Category axis. On Numeric, DateTime and Logarithmic axes, points with a missing X value are always dropped.</p>
+<p><code>Tooltip</code> is enabled in this example. Hover a point, or tap it on touch enabled devices, to see its original values. A missing X or Y field is flagged in the tooltip.</p>
+
     <p>
         More information on the empty points can be found in this
         <a target="_blank" href="https://ej2.syncfusion.com/documentation/chart/working-with-data/#empty-points" aria-label="Navigate to the documentation for Empty points in JavaScript Chart control">documentation section</a>.
     </p>
 </div>
 <style>
+.ep-callout { margin: 8px 24px 20px; padding-top: 14px; border-top: 1px solid var(--ep-line, #e5e7eb); }
+.ep-callout-title { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ep-muted, #6b7280); margin-bottom: 10px; }
+.ep-pills { display: flex; flex-wrap: wrap; gap: 10px; }
+.ep-pill { display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px; border-radius: 12px; font-size: 13px; background: var(--ep-tint, #fdecef); color: var(--ep-accent, #d81b60); }
+.ep-pill code { font-family: ui-monospace, Consolas, monospace; color: inherit; background: transparent; padding: 0; }
+.ep-pill b { color: var(--ep-text, #111827); }
     #control-container {
         padding: 0px !important;
     }

@@ -1,0 +1,140 @@
+<div class="col-lg-8 control-section" style="width: 64%">
+    <style>
+        .barcode-sample-gs1databaromnidirectional-preview {
+            margin: 14px 17px;
+            min-width: 280px;
+            min-height: 280px;
+            display: grid;
+            place-items: center;
+            border: 2px solid lightgray;
+            padding: 24px
+        }
+        
+        .barcode-sample-gs1databaromnidirectional-preview .centercontrol {
+            margin: auto
+        }
+        
+        #propertypanel_gs1databaromnidirectional .sb-child-row {
+            margin-top: 8px
+        }
+        
+        #propertypanel_gs1databaromnidirectional .top {
+            margin-top: 10px
+        }
+        
+        #symbol-info-gs1databaromnidirectional {
+            margin: 12px 0 0;
+            min-height: 20px;
+            font-size: 13px;
+            font-weight: 600
+        }
+        
+        #invalid-message-gs1databaromnidirectional {
+            display: none;
+            margin: 12px 14px;
+            padding: 8px 10px;
+            color: #a4262c;
+            background: #fde7e9
+        }
+        
+        #invalid-message-gs1databaromnidirectional.visible {
+            display: block
+        }
+    </style>
+    <div class="content-wrapper" style="width: 100%; height: 450px;">
+        <div class="barcode-sample-gs1databaromnidirectional-preview">
+            <div class="centercontrol" id="barcode_gs1databaromnidirectional"></div>
+        </div>
+        <p id="symbol-info-gs1databaromnidirectional" class="symbol-info" role="status"></p>
+        <div id="invalid-message-gs1databaromnidirectional" role="alert"></div>
+    </div>
+</div>
+<div class="col-lg-4 property-section" style="padding-right:0;min-width:36%">
+    <div class="property-panel-header">Properties</div>
+    <div id="propertypanel_gs1databaromnidirectional" class="e-remove-selection">
+        <div class="property-section-content">
+            <div class="row sb-child-row">
+                <div class="col-xs-2 top barcode-panel-left">Value</div>
+                <div class="col-xs-10 barcode-panel-left">
+                    <input id="barcodeValue_gs1databaromnidirectional" type="text" class="form-control" />
+                </div>
+            </div>
+            <div class="row sb-child-row">
+                <div class="col-xs-2 top barcode-panel-left">Width</div>
+                <div class="col-xs-4 barcode-panel-left">
+                    <input id="width_gs1databaromnidirectional" />
+                </div>
+                <div class="col-xs-2 top barcode-panel-left">Height</div>
+                <div class="col-xs-4 barcode-panel-left">
+                    <input id="height_gs1databaromnidirectional" />
+                </div>
+            </div>
+            <div class="row sb-child-row">
+                <div class="col-xs-3 top barcode-panel-left">Display Text</div>
+                <div class="col-xs-9 barcode-panel-left">
+                    <input id="displayText_gs1databaromnidirectional" />
+                </div>
+            </div>
+            <div class="row sb-child-row">
+                <div class="col-xs-6 barcode-panel-left">
+                    <input type="checkbox" id="textVisibility_gs1databaromnidirectional" checked="checked" />
+                    <label for="textVisibility_gs1databaromnidirectional">Text Visibility</label>
+                </div>
+                <div class="col-xs-6 barcode-panel-left">
+                    <input type="checkbox" id="svgMode_gs1databaromnidirectional" checked="checked" />
+                    <label for="svgMode_gs1databaromnidirectional">SVG Mode</label>
+                </div>
+            </div>
+            <div class="row sb-child-row">
+                <div class="col-xs-3 barcode-panel-left">Background</div>
+                <div class="col-xs-3 barcode-panel-left">
+                    <input id="bgColor_gs1databaromnidirectional" type="color" />
+                </div>
+                <div class="col-xs-3 barcode-panel-left">Foreground</div>
+                <div class="col-xs-3 barcode-panel-left">
+                    <input id="foreColor_gs1databaromnidirectional" type="color" />
+                </div>
+            </div>
+            <div class="property-panel-header">Margin</div>
+            <div class="row sb-child-row">
+                <div class="col-xs-2 top barcode-panel-left">Left</div>
+                <div class="col-xs-4 barcode-panel-left">
+                    <input id="marginLeft_gs1databaromnidirectional" />
+                </div>
+                <div class="col-xs-2 top barcode-panel-left">Right</div>
+                <div class="col-xs-4 barcode-panel-left">
+                    <input id="marginRight_gs1databaromnidirectional" />
+                </div>
+            </div>
+            <div class="row sb-child-row">
+                <div class="col-xs-2 top barcode-panel-left">Top</div>
+                <div class="col-xs-4 barcode-panel-left">
+                    <input id="marginTop_gs1databaromnidirectional" />
+                </div>
+                <div class="col-xs-2 top barcode-panel-left">Bottom</div>
+                <div class="col-xs-4 barcode-panel-left">
+                    <input id="marginBottom_gs1databaromnidirectional" />
+                </div>
+            </div>
+            <div class="row sb-child-row">
+                <div class="col-xs-6 top barcode-panel-left">
+                    <button id="downloadBtn_gs1databaromnidirectional">Download PNG</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="action-description">
+    <p>This sample demonstrates how to generate a GS1 DataBar Omnidirectional barcode. It encodes a 14-digit GTIN in a compact symbol designed for omnidirectional scanning at retail point of sale.</p>
+</div>
+<div id="description">
+    <p>Customize the barcode with the following options:</p>
+    <ul>
+        <li>Type: The barcode type is fixed to <code>GS1DataBarOmnidirectional</code>.</li>
+        <li>Content and size: Modify the GTIN in <code>value</code> and adjust <code>width</code> and <code>height</code>.</li>
+        <li>Colors: Set <code>backgroundColor</code> and <code>foreColor</code> to customize the symbol.</li>
+        <li>Text display: Edit <code>displayText.text</code> and toggle <code>displayText.visibility</code>.</li>
+        <li>Spacing: Adjust the left, right, top, and bottom values in <code>margin</code>.</li>
+        <li>Export: Use Download PNG to save the generated barcode as an image.</li>
+    </ul>
+</div>

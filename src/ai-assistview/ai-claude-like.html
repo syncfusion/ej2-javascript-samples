@@ -132,23 +132,14 @@
 </style>
 
 <div id="action-description">
-    <p> This sample demonstrates a Claude-inspired AI AssistView that provides a focused conversational experience with attachment support, simulated AI responses, and a configurable AI model selector embedded within the chat footer.</p>
+    <p>This sample demonstrates a Claude-like AI AssistView. Attach files, pick a model from the footer, and stop the streamed response while it is generating. The prompt starts centered and moves to the bottom after the first message.</p>
 </div>
 <div id="description">
-    <p>
-        The AI AssistView in this sample showcases how a branded, lightweight assistant interface can be
-        created using Syncfusion’s <code>AIAssistView</code> control while offering essential interaction
-        features and UI customization options:
-    </p>
+    <p>In this example, the sample demonstrates the following:</p>
     <ul>
-        <li>Minimal header-less chat layout for distraction-free conversations.</li>
-        <li>Custom banner template displaying branded assistant visuals and contextual messaging.</li>
-        <li>Simulated AI response handling using the <code>promptRequest</code> callback.</li>
-        <li>File attachment support with configurable save and remove endpoints.</li>
-        <li>Footer toolbar customization with attachment actions and a model selector.</li>
-        <li>Dropdown-based AI model switching (Opus, Sonet, Haiku, Extended thinking).</li>
+        <li><code>showHeader</code> is <code>false</code>. <code>promptPlaceholder</code>, <code>bannerTemplate</code>, and <code>enableStreaming</code> set the greeting and streamed answers.</li>
+        <li><code>enableAttachments</code> and <code>attachmentSettings</code> allow file upload and removal. <code>footerToolbarSettings</code> places the footer toolbar at the bottom.</li>
+        <li>The <code>created</code> handler adds a model dropdown for Opus 4.6, Sonnet 4.6, Haiku 4.5, and Extended thinking. The selection is stored in the sample; it is not passed to the AI request.</li>
+        <li><code>promptRequest</code> adds the answer with <code>addPromptResponse</code>, and <code>stopRespondingClick</code> aborts the request.</li>
     </ul>
-    <p>
-        This example serves as a foundation for integrating real LLM services and building branded conversational interfaces with modular UI controls.
-    </p>
 </div>

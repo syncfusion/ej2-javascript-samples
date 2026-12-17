@@ -39,10 +39,23 @@ this.default = function () {
                     'Formats', 'Alignment', '|',
                     'Table', 'Image', 'Link', '|',
                     'FontName', 'FontSize', '|',
-                    'NumberFormatList', 'BulletFormatList', '|',
-                    'Subscript', 'Superscript'
+                    'AddComment', '|', 'FindReplace', '|',
+                    'NumberFormatList', 'BulletFormatList', 'Checklist', '|',
+                    'Subscript', 'Superscript', '|', 'FormatPainter', 'ClearFormat'
                 ]
-            }
+            },
+            commentSettings: {
+                user: {
+                    id: 'alex-morgan',
+                    name: 'Alex Morgan',
+                    color: '#6750A4'
+                },
+                documentId: 'comments-review'
+            },
+            extensions: [ej.richtexteditorui.basicExtension, ej.richtexteditorui.commentsExtension, ej.richtexteditorui.subscriptExtension,
+                ej.richtexteditorui.superscriptExtension, ej.richtexteditorui.fontColorExtension, ej.richtexteditorui.backgroundColorExtension,
+                ej.richtexteditorui.alignmentExtension,ej.richtexteditorui.imageExtension, ej.richtexteditorui.tableExtension,
+                ej.richtexteditorui.fontFamilyExtension, ej.richtexteditorui.findReplaceExtension, ej.richtexteditorui.fontSizeExtension, ej.richtexteditorui.formatExtension, ej.richtexteditorui.clearFormatExtension]
         });
 
         inlineEditor.appendTo('#editor');

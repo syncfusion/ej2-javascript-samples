@@ -131,7 +131,8 @@
             "url": "scrolling",
             "name": "Scrolling",
             "description": "This example illustrates how to scroll a diagram using vertical and horizontal scrollbars. The scroll limit property helps limit the scrolling area.",
-            "category": "Interactive Features"
+            "category": "Interactive Features",
+            "type": "update"
         },
         {
             "url": "drawing-tool",
@@ -258,8 +259,9 @@
         {
             "url": "bpmn-editor",
             "name": "BPMN Editor",
-            "description": "This sample visualizes the hotel booking reservation system and its built with ready made BPMN shapes.",
-            "category": "Use Case Diagram"
+            "description": "This sample opens a BPMN 2.0 file from another modeler, lets you edit it with BPMN shapes, and saves it back as BPMN with import and export notes.",
+            "category": "Use Case Diagram",
+            "type": "update"
         },
         {
             "url": "logic-circuit",
@@ -355,7 +357,6 @@
             "url": "purchase-approval-workflow",
             "name": "Purchase Approval Workflow",
             "description": "This sample demonstrates an interactive purchase approval workflow that checks the budget first, then routes requests through manager approval, purchase processing, or rejection.",
-            "type": "new",
             "category": "Real-time Diagrams"
         },
         {

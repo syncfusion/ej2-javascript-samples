@@ -51,6 +51,33 @@
         <div class="property-panel-header">
             Properties
         </div>
+            <div class="row db-prop-row">
+                <div class="col-xs-7 db-col-left">
+                    <div style="margin-top: 5px;">
+                        <span>Restrict Negative Axis Drag</span>
+                    </div>
+                </div>
+                <div class="col-xs-5 db-col-right">
+                    <div class="db-text-input">
+                        <input type="checkbox" id="restrictNegativeAxis">
+                    </div>
+                </div>
+            </div>
+            <div>
+                <div class="row db-prop-row">
+                    <div class="col-xs-4 db-col-right db-prop-text-style" style="padding-top: 14px">
+
+                        <span class="db-prop-text-style db-spacing-text">Ruler Unit</span>
+                    </div>
+                    <div class="col-xs-7 db-col-left" style="padding-top: 10px;padding-right: 0px;">
+                        <div class="db-text-input">
+                            <input type="text" id="rulerUnit">
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <div style="clear: both;"></div>
             <div class="row db-prop-row">        
                 
                 <div class="col-xs-4 db-col-right db-prop-text-style" style="padding-top: 14px">
@@ -62,11 +89,11 @@
                     </div>
                 </div>
             </div>
-            <div id="scrollableDiv">
+            <div id="scrollableDiv" style="clear: both;">
                 <div class="property-panel-header">
                     Scrollable Area
                 </div>
-                <div class="row db-prop-row"  style="padding-top: 15px;">
+                <div class="row db-prop-row"  style="padding-top: 5px;">
                     <div class="col-xs-12" style="padding-right: 15px;">
                             <div style="width:10%;float:left;margin-top: 5px;">
                                 <span class="texstyle" style="display: block;">X</span>
@@ -77,7 +104,7 @@
                     </div>
                 </div>
 
-                <div class="row db-prop-row"  style="padding-top: 15px;">
+                <div class="row db-prop-row"  style="padding-top: 10px;">
                     <div class="col-xs-12" style="padding-right: 15px;">
                         <div style="width:10%;float:left;margin-top: 5px;">
                             <span class="texstyle" style="width: fit-content;">Y</span>
@@ -88,7 +115,7 @@
                     </div>
                 </div>
                 
-                <div class="row db-prop-row" style="padding-top: 15px;">
+                <div class="row db-prop-row" style="padding-top: 10px;">
                     <div class="col-xs-12 db-col-left">
                             <div style="width:10%;float:left;margin-top: 5px;">
                                 <span class="texstyle" >Width</span>
@@ -98,7 +125,7 @@
                             </div>
                     </div>
                 </div>
-                <div class="row db-prop-row" style="padding-top: 15px;">    
+                <div class="row db-prop-row" style="padding-top: 10px;">    
                     <div class="col-xs-12 db-col-right">
                         <div style="width:10%;float:left;margin-top: 5px;">
                             <span class="texstyle">Height</span>
@@ -109,7 +136,7 @@
                     </div>
                 </div>
             </div>
-            <div style="padding-top:5px;margin-top: 20px;">
+            <div style="padding-top:5px;margin-top: 20px;clear: both;">
                 <div style="float:left">Enable AutoScroll</div>
                 <div style="float: left;margin-left: 10px;">
                     <input type="checkbox" id="checked">
@@ -119,7 +146,7 @@
                 <div class="property-panel-header">
                     AutoScroll border
                 </div>
-                <div class="row db-prop-row"  style="padding-top: 15px;">
+                <div class="row db-prop-row"  style="padding-top: 5px;">
                     <div class="col-xs-12 db-col-left">
                             <div style="width:10%;float:left;margin-top: 5px;">
                                 <span>Left</span>
@@ -129,7 +156,7 @@
                             </div>
                     </div>
                 </div>
-                <div class="row db-prop-row"  style="padding-top: 15px;">
+                <div class="row db-prop-row"  style="padding-top: 10px;">
                     <div class="col-xs-12 db-col-right">
                         <div style="width:10%;float:left;margin-top: 5px;">
                             <span>Top</span>
@@ -139,7 +166,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="row db-prop-row" style="padding-top: 15px;">
+                <div class="row db-prop-row" style="padding-top: 10px;">
                     <div class="col-xs-12 db-col-left">
                             <div style="width:10%;float:left;margin-top: 5px;">
                                 <span>Right</span>
@@ -149,7 +176,7 @@
                             </div>
                     </div>
                 </div>
-                <div class="row db-prop-row" style="padding-top: 15px;">
+                <div class="row db-prop-row" style="padding-top: 10px;">
                     <div class="col-xs-12 db-col-right">
                         <div style="width:10%;float:left;margin-top: 5px;">
                             <span>Bottom</span>
@@ -165,7 +192,7 @@
 </div>
 <div id="action-description">
     <p>
-        This example illustrates how to scroll a diagram using vertical and horizontal scrollbars. The scroll limit property helps limit the scrolling area.
+        This example illustrates how to scroll a diagram using vertical and horizontal scrollbars. The scroll limit property helps limit the scrolling area. The Restrict Negative Axis Drag option prevents panning into negative coordinates, and the Ruler Unit option changes the ruler measurement unit.
     </p>
 </div>
 <div id="description">
@@ -174,6 +201,12 @@
     </p>
     <p> 
         The scrollSettings <code>scrollLimit</code> property allows you to define the scrollable region of a Diagram. You may scroll inside the designated region if the scrollLimit is set to <code>limited</code>. When the scrollLimit is set to <code>Diagram</code>, you can scroll within the Diagram content. When the scrollLimit is set to <code>Infinity</code>, it allows infinite scrolling.
+    </p>
+    <p>
+        The scrollSettings <code>restrictNegativeAxis</code> property prevents the diagram from being dragged into negative axis coordinates. Enable the <b>Restrict Negative Axis Drag</b> checkbox to toggle it at runtime.
+    </p>
+    <p>
+        The rulerSettings <code>measurementUnit</code> property defines the unit used by the rulers. Use the <b>Ruler Unit</b> dropdown to switch between <code>Pixel</code>, <code>Point</code>, <code>Inch</code>, <code>Centimeter</code>, and <code>Millimeter</code>.
     </p>
     <p>
         The scrollSettings <code>autoScrollBorder</code> property is used to specify the distance from the edge of a control at which auto-scrolling should occur. 

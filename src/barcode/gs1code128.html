@@ -1,0 +1,141 @@
+<div class="col-lg-8 control-section" style="width:64%">
+    <style>
+        .barcode-sample-gs1code128-preview {
+            margin: 14px 17px;
+            min-width: 280px;
+            min-height: 280px;
+            display: grid;
+            place-items: center;
+            border: 2px solid lightgray;
+            padding: 24px
+        }
+        
+        .barcode-sample-gs1code128-preview .centercontrol {
+            margin: auto
+        }
+
+        #propertypanel_gs1code128 .sb-child-row {
+            margin-top: 8px
+        }
+        
+        #propertypanel_gs1code128 .top {
+            margin-top: 10px
+        }
+        
+        #symbol-info-gs1code128 {
+            margin: 12px 0 0;
+            min-height: 20px;
+            font-size: 13px;
+            font-weight: 600
+        }
+        
+        #invalid-message-gs1code128 {
+            display: none;
+            margin: 12px 14px;
+            padding: 8px 10px;
+            color: #a4262c;
+            background: #fde7e9
+        }
+        
+        #invalid-message-gs1code128.visible {
+            display: block
+        }
+        
+    </style>
+    <div class="content-wrapper" style="width: 100%; height: 450px;">
+        <div class="barcode-sample-gs1code128-preview">
+            <div class="centercontrol" id="barcode_gs1code128"></div>
+        </div>
+        <p id="symbol-info-gs1code128" class="symbol-info" role="status"></p>
+        <div id="invalid-message-gs1code128" role="alert"></div>
+    </div>
+</div>
+<div class="col-lg-4 property-section" style="padding-right:0;min-width:36%">
+    <div class="property-panel-header">Properties</div>
+    <div id="propertypanel_gs1code128" class="e-remove-selection">
+        <div class="property-section-content">
+            <div class="row sb-child-row">
+                <div class="col-xs-2 top barcode-panel-left">Value</div>
+                <div class="col-xs-10 barcode-panel-left">
+                    <input id="barcodeValue_gs1code128" type="text" class="form-control" />
+                </div>
+            </div>
+            <div class="row sb-child-row">
+                <div class="col-xs-2 top barcode-panel-left">Width</div>
+                <div class="col-xs-4 barcode-panel-left">
+                    <input id="width_gs1code128" />
+                </div>
+                <div class="col-xs-2 top barcode-panel-left">Height</div>
+                <div class="col-xs-4 barcode-panel-left">
+                    <input id="height_gs1code128" />
+                </div>
+            </div>
+            <div class="row sb-child-row">
+                <div class="col-xs-3 top barcode-panel-left">Display Text</div>
+                <div class="col-xs-9 barcode-panel-left">
+                    <input id="displayText_gs1code128" />
+                </div>
+            </div>
+            <div class="row sb-child-row">
+                <div class="col-xs-6 barcode-panel-left">
+                    <input type="checkbox" id="textVisibility_gs1code128" checked="checked" />
+                    <label for="textVisibility_gs1code128">Text Visibility</label>
+                </div>
+                <div class="col-xs-6 barcode-panel-left">
+                    <input type="checkbox" id="svgMode_gs1code128" checked="checked" />
+                    <label for="svgMode_gs1code128">SVG Mode</label>
+                </div>
+            </div>
+            <div class="row sb-child-row">
+                <div class="col-xs-3 barcode-panel-left">Background</div>
+                <div class="col-xs-3 barcode-panel-left">
+                    <input id="bgColor_gs1code128" type="color" />
+                </div>
+                <div class="col-xs-3 barcode-panel-left">Foreground</div>
+                <div class="col-xs-3 barcode-panel-left">
+                    <input id="foreColor_gs1code128" type="color" />
+                </div>
+            </div>
+            <div class="property-panel-header">Margin</div>
+            <div class="row sb-child-row">
+                <div class="col-xs-2 top barcode-panel-left">Left</div>
+                <div class="col-xs-4 barcode-panel-left">
+                    <input id="marginLeft_gs1code128" />
+                </div>
+                <div class="col-xs-2 top barcode-panel-left">Right</div>
+                <div class="col-xs-4 barcode-panel-left">
+                    <input id="marginRight_gs1code128" />
+                </div>
+            </div>
+            <div class="row sb-child-row">
+                <div class="col-xs-2 top barcode-panel-left">Top</div>
+                <div class="col-xs-4 barcode-panel-left">
+                    <input id="marginTop_gs1code128" />
+                </div>
+                <div class="col-xs-2 top barcode-panel-left">Bottom</div>
+                <div class="col-xs-4 barcode-panel-left">
+                    <input id="marginBottom_gs1code128" />
+                </div>
+            </div>
+            <div class="row sb-child-row">
+                <div class="col-xs-6 top barcode-panel-left">
+                    <button id="downloadBtn_gs1code128">Download PNG</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="action-description">
+    <p>This sample demonstrates how to generate a <code>GS1-128</code> barcode. It encodes GS1 Application Identifier data such as product identifiers, batch numbers, and expiry dates in a linear symbol for packaging and supply-chain tracking.</p>
+</div>
+<div id="description">
+    <p>Customize the barcode with the following options:</p>
+    <ul>
+        <li>Type: The barcode type is fixed to <code>GS1Code128</code>.</li>
+        <li>Content and size: Edit the GS1 element string and adjust the width and height.</li>
+        <li>Colors: Customize the background and foreground colors.</li>
+        <li>Text display: Edit the display text and toggle its visibility.</li>
+        <li>Spacing: Adjust the left, right, top, and bottom margins.</li>
+        <li>Export: Download the generated barcode as a PNG image.</li>
+    </ul>
+</div>

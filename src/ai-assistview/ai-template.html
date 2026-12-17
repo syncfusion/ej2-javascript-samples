@@ -5,21 +5,23 @@
 </div>
 
 <div id="action-description">
-    <p>This sample demonstrates the template functionality of the AI AssistView control.</p>
+    <p>This sample demonstrates templates in AI AssistView. The banner, prompts, and responses use custom markup, and choosing a banner card sends that suggestion as a prompt.</p>
 </div>
 <div id="description">
-    <p>In this example, the AI AssistView control uses customizable templates for the banner, prompts, responses, and suggestions. We have used the  <a target="_blank" href="https://ej2.syncfusion.com/javascript/documentation/api/ai-assistview#bannertemplate">bannerTemplate</a>,  <a target="_blank" href="https://ej2.syncfusion.com/javascript/documentation/api/ai-assistview#promptitemtemplate">promptItemTemplate</a>,  <a target="_blank" href="https://ej2.syncfusion.com/javascript/documentation/api/ai-assistview#responseitemtemplate">responseItemTemplate</a> and  <a target="_blank" href="https://ej2.syncfusion.com/javascript/documentation/api/ai-assistview#promptsuggestionitemtemplate">promptSuggestionItemTemplate</a> to define the structure and appearance of these elements.
-    </p>
-    <p>
-        By using the  <a target="_blank" href="https://ej2.syncfusion.com/javascript/documentation/api/ai-assistview#executeprompt">executePrompt</a> method you can trigger the prompt request externally and generate the output based on the  <a target="_blank" href="https://ej2.syncfusion.com/javascript/documentation/api/ai-assistview#promptrequest">promptRequest</a> data returned. If found, the response will be displayed and suggestions updated.
-    </p>
+    <p>In this example, the sample demonstrates the following:</p>
+    <ul>
+        <li><a target="_blank" href="https://ej2.syncfusion.com/javascript/documentation/api/ai-assistview#bannertemplate">bannerTemplate</a> hosts a carousel of suggestion cards.</li>
+        <li><a target="_blank" href="https://ej2.syncfusion.com/javascript/documentation/api/ai-assistview#promptitemtemplate">promptItemTemplate</a> and <a target="_blank" href="https://ej2.syncfusion.com/javascript/documentation/api/ai-assistview#responseitemtemplate">responseItemTemplate</a> set the prompt and response layout.</li>
+        <li><a target="_blank" href="https://ej2.syncfusion.com/javascript/documentation/api/ai-assistview#executeprompt">executePrompt</a> sends a carousel suggestion. <a target="_blank" href="https://ej2.syncfusion.com/javascript/documentation/api/ai-assistview#promptrequest">promptRequest</a> returns the answer, and <a target="_blank" href="https://ej2.syncfusion.com/javascript/documentation/api/ai-assistview#promptsuggestions">promptSuggestions</a> updates afterward.</li>
+        <li><a target="_blank" href="https://ej2.syncfusion.com/javascript/documentation/api/ai-assistview#toolbarsettings">toolbarSettings</a> adds a right-aligned user menu. <code>enableStreaming</code> streams the answer, and <code>stopRespondingClick</code> aborts it.</li>
+    </ul>
 </div>
 
 <style>
 
     .template-aiassistview {
-        height: 650px;
-        width: 65vw;
+        height: 620px;
+        width: 70vw;
         margin: 0 auto;
     }
 
@@ -34,25 +36,8 @@
         margin-left: 10px;
     }
 
-    .template-aiassistview .banner-content {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        text-align: center;
-        align-items: center;
-        padding: 10px;
-        width: 65%;
-        margin: 0 auto;
-    }
-
     .template-aiassistview .e-carousel.e-partial .e-carousel-slide-container {
         padding: 0 50px;
-    }
-
-    .template-aiassistview .banner-content h3 {
-        display: flex;
-        margin: 20px 0px;
-        font-size: 25px;
     }
 
     .template-aiassistview .banner-content .carousel-template {
@@ -114,6 +99,7 @@
         display: flex;
         flex-direction: column;
         gap: 10px;
+        white-space: nowrap;
     }
 
     .template-aiassistview .promptItemContent {
@@ -123,10 +109,6 @@
 
     .template-aiassistview .e-response-item-template .e-toolbar-items {
         margin-left: 35px;
-    }
-
-    .template-aiassistview .responseItemContent {
-        margin-left: 20px
     }
 
     .template-aiassistview .promptItemContent .prompt-header,
@@ -152,10 +134,8 @@
 
     .template-aiassistview .promptItemContent .content {
         margin-right: 35px;
-    }
-
-    .template-aiassistview .responseItemContent .content {
-        margin-left: 35px;
+        align-items: flex-end;
+        text-wrap: wrap;
     }
 
     .template-aiassistview .e-carousel .e-carousel-navigators .e-next .e-next-button,
@@ -191,8 +171,7 @@
     }
 
     @media only screen and (max-width: 840px) {
-        .template-aiassistview,
-        .template-aiassistview .banner-content {
+        .template-aiassistview {
             width: 100%;
         }
     }

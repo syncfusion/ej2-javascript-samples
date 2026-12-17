@@ -84,17 +84,17 @@ this.default = function () {
 
     function checkboxTemplate(args) {
         const label = document.createElement('label');
-        label.style.cssText = 'font-size: 14px; font-weight: 500;';
+        label.className = 'custom-checkbox';
         label.htmlFor = 'form-renderer-control-' + args.fieldData.id;
         const checkbox = document.createElement('input');
-        checkbox.style.cssText = 'margin-right: 10px; height: 15px; width:15px;';
         checkbox.id = 'form-renderer-control-' + args.fieldData.id;
         checkbox.name = args.fieldData.name;
         checkbox.type = 'checkbox';
         checkbox.addEventListener('change', (event) => { formRenderer.setFieldValue(args.fieldData.id, event.target.checked); });
         label.appendChild(checkbox);
-        const textNode = document.createTextNode(args.fieldData.label);
-        label.appendChild(textNode);
+        const labelText = document.createElement('span');
+        labelText.textContent = args.fieldData.label;
+        label.appendChild(labelText);
         return label;
     }
 

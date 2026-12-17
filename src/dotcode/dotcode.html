@@ -1,0 +1,157 @@
+<div class="col-lg-8 control-section">
+    <style>
+        .barcode-sample-dotcode-preview {
+            margin: 14px 17px;
+            min-width: 280px;
+            min-height: 280px;
+            display: grid;
+            place-items: center;
+            border: 2px solid lightgray;
+            padding: 24px
+        }
+        
+        .barcode-sample-dotcode-preview .centercontrol {
+            margin: auto
+        }
+        
+        #propertypanel_dotcode .sb-child-row {
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+        }
+        
+        #propertypanel_dotcode .top {
+            margin-top: 0;
+        }
+
+        #propertypanel_dotcode .barcode-panel-left {
+           padding-left: 12px;
+        }
+        #propertypanel_dotcode label[for="textVisibility_dotcode"],
+        #propertypanel_dotcode label[for="svgMode_dotcode"] {
+            font-weight: normal;
+        }
+        #symbol-info-dotcode {
+            margin: 12px 0 0;
+            min-height: 20px;
+            font-size: 13px;
+            font-weight: 600
+        }
+        
+        #invalid-message-dotcode {
+            display: none;
+            margin: 12px 14px;
+            padding: 8px 10px;
+            color: #a4262c;
+            background: #fde7e9
+        }
+        
+        #invalid-message-dotcode.visible {
+            display: block
+        }
+    </style>
+    <div class="content-wrapper" style="width:100%;min-height:510px">
+        <div class="barcode-sample-dotcode-preview">
+            <div class="centercontrol" id="barcode_dotcode"></div>
+        </div>
+        <p id="symbol-info-dotcode" class="symbol-info" role="status"></p>
+        <div id="invalid-message-dotcode" role="alert"></div>
+    </div>
+</div>
+<div class="col-lg-4 property-section" style="padding-left: 16px; padding-right: 0;">
+    <div class="property-panel-header">Appearance</div>
+    <div id="propertypanel_dotcode" class="e-remove-selection">
+        <div class="property-section-content">
+            <div class="row sb-child-row">
+                <div class="col-xs-2 top barcode-panel-left">Value</div>
+                <div class="col-xs-10 barcode-panel-left">
+                    <input id="barcodeValue_dotcode" type="text" class="form-control" />
+                </div>
+            </div>
+            <div class="row sb-child-row">
+                <div class="col-xs-2 top barcode-panel-left">Width</div>
+                <div class="col-xs-6 barcode-panel-left">
+                    <input id="width_dotcode" />
+                </div>
+            </div>
+            <div class="row sb-child-row">
+                <div class="col-xs-2 top barcode-panel-left">Height</div>
+                <div class="col-xs-6 barcode-panel-left">
+                    <input id="height_dotcode" />
+                </div>
+            </div>
+            <div class="row sb-child-row">
+                <div class="col-xs-4 top barcode-panel-left">Display Text</div>
+                <div class="col-xs-8 barcode-panel-left">
+                    <input id="displayText_dotcode" />
+                </div>
+            </div>
+            <div class="row sb-child-row">
+                <div class="col-xs-6 top barcode-panel-left">
+                    <input type="checkbox" id="textVisibility_dotcode" checked="checked" />
+                    <label for="textVisibility_dotcode">Text Visibility</label>
+                </div>
+                <div class="col-xs-6 top barcode-panel-left">
+                    <input type="checkbox" id="svgMode_dotcode" checked="checked" />
+                    <label for="svgMode_dotcode">SVG Mode</label>
+                </div>
+            </div>
+            <div class="row sb-child-row">
+                <div class="col-xs-3 top barcode-panel-left">BG Color</div>
+                <div class="col-xs-3 barcode-panel-left">
+                    <input id="bgColor_dotcode" type="color" />
+                </div>
+                <div class="col-xs-3 top barcode-panel-left">Fore Color</div>
+                <div class="col-xs-3 barcode-panel-left">
+                    <input id="foreColor_dotcode" type="color" />
+                </div>
+            </div>
+            <div class="property-panel-header" style="margin-top: 12px;">Margin</div>
+            <div class="row sb-child-row">
+                <div class="col-xs-2 top barcode-panel-left">Left</div>
+                <div class="col-xs-4 barcode-panel-left">
+                    <input id="marginLeft_dotcode" />
+                </div>
+                <div class="col-xs-2 top barcode-panel-left">Right</div>
+                <div class="col-xs-4 barcode-panel-left">
+                    <input id="marginRight_dotcode" />
+                </div>
+            </div>
+            <div class="row sb-child-row">
+                <div class="col-xs-2 top barcode-panel-left">Top</div>
+                <div class="col-xs-4 barcode-panel-left">
+                    <input id="marginTop_dotcode" />
+                </div>
+                <div class="col-xs-2 top barcode-panel-left">Bottom</div>
+                <div class="col-xs-4 barcode-panel-left">
+                    <input id="marginBottom_dotcode" />
+                </div>
+            </div>
+            <div class="row sb-child-row">
+                <div class="col-xs-3 top barcode-panel-left">Columns</div>
+                <div class="col-xs-9 barcode-panel-left">
+                    <input id="columns_dotcode" />
+                </div>
+            </div>
+            <div class="row sb-child-row">
+                <div class="col-xs-6 top barcode-panel-left">
+                    <button id="downloadBtn_dotcode">Download PNG</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="action-description">
+    <p>This sample demonstrates how to generate a <code>DotCode</code> barcode. Its dot-based matrix is designed for compact, high-capacity data marking and can be adapted to different label layouts.</p>
+</div>
+<div id="description">
+    <p>Customize the barcode with the following options:</p>
+    <ul>
+        <li>Content and size: Modify <code>value</code>, <code>width</code>, and <code>height</code>.</li>
+        <li>Columns: Set <code>columns</code> to control the DotCode layout, or choose Auto to let the generator determine it.</li>
+        <li>Colors: Set <code>backgroundColor</code> and <code>foreColor</code> to customize the symbol.</li>
+        <li>Text display: Edit <code>displayText.text</code> and toggle <code>displayText.visibility</code>.</li>
+        <li>Spacing: Adjust the left, right, top, and bottom values in <code>margin</code>.</li>
+        <li>Export: Use Download PNG to save the generated DotCode as an image.</li>
+    </ul>
+</div>

@@ -511,13 +511,12 @@
                     "legendSettings"
                 ]
             }
-        },   
+        },
         {
             "url": "stacked-smart-labels",
             "name": "Stacked Smart Labels",
             "description": "This demo sample for Essential JavaScript2 Chart control demonstrates how to render stacked column series with smart labels that relocate to avoid overlap.",
             "category": "Bar Charts",
-            "type": "new",
             "api": {
                 "Chart": [
                     "primaryXAxis",
@@ -737,6 +736,7 @@
         {
             "url": "smart-labels",
             "name": "Smart Labels",
+            "type": "update",
             "description": "This demo sample for Essential JavaScript2 Chart control demonstrates how to arrange the labels smartly without overlapping with each other.",
             "category": "Accumulation Charts",
             "api": {
@@ -1150,6 +1150,24 @@
             }
         },
         {
+            "url": "webgl-rendering",
+            "name": "WebGL Rendering",
+            "type": "new",
+            "description": "This demo for Essential JavaScript2 Chart control shows WebGL boosted rendering of up to 25 million simulated vibration samples with selectable points, series type and count.",
+            "category": "Benchmark",
+            "api": {
+                "Chart": [
+                    "boostSettings",
+                    "primaryXAxis",
+                    "primaryYAxis",
+                    "series",
+                    "zoomSettings",
+                    "crosshair",
+                    "tooltip"
+                ]
+            }
+        },
+        {
             "url": "update-spline",
             "name": "Spline updating each second",
             "description": "This demo for Essential JavaScript2 Chart control shows the real time charts",
@@ -1549,12 +1567,26 @@
                 ]
             }
         },
+        {
+            "url": "decimal-intervals",
+            "name": "Decimal Intervals",
+            "description": "This demo sample for Essential JavaScript2 Chart control demonstrates how the allowDecimals property restricts axis labels to whole numbers.",
+            "category": "Chart Axes",
+            "type": "new",
+            "api": {
+                "Chart": [
+                    "primaryXAxis",
+                    "primaryYAxis",
+                    "series",
+                    "axisLabelRender"
+                ]
+            }
+        },
          {
             "url": "multi-axis-combination",
             "name": "Multi Axis Combination",
             "description": "This demo sample for the Essential JavaScript2 Chart control demonstrates how to render multiple axes in a single chart.",
             "category": "Chart Axes",
-            "type": "new",
             "api": {
                 "Chart": [
                     "primaryXAxis",
@@ -1565,6 +1597,21 @@
                     "crosshair",
                     "legendSettings",
                     "annotations"
+                ]
+            }
+        },
+        {
+            "url": "axis-break",
+            "name": "Axis Break",
+            "description": "This demo sample for Essential JavaScript2 Chart control demonstrates how to omit a range of axis values using axis breaks.",
+            "category": "Chart Axes",
+            "type": "new",
+            "api": {
+                "Chart": [
+                    "primaryXAxis",
+                    "primaryYAxis",
+                    "series",
+                    "tooltip"
                 ]
             }
         },
@@ -1656,6 +1703,24 @@
             }
         },
         {
+            "url": "smart-data-labels",
+            "name": "Smart Data Labels",
+            "type": "new",
+            "description": "This demo for Essential JavaScript2 Chart control shows how smart data labels reposition colliding labels, hide overlaps and skip duplicate labels on a solar share chart.",
+            "category": "Chart Customization",
+            "api": {
+                "Chart": [
+                    "primaryXAxis",
+                    "primaryYAxis",
+                    "series",
+                    "enableSmartLabels",
+                    "showDuplicateLabels",
+                    "legendSettings",
+                    "tooltip"
+                ]
+            }
+        },
+        {
             "url": "tooltip-template",
             "name": "Tooltip Template",
             "description": "This demo sample for Essential JavaScript2 Chart control demonstrates how to render and configure the tooltip-template.",
@@ -1689,7 +1754,8 @@
         {
             "url": "empty-point",
             "name": "Empty Points",
-            "description": "This demo sample for Essential JavaScript2 Chart control demonstrates how to render and configure the empty points.",
+            "type": "update",
+            "description": "This demo shows how the Chart control handles missing X category values and missing Y values using emptyPointSettings in series.",
             "category": "Chart Customization",
             "api": {
                 "Chart": [

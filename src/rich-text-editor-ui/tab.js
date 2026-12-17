@@ -39,7 +39,13 @@ this.default = function () {
         }
 
         var editor = new ej.richtexteditorui.RichTextEditorUI({
-            placeholder: 'Type something'
+            placeholder: 'Type something',
+            toolbarSettings: {
+                items: [
+                    'Undo', 'Redo', '|', 'Bold', 'Italic', 'Underline', 'Strikethrough', 'Subscript', 'Superscript', '|', 'FontColor', 'BackgroundColor',  '|', 'Formats', 'Alignment', '|', 'Link', 'Image', 'Table' , '|', 'NumberedList', 'BulletList', 'Checklist', '|', 'Quote', 'SourceCode'
+                ]
+            },
+            extensions: [ej.richtexteditorui.basicExtension, ej.richtexteditorui.alignmentExtension, ej.richtexteditorui.backgroundColorExtension, ej.richtexteditorui.fontColorExtension, ej.richtexteditorui.imageExtension, ej.richtexteditorui.subscriptExtension, ej.richtexteditorui.superscriptExtension, ej.richtexteditorui.tableExtension, ej.richtexteditorui.sourceCodeExtension, ej.richtexteditorui.checklistExtension]
         });
 
         editor.appendTo('#rte-container');

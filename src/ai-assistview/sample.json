@@ -8,196 +8,1000 @@
     "samples": [
         {
             "url": "ai-overview",
+            "type": "update",
             "name": "Overview",
             "category": "AI AssistView",
-            "api":{ "AIAssitView": ["promptRequest", "promptSuggestions", "bannerTemplate", "toolbarSettings", "footerToolbarSettings", "attachmentSettings", "enableAttachments", "speechToTextSettings", "responseToolbarSettings"] },
-            "description": "Combines streaming, attachments, speech-to-text, text-to-speech and regenerate functionality in one overview UI.",
+            "api": {
+                "AIAssitView": [
+                    "promptRequest",
+                    "promptSuggestions",
+                    "bannerTemplate",
+                    "footerToolbarSettings",
+                    "attachmentSettings",
+                    "enableAttachments",
+                    "speechToTextSettings",
+                    "responseToolbarSettings",
+                    "agentModeSettings",
+                    "showCitations",
+                    "contextWindowSettings",
+                    "conversationHistory",
+                    "showCheckpoints",
+                    "voiceSettings",
+                    "connectors",
+                    "skills",
+                    "allowCustomConnectors"
+                ]
+            },
+            "description": "Combines streaming, generative UI, attachments, speech, agent modes, citations, history, plans, diagrams and skills and MCP connectors in one overview UI.",
             "sourceFiles": [
-                { "displayName": "ai-overview.js", "path":"src/ai-assistview/ai-overview.js" },
-                { "displayName": "ai-overview.html", "path":"src/ai-assistview/ai-overview.html" },
-                { "displayName": "promptResponseData.js", "path":"src/ai-assistview/promptResponseData.js" }
+                {
+                    "displayName": "ai-overview.js",
+                    "path": "src/ai-assistview/ai-overview.js"
+                },
+                {
+                    "displayName": "ai-overview.html",
+                    "path": "src/ai-assistview/ai-overview.html"
+                },
+                {
+                    "displayName": "promptResponseData.js",
+                    "path": "src/ai-assistview/promptResponseData.js"
+                }
             ]
         },
         {
             "url": "ai-default",
             "name": "Default Functionalities",
             "category": "AI AssistView",
-            "api":{ "AIAssitView": ["promptRequest", "promptSuggestions", "bannerTemplate", "toolbarSettings"] },
+            "api": {
+                "AIAssitView": [
+                    "promptRequest",
+                    "promptSuggestions",
+                    "bannerTemplate",
+                    "conversationStorage"
+                ]
+            },
             "description": "Showcases the default combinations of the AiAssistView control.",
             "sourceFiles": [
-                { "displayName": "ai-default.js", "path":"src/ai-assistview/ai-default.js" },
-                { "displayName": "ai-default.html", "path":"src/ai-assistview/ai-default.html" },
-                { "displayName": "promptResponseData.js", "path":"src/ai-assistview/promptResponseData.js" }   
-            ]
-        },
-        {
-            "url": "ai-custom-views",
-            "name": "Custom Views",
-            "category": "AI AssistView",
-            "api":{ "AIAssitView": ["views", "promptRequest"] },
-            "description": "Showcases the different views of the AiAssistView control",
-            "sourceFiles": [
-                { "displayName": "ai-custom-views.js", "path":"src/ai-assistview/ai-custom-views.js" },
-                { "displayName": "ai-custom-views.html", "path":"src/ai-assistview/ai-custom-views.html" },
-                { "displayName": "promptResponseData.js", "path":"src/ai-assistview/promptResponseData.js" }   
+                {
+                    "displayName": "ai-default.js",
+                    "path": "src/ai-assistview/ai-default.js"
+                },
+                {
+                    "displayName": "ai-default.html",
+                    "path": "src/ai-assistview/ai-default.html"
+                },
+                {
+                    "displayName": "promptResponseData.js",
+                    "path": "src/ai-assistview/promptResponseData.js"
+                }
             ]
         },
         {
             "url": "ai-streaming",
             "name": "Streaming Response",
             "category": "AI AssistView",
-            "api":{ "AIAssitView": ["promptRequest", "promptSuggestions", "bannerTemplate", "toolbarSettings"] },
+            "api": {
+                "AIAssitView": [
+                    "promptRequest",
+                    "promptSuggestions",
+                    "bannerTemplate"
+                ]
+            },
             "description": "Showcases the AiAssistView control with its streaming support.",
             "sourceFiles": [
-                { "displayName": "ai-streaming.js", "path":"src/ai-assistview/ai-streaming.js" },
-                { "displayName": "ai-streaming.html", "path":"src/ai-assistview/ai-streaming.html" },
-                { "displayName": "promptResponseData.js", "path":"src/ai-assistview/promptResponseData.js" }   
+                {
+                    "displayName": "ai-streaming.js",
+                    "path": "src/ai-assistview/ai-streaming.js"
+                },
+                {
+                    "displayName": "ai-streaming.html",
+                    "path": "src/ai-assistview/ai-streaming.html"
+                },
+                {
+                    "displayName": "promptResponseData.js",
+                    "path": "src/ai-assistview/promptResponseData.js"
+                }
             ]
         },
         {
             "url": "ai-attachments",
             "name": "File Attachments",
             "category": "AI AssistView",
-            "api":{ "AIAssitView": ["promptRequest", "promptSuggestions", "attachmentSettings", "enableAttachments", "bannerTemplate"] },
+            "api": {
+                "AIAssitView": [
+                    "promptRequest",
+                    "promptSuggestions",
+                    "attachmentSettings",
+                    "enableAttachments",
+                    "bannerTemplate",
+                    "conversationStorage"
+                ]
+            },
             "description": "Showcases the AiAssistView control with its attachment support.",
             "sourceFiles": [
-                { "displayName": "ai-attachments.js", "path":"src/ai-assistview/ai-attachments.js" },
-                { "displayName": "ai-attachments.html", "path":"src/ai-assistview/ai-attachments.html" },
-                { "displayName": "promptResponseData.js", "path":"src/ai-assistview/promptResponseData.js" }
+                {
+                    "displayName": "ai-attachments.js",
+                    "path": "src/ai-assistview/ai-attachments.js"
+                },
+                {
+                    "displayName": "ai-attachments.html",
+                    "path": "src/ai-assistview/ai-attachments.html"
+                },
+                {
+                    "displayName": "promptResponseData.js",
+                    "path": "src/ai-assistview/promptResponseData.js"
+                }
             ]
         },
         {
             "url": "ai-generative-ui",
             "name": "Generative UI Responses",
             "category": "AI AssistView",
-            "api":{ "AIAssitView":["promptRequest", "toolbarSettings", "bannerTemplate", "responseToolbarSettings", "stopRespondingClick"] },
+            "api": {
+                "AIAssitView": [
+                    "promptRequest",
+                    "bannerTemplate",
+                    "responseToolbarSettings",
+                    "stopRespondingClick",
+                    "conversationStorage"
+                ]
+            },
             "description": "Demonstrates the AI generated UI responses in the AiAssistView component",
             "sourceFiles": [
-                { "displayName": "ai-generative-ui.js", "path":"src/ai-assistview/ai-generative-ui.js" },
-                { "displayName": "ai-generative-ui.html", "path":"src/ai-assistview/ai-generative-ui.html" },
-                { "displayName": "promptResponseData.js", "path":"src/ai-assistview/promptResponseData.js" }
+                {
+                    "displayName": "ai-generative-ui.js",
+                    "path": "src/ai-assistview/ai-generative-ui.js"
+                },
+                {
+                    "displayName": "ai-generative-ui.html",
+                    "path": "src/ai-assistview/ai-generative-ui.html"
+                },
+                {
+                    "displayName": "promptResponseData.js",
+                    "path": "src/ai-assistview/promptResponseData.js"
+                }
             ]
         },
         {
             "url": "ai-thinking",
             "name": "Chain of Thoughts",
             "category": "AI AssistView",
-            "api":{ "AIAssitView":["promptRequest", "toolbarSettings", "bannerTemplate", "responseToolbarSettings", "stopRespondingClick"] },
+            "api": {
+                "AIAssitView": [
+                    "promptRequest",
+                    "bannerTemplate",
+                    "responseToolbarSettings",
+                    "stopRespondingClick"
+                ]
+            },
             "description": "Demonstrates the AI generated thinking UI in the AiAssistView component",
             "sourceFiles": [
-                { "displayName": "ai-thinking.js", "path":"src/ai-assistview/ai-thinking.js" },
-                { "displayName": "ai-thinking.html", "path":"src/ai-assistview/ai-thinking.html" },
-                { "displayName": "promptResponseData.js", "path":"src/ai-assistview/promptResponseData.js" }
+                {
+                    "displayName": "ai-thinking.js",
+                    "path": "src/ai-assistview/ai-thinking.js"
+                },
+                {
+                    "displayName": "ai-thinking.html",
+                    "path": "src/ai-assistview/ai-thinking.html"
+                },
+                {
+                    "displayName": "promptResponseData.js",
+                    "path": "src/ai-assistview/promptResponseData.js"
+                }
+            ]
+        },
+        {
+            "url": "ai-model-picker",
+            "name": "Model Picker",
+            "category": "AI AssistView",
+            "type": "new",
+            "api": {
+                "AIAssitView": [
+                    "models",
+                    "selectedModel",
+                    "promptRequest",
+                    "bannerTemplate",
+                    "conversationStorage"
+                ]
+            },
+            "description": "Showcases the model picker of the AiAssistView control, used to choose the model that answers the next prompt.",
+            "sourceFiles": [
+                {
+                    "displayName": "ai-model-picker.js",
+                    "path": "src/ai-assistview/ai-model-picker.js"
+                },
+                {
+                    "displayName": "ai-model-picker.html",
+                    "path": "src/ai-assistview/ai-model-picker.html"
+                },
+                {
+                    "displayName": "promptResponseData.js",
+                    "path": "src/ai-assistview/promptResponseData.js"
+                }
+            ]
+        },
+        {
+            "url": "ai-agent-modes",
+            "name": "Agent Modes",
+            "category": "AI AssistView",
+            "type": "new",
+            "api": {
+                "AIAssitView": [
+                    "agentMode",
+                    "promptRequest",
+                    "bannerTemplate",
+                    "conversationStorage"
+                ]
+            },
+            "description": "Showcases the agent modes of the AiAssistView control, used to choose Ask, Plan, Agent, or a custom agent for the next prompt.",
+            "sourceFiles": [
+                {
+                    "displayName": "ai-agent-modes.js",
+                    "path": "src/ai-assistview/ai-agent-modes.js"
+                },
+                {
+                    "displayName": "ai-agent-modes.html",
+                    "path": "src/ai-assistview/ai-agent-modes.html"
+                },
+                {
+                    "displayName": "promptResponseData.js",
+                    "path": "src/ai-assistview/promptResponseData.js"
+                }
+            ]
+        },
+        {
+            "url": "ai-citations",
+            "name": "Citations",
+            "category": "AI AssistView",
+            "type": "new",
+            "api": {
+                "AIAssitView": [
+                    "showCitations",
+                    "addPromptResponse",
+                    "promptRequest",
+                    "bannerTemplate"
+                ]
+            },
+            "description": "Showcases citations in the AiAssistView control, rendering source references in a response as citation chips.",
+            "sourceFiles": [
+                {
+                    "displayName": "ai-citations.js",
+                    "path": "src/ai-assistview/ai-citations.js"
+                },
+                {
+                    "displayName": "ai-citations.html",
+                    "path": "src/ai-assistview/ai-citations.html"
+                },
+                {
+                    "displayName": "promptResponseData.js",
+                    "path": "src/ai-assistview/promptResponseData.js"
+                }
+            ]
+        },
+        {
+            "url": "ai-context-window",
+            "name": "Context Window",
+            "category": "AI AssistView",
+            "type": "new",
+            "api": {
+                "AIAssitView": [
+                    "promptRequest",
+                    "promptSuggestions",
+                    "bannerTemplate",
+                    "conversationStorage"
+                ]
+            },
+            "description": "Showcases the context window of the AiAssistView control, which shows how much of the model's context window the conversation uses.",
+            "sourceFiles": [
+                {
+                    "displayName": "ai-context-window.js",
+                    "path": "src/ai-assistview/ai-context-window.js"
+                },
+                {
+                    "displayName": "ai-context-window.html",
+                    "path": "src/ai-assistview/ai-context-window.html"
+                },
+                {
+                    "displayName": "promptResponseData.js",
+                    "path": "src/ai-assistview/promptResponseData.js"
+                }
+            ]
+        },
+        {
+            "url": "ai-conversation-history",
+            "name": "Conversation History",
+            "category": "AI AssistView",
+            "type": "new",
+            "api": {
+                "AIAssitView": [
+                    "promptRequest",
+                    "promptSuggestions",
+                    "bannerTemplate",
+                    "conversationStorage"
+                ]
+            },
+            "description": "Showcases the conversation history of the AiAssistView control, which keeps earlier conversations available from the history panel.",
+            "sourceFiles": [
+                {
+                    "displayName": "ai-conversation-history.js",
+                    "path": "src/ai-assistview/ai-conversation-history.js"
+                },
+                {
+                    "displayName": "ai-conversation-history.html",
+                    "path": "src/ai-assistview/ai-conversation-history.html"
+                },
+                {
+                    "displayName": "promptResponseData.js",
+                    "path": "src/ai-assistview/promptResponseData.js"
+                }
+            ]
+        },
+        {
+            "url": "ai-quote",
+            "type": "new",
+            "name": "Quote Reply",
+            "category": "AI AssistView",
+            "api": {
+                "AIAssitView": [
+                    "promptRequest",
+                    "promptSuggestions",
+                    "bannerTemplate",
+                    "setQuotedText",
+                    "conversationStorage"
+                ]
+            },
+            "description": "Demonstrates quoting selected answer text into the next prompt in the AiAssistView component.",
+            "sourceFiles": [
+                {
+                    "displayName": "ai-quote.js",
+                    "path": "src/ai-assistview/ai-quote.js"
+                },
+                {
+                    "displayName": "ai-quote.html",
+                    "path": "src/ai-assistview/ai-quote.html"
+                },
+                {
+                    "displayName": "promptResponseData.js",
+                    "path": "src/ai-assistview/promptResponseData.js"
+                }
+            ]
+        },
+        {
+            "url": "ai-agent",
+            "type": "new",
+            "name": "Agent Plans",
+            "category": "AI AssistView",
+            "api": {
+                "AIAssitView": [
+                    "promptRequest",
+                    "promptSuggestions",
+                    "bannerTemplate",
+                    "showPlanProgress",
+                    "updatePlan",
+                    "updatePlanItem",
+                    "proposePlan",
+                    "planChanged",
+                    "setQuotedText",
+                    "conversationStorage"
+                ]
+            },
+            "description": "Demonstrates agent plans under quote reply: a quoted answer becomes an editable plan the user approves before the assistant works through each step.",
+            "sourceFiles": [
+                {
+                    "displayName": "ai-agent.js",
+                    "path": "src/ai-assistview/ai-agent.js"
+                },
+                {
+                    "displayName": "ai-agent.html",
+                    "path": "src/ai-assistview/ai-agent.html"
+                },
+                {
+                    "displayName": "promptResponseData.js",
+                    "path": "src/ai-assistview/promptResponseData.js"
+                }
+            ]
+        },
+        {
+            "url": "ai-checkpoints",
+            "type": "new",
+            "name": "Checkpoints",
+            "category": "AI AssistView",
+            "api": {
+                "AIAssitView": [
+                    "promptRequest",
+                    "promptSuggestions",
+                    "bannerTemplate",
+                    "showCheckpoints",
+                    "addCheckpoint",
+                    "addDiff",
+                    "checkpointRestore",
+                    "restoreCheckpoint",
+                    "conversationStorage"
+                ]
+            },
+            "description": "Demonstrates checkpoints: a restore point is recorded before each README edit, and Restore puts the document back.",
+            "sourceFiles": [
+                {
+                    "displayName": "ai-checkpoints.js",
+                    "path": "src/ai-assistview/ai-checkpoints.js"
+                },
+                {
+                    "displayName": "ai-checkpoints.html",
+                    "path": "src/ai-assistview/ai-checkpoints.html"
+                },
+                {
+                    "displayName": "promptResponseData.js",
+                    "path": "src/ai-assistview/promptResponseData.js"
+                }
+            ]
+        },
+        {
+            "url": "ai-math",
+            "type": "new",
+            "name": "Math Equations",
+            "category": "AI AssistView",
+            "api": {
+                "AIAssitView": [
+                    "promptRequest",
+                    "promptSuggestions",
+                    "bannerTemplate",
+                    "conversationStorage"
+                ]
+            },
+            "description": "Demonstrates LaTeX formulas in AI AssistView answers, rendered with KaTeX.",
+            "sourceFiles": [
+                {
+                    "displayName": "ai-math.js",
+                    "path": "src/ai-assistview/ai-math.js"
+                },
+                {
+                    "displayName": "ai-math.html",
+                    "path": "src/ai-assistview/ai-math.html"
+                },
+                {
+                    "displayName": "promptResponseData.js",
+                    "path": "src/ai-assistview/promptResponseData.js"
+                }
+            ]
+        },
+        {
+            "url": "ai-diagrams",
+            "type": "new",
+            "name": "Mermaid Diagrams",
+            "category": "AI AssistView",
+            "api": {
+                "AIAssitView": [
+                    "promptRequest",
+                    "promptSuggestions",
+                    "bannerTemplate",
+                    "conversationStorage"
+                ]
+            },
+            "description": "Demonstrates Mermaid diagrams in AI AssistView answers, with Diagram, Code, Copy, and Open in canvas.",
+            "sourceFiles": [
+                {
+                    "displayName": "ai-diagrams.js",
+                    "path": "src/ai-assistview/ai-diagrams.js"
+                },
+                {
+                    "displayName": "ai-diagrams.html",
+                    "path": "src/ai-assistview/ai-diagrams.html"
+                },
+                {
+                    "displayName": "promptResponseData.js",
+                    "path": "src/ai-assistview/promptResponseData.js"
+                }
             ]
         },
         {
             "url": "ai-loading-indicator",
             "name": "Loading Indicator",
             "category": "AI AssistView",
-            "type": "new",
-            "api":{ "AIAssitView":["promptRequest", "bannerTemplate", "responseAnimationTemplate", "toolbarSettings"] },
+            "api": {
+                "AIAssitView": [
+                    "promptRequest",
+                    "bannerTemplate",
+                    "conversationStorage"
+                ]
+            },
             "description": "Demonstrates different AI response loading indicator styles that can be shown while the AI response is being generated in the AiAssistView component.",
             "sourceFiles": [
-                { "displayName": "ai-loading-indicator.js", "path":"src/ai-assistview/ai-loading-indicator.js" },
-                { "displayName": "ai-loading-indicator.html", "path":"src/ai-assistview/ai-loading-indicator.html" },
-                { "displayName": "promptResponseData.js", "path":"src/ai-assistview/promptResponseData.js" }
-            ]
-        },
-        {
-            "url": "ai-mention",
-            "name": "Mentions",
-            "category": "AI AssistView",
-            "type": "new",
-            "api":{ "AIAssitView": ["mentions", "bannerTemplate", "promptSuggestions", "promptRequest", "toolbarSettings"] },
-            "description": "Demonstrates the AIAssistView component with mention functionality, allowing users to trigger suggestion lists and enhance interactions with relevant references.",
-            "sourceFiles": [
-                { "displayName": "ai-mention.js", "path":"src/ai-assistview/ai-mention.js" },
-                { "displayName": "ai-mention.html", "path":"src/ai-assistview/ai-mention.html" },
-                { "displayName": "promptResponseData.js", "path":"src/ai-assistview/promptResponseData.js" }   
+                {
+                    "displayName": "ai-loading-indicator.js",
+                    "path": "src/ai-assistview/ai-loading-indicator.js"
+                },
+                {
+                    "displayName": "ai-loading-indicator.html",
+                    "path": "src/ai-assistview/ai-loading-indicator.html"
+                },
+                {
+                    "displayName": "promptResponseData.js",
+                    "path": "src/ai-assistview/promptResponseData.js"
+                }
             ]
         },
         {
             "url": "ai-telemetry",
             "name": "Telemetry",
             "category": "AI AssistView",
-            "type": "new",
-            "api":{ "AIAssitView": ["promptRequest", "promptSuggestions", "bannerTemplate", "telemetrySettings"] },
+            "api": {
+                "AIAssitView": [
+                    "promptRequest",
+                    "promptSuggestions",
+                    "bannerTemplate",
+                    "showResponseMetrics",
+                    "conversationStorage"
+                ]
+            },
             "description": "Showcases the telemetry feature of the AiAssistView control.",
             "sourceFiles": [
-                { "displayName": "ai-telemetry.js", "path":"src/ai-assistview/ai-telemetry.js" },
-                { "displayName": "ai-telemetry.html", "path":"src/ai-assistview/ai-telemetry.html" },
-                { "displayName": "promptResponseData.js", "path":"src/ai-assistview/promptResponseData.js" }
-            ]
-        },
-        {
-            "url": "ai-mermaid",
-            "name": "Mermaid Diagram",
-            "category": "AI AssistView",
-            "type": "new",
-            "api":{ "AIAssitView": ["bannerTemplate", "promptSuggestions", "promptRequest", "toolbarSettings"] },
-            "description": "Demonstrates the AIAssistView component with mermaid integration, allowing users to trigger suggestion lists and enhance interactions with relevant diagrams.",
-            "sourceFiles": [
-                { "displayName": "ai-mermaid.js", "path":"src/ai-assistview/ai-mermaid.js" },
-                { "displayName": "ai-mermaid.html", "path":"src/ai-assistview/ai-mermaid.html" },
-                { "displayName": "promptResponseData.js", "path":"src/ai-assistview/promptResponseData.js" }   
+                {
+                    "displayName": "ai-telemetry.js",
+                    "path": "src/ai-assistview/ai-telemetry.js"
+                },
+                {
+                    "displayName": "ai-telemetry.html",
+                    "path": "src/ai-assistview/ai-telemetry.html"
+                },
+                {
+                    "displayName": "promptResponseData.js",
+                    "path": "src/ai-assistview/promptResponseData.js"
+                }
             ]
         },
         {
             "url": "ai-template",
             "name": "Template",
             "category": "AI AssistView",
-            "type": "update",
-            "api":{ "AIAssitView": ["bannerTemplate", "promptItemTemplate", "responseItemTemplate", "promptSuggestionItemTemplate", "promptSuggestions", "promptSuggestionsHeader", "promptRequest"] },
+            "api": {
+                "AIAssitView": [
+                    "bannerTemplate",
+                    "promptItemTemplate",
+                    "responseItemTemplate",
+                    "promptSuggestions",
+                    "promptRequest"
+                ]
+            },
             "description": "Showcases the template properties of the AiAssistView control.",
             "sourceFiles": [
-                { "displayName": "ai-template.js", "path":"src/ai-assistview/ai-template.js" },
-                { "displayName": "ai-template.html", "path":"src/ai-assistview/ai-template.html" },
-                { "displayName": "promptResponseData.js", "path":"src/ai-assistview/promptResponseData.js" }   
+                {
+                    "displayName": "ai-template.js",
+                    "path": "src/ai-assistview/ai-template.js"
+                },
+                {
+                    "displayName": "ai-template.html",
+                    "path": "src/ai-assistview/ai-template.html"
+                },
+                {
+                    "displayName": "promptResponseData.js",
+                    "path": "src/ai-assistview/promptResponseData.js"
+                }
+            ]
+        },
+        {
+            "url": "ai-connector",
+            "type": "new",
+            "name": "Skills & Connectors",
+            "category": "AI AssistView",
+            "api": {
+                "AIAssitView": [
+                    "connectors",
+                    "skills",
+                    "mcpServers",
+                    "tools",
+                    "allowCustomConnectors",
+                    "customConnectorAdd",
+                    "promptRequest",
+                    "promptSuggestions",
+                    "bannerTemplate",
+                    "conversationStorage"
+                ]
+            },
+            "description": "Showcases Skills and MCP connectors in the AI AssistView, including the @ menu, slash skills and the Skills & connectors view.",
+            "sourceFiles": [
+                {
+                    "displayName": "ai-connector.js",
+                    "path": "src/ai-assistview/ai-connector.js"
+                },
+                {
+                    "displayName": "ai-connector.html",
+                    "path": "src/ai-assistview/ai-connector.html"
+                }
+            ]
+        },
+        {
+            "url": "ai-custom-views",
+            "name": "Custom Views",
+            "category": "AI AssistView",
+            "api": {
+                "AIAssitView": [
+                    "views",
+                    "promptRequest"
+                ]
+            },
+            "description": "Showcases the different views of the AiAssistView control",
+            "sourceFiles": [
+                {
+                    "displayName": "ai-custom-views.js",
+                    "path": "src/ai-assistview/ai-custom-views.js"
+                },
+                {
+                    "displayName": "ai-custom-views.html",
+                    "path": "src/ai-assistview/ai-custom-views.html"
+                },
+                {
+                    "displayName": "promptResponseData.js",
+                    "path": "src/ai-assistview/promptResponseData.js"
+                }
+            ]
+        },
+        {
+            "url": "primitives-agent-activity",
+            "name": "Agent Activity",
+            "category": "Primitives",
+            "type": "new",
+            "api": {
+                "AgentActivityPrimitive": [
+                    "status",
+                    "steps",
+                    "queuePosition",
+                    "waitReason",
+                    "allowPause",
+                    "allowStop",
+                    "allowRetry",
+                    "pause",
+                    "resume",
+                    "stop",
+                    "retry",
+                    "review"
+                ],
+                "ApprovalCardPrimitive": [
+                    "title",
+                    "risk",
+                    "preview",
+                    "decision"
+                ]
+            },
+            "description": "Demonstrates the Agent Activity primitive showing the live status, steps and progress of an agent run, with an approval card for review.",
+            "sourceFiles": [
+                {
+                    "displayName": "primitives-agent-activity.js",
+                    "path": "src/ai-assistview/primitives-agent-activity.js"
+                },
+                {
+                    "displayName": "primitives-agent-activity.html",
+                    "path": "src/ai-assistview/primitives-agent-activity.html"
+                }
+            ]
+        },
+        {
+            "url": "primitives-agent-selector",
+            "name": "Agent Selector",
+            "category": "Primitives",
+            "type": "new",
+            "api": {
+                "AgentSelectorPrimitive": [
+                    "agents",
+                    "value",
+                    "change"
+                ]
+            },
+            "description": "Demonstrates the Agent Selector primitive, a dropdown for choosing the agent that handles a message, shown next to the model selector in a composer.",
+            "sourceFiles": [
+                {
+                    "displayName": "primitives-agent-selector.js",
+                    "path": "src/ai-assistview/primitives-agent-selector.js"
+                },
+                {
+                    "displayName": "primitives-agent-selector.html",
+                    "path": "src/ai-assistview/primitives-agent-selector.html"
+                }
+            ]
+        },
+        {
+            "url": "primitives-agent-trace",
+            "name": "Agent Trace",
+            "category": "Primitives",
+            "type": "new",
+            "api": {
+                "AgentTracePrimitive": [
+                    "traceId",
+                    "title",
+                    "spans",
+                    "live",
+                    "upsertSpans",
+                    "nextError"
+                ]
+            },
+            "description": "Demonstrates the Agent Trace primitive showing completed, failed and live agent runs as a span tree with timeline, tokens and cost.",
+            "sourceFiles": [
+                {
+                    "displayName": "primitives-agent-trace.js",
+                    "path": "src/ai-assistview/primitives-agent-trace.js"
+                },
+                {
+                    "displayName": "primitives-agent-trace.html",
+                    "path": "src/ai-assistview/primitives-agent-trace.html"
+                }
+            ]
+        },
+        {
+            "url": "primitives-approval-card",
+            "name": "Approval Card",
+            "category": "Primitives",
+            "type": "new",
+            "api": {
+                "ApprovalCardPrimitive": [
+                    "title",
+                    "risk",
+                    "preview",
+                    "editMode",
+                    "state",
+                    "resolution",
+                    "decision",
+                    "edit"
+                ]
+            },
+            "description": "Demonstrates the Approval Card primitive for approving, editing or rejecting an agent action with Fields, Diff and Command previews.",
+            "sourceFiles": [
+                {
+                    "displayName": "primitives-approval-card.js",
+                    "path": "src/ai-assistview/primitives-approval-card.js"
+                },
+                {
+                    "displayName": "primitives-approval-card.html",
+                    "path": "src/ai-assistview/primitives-approval-card.html"
+                }
+            ]
+        },
+        {
+            "url": "primitives-citation-viewer",
+            "name": "Citation Viewer",
+            "category": "Primitives",
+            "type": "new",
+            "api": {
+                "CitationViewerPrimitive": [
+                    "attach",
+                    "sources"
+                ]
+            },
+            "description": "Demonstrates the Citation Viewer primitive turning [n] markers in an answer into citation chips with source details.",
+            "sourceFiles": [
+                {
+                    "displayName": "primitives-citation-viewer.js",
+                    "path": "src/ai-assistview/primitives-citation-viewer.js"
+                },
+                {
+                    "displayName": "primitives-citation-viewer.html",
+                    "path": "src/ai-assistview/primitives-citation-viewer.html"
+                }
+            ]
+        },
+        {
+            "url": "primitives-conversation-manager",
+            "name": "Conversation Manager",
+            "category": "Primitives",
+            "type": "new",
+            "api": {
+                "ConversationManagerPrimitive": [
+                    "conversations",
+                    "activeId",
+                    "navItems",
+                    "footerItems",
+                    "select",
+                    "create",
+                    "rename",
+                    "pin",
+                    "archive",
+                    "delete",
+                    "search",
+                    "import",
+                    "export"
+                ]
+            },
+            "description": "Demonstrates the Conversation Manager primitive, a chat history sidebar with search, pin, archive, delete with undo, branch, import and export.",
+            "sourceFiles": [
+                {
+                    "displayName": "primitives-conversation-manager.js",
+                    "path": "src/ai-assistview/primitives-conversation-manager.js"
+                },
+                {
+                    "displayName": "primitives-conversation-manager.html",
+                    "path": "src/ai-assistview/primitives-conversation-manager.html"
+                }
+            ]
+        },
+        {
+            "url": "primitives-model-selector",
+            "name": "Model Selector",
+            "category": "Primitives",
+            "type": "new",
+            "api": {
+                "ModelSelectorPrimitive": [
+                    "models",
+                    "value",
+                    "thinking"
+                ]
+            },
+            "description": "Demonstrates the Model Selector primitive, a dropdown trigger for choosing the model and thinking level in a chat composer.",
+            "sourceFiles": [
+                {
+                    "displayName": "primitives-model-selector.js",
+                    "path": "src/ai-assistview/primitives-model-selector.js"
+                },
+                {
+                    "displayName": "primitives-model-selector.html",
+                    "path": "src/ai-assistview/primitives-model-selector.html"
+                }
+            ]
+        },
+        {
+            "url": "primitives-prompt-input",
+            "name": "Prompt Input",
+            "category": "Primitives",
+            "type": "new",
+            "api": {
+                "PromptInputPrimitive": [
+                    "status",
+                    "allowAttachments",
+                    "allowDictation",
+                    "beforeSend",
+                    "beforeStop",
+                    "attachmentAdd"
+                ]
+            },
+            "description": "Demonstrates the Prompt Input primitive, a chat composer with attachments, dictation and a send-to-stop cycle.",
+            "sourceFiles": [
+                {
+                    "displayName": "primitives-prompt-input.js",
+                    "path": "src/ai-assistview/primitives-prompt-input.js"
+                },
+                {
+                    "displayName": "primitives-prompt-input.html",
+                    "path": "src/ai-assistview/primitives-prompt-input.html"
+                }
+            ]
+        },
+        {
+            "url": "primitives-tool-call",
+            "name": "Tool Call",
+            "category": "Primitives",
+            "type": "new",
+            "api": {
+                "ToolCallPrimitive": [
+                    "toolName",
+                    "status",
+                    "input",
+                    "output",
+                    "approval",
+                    "allowRetry",
+                    "allowCancel",
+                    "approvalResponse",
+                    "statusChange",
+                    "retry",
+                    "cancel"
+                ]
+            },
+            "description": "Demonstrates the Tool Call primitive showing an agent tool call through approval, progress, result, error and denied states.",
+            "sourceFiles": [
+                {
+                    "displayName": "primitives-tool-call.js",
+                    "path": "src/ai-assistview/primitives-tool-call.js"
+                },
+                {
+                    "displayName": "primitives-tool-call.html",
+                    "path": "src/ai-assistview/primitives-tool-call.html"
+                }
             ]
         },
         {
             "url": "ai-speech-to-text",
             "name": "Speech To Text",
             "category": "Speech",
-            "api":{ "AIAssitView": ["promptRequest", "toolbarSettings", "speechToTextSettings", "bannerTemplate", "attachmentSettings", "promptToolbarSettings", "stopRespondingClick"] },
+            "api": {
+                "AIAssitView": [
+                    "promptRequest",
+                    "toolbarSettings",
+                    "speechToTextSettings",
+                    "bannerTemplate",
+                    "attachmentSettings",
+                    "stopRespondingClick",
+                    "conversationStorage"
+                ]
+            },
             "description": "Demonstrates the AI AssistView component integrated  the built-in Speech-to-Text functionality, enabling users to interact using voice input transcribed into text.",
             "sourceFiles": [
-                { "displayName": "ai-speech-to-text.js", "path":"src/ai-assistview/ai-speech-to-text.js" },
-                { "displayName": "ai-speech-to-text.html", "path":"src/ai-assistview/ai-speech-to-text.html" } 
+                {
+                    "displayName": "ai-speech-to-text.js",
+                    "path": "src/ai-assistview/ai-speech-to-text.js"
+                },
+                {
+                    "displayName": "ai-speech-to-text.html",
+                    "path": "src/ai-assistview/ai-speech-to-text.html"
+                }
             ]
         },
         {
             "url": "ai-text-to-speech",
             "name": "Text To Speech",
             "category": "Speech",
-            "api":{ "AIAssitView":["promptRequest", "toolbarSettings", "bannerTemplate", "responseToolbarSettings", "stopRespondingClick"] },
+            "api": {
+                "AIAssitView": [
+                    "promptRequest",
+                    "bannerTemplate",
+                    "responseToolbarSettings",
+                    "stopRespondingClick",
+                    "conversationStorage"
+                ]
+            },
             "description": "Demonstrates the AiAssistView component integrated with Text-to-Speech functionality, allowing AI-generated responses to be vocalized for voice-based interaction.",
             "sourceFiles": [
-                { "displayName": "ai-text-to-speech.js", "path":"src/ai-assistview/ai-text-to-speech.js" },
-                { "displayName": "ai-text-to-speech.html", "path":"src/ai-assistview/ai-text-to-speech.html" } 
+                {
+                    "displayName": "ai-text-to-speech.js",
+                    "path": "src/ai-assistview/ai-text-to-speech.js"
+                },
+                {
+                    "displayName": "ai-text-to-speech.html",
+                    "path": "src/ai-assistview/ai-text-to-speech.html"
+                }
             ]
         },
         {
-            "url": "ai-dialog",
-            "name": "Notes Assistant",
-            "category": "Use Cases",
-            "api":{ "AIAssitView": ["promptSuggestions", "prompts", "promptRequest", "toolbarSettings", "bannerTemplate", "responseToolbarSettings", "cssClass"] },
-            "description": "Showcases the AiAssistView control with other component integration",
+            "url": "ai-voice-mode",
+            "name": "Voice Mode",
+            "category": "Speech",
+            "type": "new",
+            "api": {
+                "AIAssitView": [
+                    "voiceSettings",
+                    "promptRequest",
+                    "bannerTemplate",
+                    "conversationStorage"
+                ]
+            },
+            "description": "Showcases voice mode of the AiAssistView control, a live voice conversation from the prompt input.",
             "sourceFiles": [
-                { "displayName": "ai-dialog.js", "path":"src/ai-assistview/ai-dialog.js" },
-                { "displayName": "ai-dialog.html", "path":"src/ai-assistview/ai-dialog.html" },
-                { "displayName": "promptResponseData.js", "path":"src/ai-assistview/promptResponseData.js" }   
+                {
+                    "displayName": "ai-voice-mode.js",
+                    "path": "src/ai-assistview/ai-voice-mode.js"
+                },
+                {
+                    "displayName": "ai-voice-mode.html",
+                    "path": "src/ai-assistview/ai-voice-mode.html"
+                },
+                {
+                    "displayName": "promptResponseData.js",
+                    "path": "src/ai-assistview/promptResponseData.js"
+                }
             ]
         },
         {
-            "url": "ai-model",
-            "name": "Multiple AI Conversation",
+            "url": "ai-split-view",
+            "type": "new",
+            "name": "Split View",
             "category": "Use Cases",
-            "api":{ "AIAssitView": ["bannerTemplate", "promptItemTemplate", "responseItemTemplate", "promptSuggestionItemTemplate", "promptSuggestions", "promptSuggestionsHeader", "promptRequest"] },
-            "description": "Showcases the AiAssistView control to integrate with Gemini, OpenAI Sample.",
+            "api": {
+                "AIAssitView": [
+                    "promptRequest",
+                    "promptSuggestions",
+                    "bannerTemplate",
+                    "conversationStorage"
+                ]
+            },
+            "description": "Demonstrates split view with a maximum of 6 conversations arranged in 3 rows and 3 columns.",
             "sourceFiles": [
-                { "displayName": "ai-integrations.js", "path":"src/ai-assistview/ai-model.js" },
-                { "displayName": "ai-integrations.html", "path":"src/ai-assistview/ai-model.html" } 
+                {
+                    "displayName": "ai-split-view.js",
+                    "path": "src/ai-assistview/ai-split-view.js"
+                },
+                {
+                    "displayName": "ai-split-view.html",
+                    "path": "src/ai-assistview/ai-split-view.html"
+                },
+                {
+                    "displayName": "promptResponseData.js",
+                    "path": "src/ai-assistview/promptResponseData.js"
+                }
             ]
         }
     ]

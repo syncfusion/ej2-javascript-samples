@@ -75,6 +75,7 @@ this.default = function () {
             targetPortID
         };
     }
+    var diagramCreated = false;
     var diagram = new ej.diagrams.Diagram({
         width: '100%', height: '600px', nodes: nodes, connectors: connectors,
         getNodeDefaults: getNodeDefaults,
@@ -83,6 +84,15 @@ this.default = function () {
             obj.style.fill = '#707070';
             obj.targetDecorator.style.fill = '#707070';
             obj.targetDecorator.style.strokeColor = '#707070';
+        },
+        created: function () {
+            diagramCreated = true;
+            diagram.fitToPage({ mode: 'Height' });
+        },
+        load: function () {
+            if (diagramCreated) {
+                setTimeout(function () { diagram.fitToPage(); }, 100);
+            }
         }
     });
     diagram.appendTo('#diagram');
@@ -90,8 +100,6 @@ this.default = function () {
     diagram.historyChange = function (arg) {
         updateHistoryLists();
     };
-    // Fit diagram to page height
-    diagram.fitToPage({ mode: 'Height' });
     // Numeric text box for stack limit
     var stackLimitTextBox = new ej.inputs.NumericTextBox({
         value: 0, min: 0, max: 50, width: '100%',

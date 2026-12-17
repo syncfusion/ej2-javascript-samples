@@ -355,21 +355,14 @@
 </style>
 
 <div id="action-description">
-    <p> This sample demonstrates a configurable AI AssistView that supports multiple chat display modes, model selection, chat history management, file attachments, and voice-based input and output interactions.</p>
+    <p>This sample demonstrates a notes-page assistant with floating, sidebar, and full-screen layouts. Attach files, speak a prompt, switch sessions, and restore the assistant from the floating button after it is hidden.</p>
 </div>
 <div id="description">
-    <p>
-        The AI AssistView sample showcases how an interactive assistant experience can be embedded and managed
-        within different UI layouts while offering rich user controls and session persistence:
-    </p>
+    <p>In this example, the sample demonstrates the following:</p>
     <ul>
-        <li>Floating, sidebar, and full-screen chat modes with seamless view switching.</li>
-        <li>Prompt suggestions rendered using a custom item template with contextual icons.</li>
-        <li>Multiple AI model selection via a dropdown, with dynamic icon updates.</li>
-        <li>Chat session creation, persistence, and history navigation.</li>
-        <li>File upload and removal support using configured attachment endpoints.</li>
-        <li>Speech-to-text input and text-to-speech playback for hands-free interaction.</li>
-        <li>Toolbar actions for starting new chats, sharing conversations, hiding the assistant, and resizing views.</li>
-        <li>Floating action button (FAB) to restore the assistant when hidden.</li>
+        <li><code>views</code> starts a New AI chat view. <code>promptSuggestions</code> offers note prompts, and each prompt is sent with the notes content.</li>
+        <li><code>toolbarSettings</code> adds Share Chat, Chat History, Start New chat, Switch Chat Mode, and Hide Chat. Hide Chat closes the dialog and shows the floating action button.</li>
+        <li><code>enableAttachments</code> and <code>attachmentSettings</code> allow file upload and removal. <code>speechToTextSettings</code> enables the microphone.</li>
+        <li><code>responseToolbarSettings</code> adds Copy, Like, Dislike, and Read Aloud. <code>enableStreaming</code> streams the answer, and <code>stopRespondingClick</code> aborts it. <code>footerToolbarSettings</code> places the footer toolbar at the bottom.</li>
     </ul>
 </div>

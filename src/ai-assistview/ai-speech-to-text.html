@@ -5,8 +5,8 @@
 </div>
 <style>
   .integration-speechtotext-section {
-    height: 550px;
-    width: 550px;
+    height: 620px;
+    width: 70vw;
     margin: 0 auto;
   }
   .integration-speechtotext-section .e-view-container {
@@ -18,13 +18,6 @@
   .integration-speechtotext-section .banner-content .e-listen-icon:before {
     font-size: 35px;
   }
-  .integration-speechtotext-section .banner-content {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    height: 330px;
-    text-align: center;
-  }
   @media only screen and (max-width: 750px) {
     .integration-speechtotext-section {
       width: 100%;
@@ -32,35 +25,14 @@
   }
 </style>
 <div id="action-description">
-    <p>
-      This sample demonstrates the integration of <code>Speech-to-Text</code> functionality with the AI AssistView component. It allows users to convert spoken input into text using the device's microphone and the browser's <code>SpeechRecognition</code> API.
-    </p>
-  </div>
-  <div id="description">
-    <p>
-      In this example, the AI AssistView component is integrated with the built-in <code>SpeechToText</code> component to enable voice-based interaction.
-    </p>
-    <p>
-      The sample demonstrates the following features:
-    </p>
+    <p>This sample demonstrates speech-to-text in AI AssistView. Use the microphone to turn speech into the prompt, attach files, and stop the streamed response while it is generating.</p>
+</div>
+<div id="description">
+    <p>In this example, the sample demonstrates the following:</p>
     <ul>
-      <li>
-        The <code>footerToolbarSettings</code> to customize the footer options with speech to text, attachments and a send icon.
-      </li>
-      <li>
-        The <code>speechToTextSettings</code> adds the speech to text button at the footer to captures voice input and transcribes it into text.
-      </li>
-      <li>
-        The <code>attachmentSettings</code> to allow file uploads for the attached files.
-      </li>
-      <li>
-        The <code>toolbarSettings</code> adds a right-aligned <code>Refresh</code> button to clear previous prompts.
-      </li>
-      <li>
-        Responses are streamed dynamically using the <code>addPromptResponse</code> method for a real-time experience.
-      </li>
-      <li>
-        Markdown content in the response is rendered using the <code>Marked</code> plugin.
-      </li>
+        <li><code>speechToTextSettings</code> enables the microphone button so spoken input is transcribed into the prompt.</li>
+        <li><code>enableAttachments</code> and <code>attachmentSettings</code> allow file upload and removal.</li>
+        <li><code>footerToolbarSettings</code> places the footer toolbar at the bottom. <a target="_blank" href="https://ej2.syncfusion.com/javascript/documentation/api/ai-assistview#toolbarsettings">toolbarSettings</a> adds a right-aligned Refresh button that clears the prompts.</li>
+        <li><a target="_blank" href="https://ej2.syncfusion.com/javascript/documentation/api/ai-assistview#promptrequest">promptRequest</a> handles the prompt. <code>enableStreaming</code> streams the answer through <code>addPromptResponse</code>, and <code>stopRespondingClick</code> aborts it. The Marked library is loaded for Markdown in the response.</li>
     </ul>
-  </div>
+</div>

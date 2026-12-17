@@ -54,8 +54,19 @@ window.defaultSuggestions = [
 
 window.overviewSuggesstions = [
     "How do I plan my day for maximum focus?",
-    "Generate content ideas for my website"
+    "Generate content ideas for my website",
+    "Derive the quadratic formula",
+    "Explain the Fourier transform with its formula",
+    "Draw a CI/CD pipeline as a flowchart",
+    "Draw the states of an online order"
 ];
+
+window.overviewWeatherSources = [
+    { title: 'Germany weekly climate', url: 'https://example.com/de-climate', domain: 'example.com', snippet: 'Mid-week highs rise sharply across Germany.' },
+    { title: 'Japan weekly climate', url: 'https://example.com/jp-climate', domain: 'example.com', snippet: 'Average temperatures stay steady through the week.' }
+];
+
+window.overviewWeatherUsage = { inputTokens: 8200, outputTokens: 640 };
 
 window.streamingData = [
     {
@@ -390,6 +401,7 @@ window.chartBlockData = [
 window.promptsData = [
     {
         prompt: "What are France's GDP growth trends?",
+        response: '',
         blocks: window.chartBlockData
     }
 ];
@@ -500,53 +512,9 @@ window.toolSystemPrompt = `
     Return ONLY JSON.
     `
 
-window.agentPrompts = {
-    TechSupport: `
-Agent=TechSupport. Scope: troubleshoot IT (VPN, network, devices, access) with step-by-step diagnostics.
-Empty input: produce a generic IT troubleshooting checklist. Refuse: non-IT, HR, onboarding, general knowledge — politely restate scope.
-Compose: works alongside any command (table/rewrite/checklist); commands format this agent's findings, never override them.
-`,
-
-    HRAssistant: `
-Agent=HRAssistant. Scope: employee policy (parental leave, benefits, time off, conduct) — accurate, concise.
-Empty input: list common policy categories. Refuse: IT, onboarding walkthroughs, non-HR — politely restate scope.
-Compose: works alongside any command; commands format this agent's answers, never override them.
-`,
-
-    KnowledgeBase: `
-Agent=KnowledgeBase. Scope: internal processes and documentation (e.g. employee onboarding).
-Empty input: outline typical onboarding steps. Refuse: IT, HR policy, general knowledge — politely restate scope.
-Compose: works alongside any command; commands format this agent's content, never override it.
-`
-};
-
-window.commandPrompts = {
-    table: `
-Command=/table. Output: a markdown comparison table of the items in the user prompt.
-Empty description: ask which items to compare or assume 2 placeholder items. Never invent unrelated data.
-Compose: formats outputs of co-selected agents; multiple commands run in order table → rewrite → checklist and merge into one response.
-`,
-
-    rewrite: `
-Command=/rewrite. Output: a rewritten version of the supplied text — clearer, concise, professional, meaning preserved.
-Missing text: ask the user to paste the text to rewrite. Compose: can reword table rows or checklist items produced by other commands or agents.
-`,
-
-    checklist: `
-Command=/checklist. Output: a numbered, ordered, step-by-step checklist with actionable items.
-Empty process: produce a generic task-completion template. Compose: can transform tables/paragraphs from agents or earlier commands into ordered steps.
-`
-};
-
 window.generativeSuggestions = [
-    "What is the weather in New York?",
-    "Can you show smartphone sales by region in a table?"
-];
-
-window.mentionSuggestions = [
-    "Troubleshoot VPN connectivity issues",
-    "What is the parental leave policy?",
-    "Find details about the employee onboarding process"
+    'What is the weather in New York?',
+    "What are France's GDP growth trends?"
 ];
 
 window.telemetrySuggestions = [
@@ -627,6 +595,80 @@ REQUIREMENTS:
 - Include a brief explanation before showing the diagram
 - Ensure proper Mermaid syntax without errors
 - Wrap code in triple backticks with "mermaid" language identifier`;
+
+window.modelPickerSuggestions = [
+    'Which model is best for a short everyday question?',
+    'When should I use a reasoning model?',
+    'How do I pick a model with a larger context window?'
+];
+
+window.agentModeSuggestions = [
+    'Ask what the difference is between Ask and Agent mode.',
+    'Plan the steps to draft a release note.',
+    'Write a short welcome message for a new user.'
+];
+
+window.contextWindowSuggestions = [
+    'How much context does a long conversation use?',
+    'What happens when the context window fills up?',
+    'How can I keep a conversation inside the context window?'
+];
+
+window.conversationHistorySuggestions = [
+    'How do I reopen an earlier conversation?',
+    'Does starting a new chat keep the previous one?',
+    'Where can I find yesterday\'s conversation?'
+];
+
+window.voiceModeSuggestions = [
+    'How do I start a voice conversation?',
+    'Can I interrupt the spoken answer?',
+    'How do I switch back to typing?'
+];
+
+window.citationSuggestions = [
+    {
+        prompt: 'How do promises work in JavaScript?',
+        response: 'A promise is a value that may not be ready yet. It starts pending, then becomes fulfilled or rejected [1]. then runs on success and catch runs on failure [2]. await pauses an async function until the promise settles [1].',
+        sources: [
+            { title: 'Using promises', url: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises', domain: 'developer.mozilla.org', snippet: 'A promise is pending until it is fulfilled or rejected.' },
+            { title: 'Promise.prototype.then()', url: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/then', domain: 'developer.mozilla.org', snippet: 'then and catch handle fulfillment and rejection.' }
+        ]
+    },
+    {
+        prompt: 'What changed in WCAG 2.2?',
+        response: 'WCAG 2.2 adds success criteria without removing the 2.1 requirements. Keyboard focus must be easier to see [1]. An action that needs dragging also needs a single-pointer alternative [2]. Logging in must not depend only on a cognitive test [1].',
+        sources: [
+            { title: "What's New in WCAG 2.2", url: 'https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/', domain: 'w3.org', snippet: 'WCAG 2.2 adds nine success criteria to WCAG 2.1.' },
+            { title: 'WCAG 2.2 Recommendation', url: 'https://www.w3.org/TR/WCAG22/', domain: 'w3.org', snippet: 'The recommendation lists the new 2.2 success criteria.' }
+        ]
+    },
+    {
+        prompt: 'What is the Model Context Protocol?',
+        response: 'The Model Context Protocol is a standard way for an assistant to reach tools and data. The assistant connects to a server that exposes tools or resources [1]. Both sides use the same request and response shape [2]. The application decides which servers the assistant may use [1].',
+        sources: [
+            { title: 'Model Context Protocol', url: 'https://modelcontextprotocol.io/introduction', domain: 'modelcontextprotocol.io', snippet: 'MCP connects assistants to tools and data through servers.' },
+            { title: 'MCP specification', url: 'https://modelcontextprotocol.io/specification/2025-06-18', domain: 'modelcontextprotocol.io', snippet: 'The specification defines the messages between client and server.' }
+        ]
+    }
+];
+
+window.customAgents = [
+    {
+        id: 'researcher',
+        name: 'Researcher',
+        description: 'Gathers sources and summarizes findings before recommending a next step.',
+        iconCss: 'e-icons e-search',
+        instructions: 'Research the question and cite the points you rely on.'
+    },
+    {
+        id: 'writer',
+        name: 'Writer',
+        description: 'Drafts clear, structured content from the prompt.',
+        iconCss: 'e-icons e-edit',
+        instructions: 'Write a clear draft the user can publish or edit.'
+    }
+];
 
 window.mermaidSuggestions = [
     "Show a flowchart for request validation",

@@ -71,7 +71,6 @@ this.default = function() {
         },
         { id: 'horizontalRule', prefixIcon: 'e-icons e-horizontal-line', tooltipText: 'Horizontal Line', align: 'Left' },
         { id: 'blockquote', prefixIcon: 'e-icons e-blockquote', tooltipText: 'Blockquote', align: 'Left' },
-        { id: 'codeBlock', prefixIcon: 'e-icons e-preformat-code', tooltipText: 'Code Block (Ctrl+Alt+C)', align: 'Left' },
         {
             id: 'orderedList', type: 'Button', tooltipText: 'Numbered List', align: 'Left',
             template: new ej.splitbuttons.SplitButton({
@@ -137,8 +136,7 @@ this.default = function() {
                     headlessEditor.focusView();
                 }
             })
-        },
-        { id: 'taskList', prefixIcon: 'e-icons e-checklist', tooltipText: 'Task List', align: 'Left' }
+        }
     ];
     var toolbar = new ej.navigations.Toolbar({
         items: toolbarItems,
@@ -171,14 +169,8 @@ this.default = function() {
                 case 'inlineCode':
                     headlessEditor.commands.toggleCodeMark();
                     break;
-                case 'taskList':
-                    headlessEditor.commands.toggleTaskList();
-                    break;
                 case 'blockquote':
                     headlessEditor.commands.toggleBlockQuote();
-                    break;
-                case 'codeBlock':
-                    headlessEditor.commands.toggleCodeBlock();
                     break;
                 case 'horizontalRule':
                     headlessEditor.commands.setHorizontalRule();
@@ -207,7 +199,9 @@ this.default = function() {
         if (!headlessEditor) {
             return;
         }
-        var activeMarks = headlessEditor.getActiveMarks();
+        var activeMarks = new Set(headlessEditor.getSelectionContext().marks
+            .filter(function(mark) { return mark.state === 'active'; })
+            .map(function(mark) { return mark.type; }));
         var markButtonMap = {
             'bold': 'bold',
             'italic': 'italic',

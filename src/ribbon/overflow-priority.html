@@ -1,0 +1,449 @@
+<div class="col-lg-12 control-section default-ribbon-section">
+    <div id="ribbonContainer">
+        <header class="title-bar" aria-label="Document header">
+            <div class="title-left">
+                <span class="app-badge" aria-label="Word">W</span>
+                <div class="document-meta">
+                    <span class="doc-name">Document</span>
+                    <span class="save-status"><span class="save-dot"></span>Saved</span>
+                </div>
+            </div>
+            <div class="title-actions">
+                <button class="header-icon-button" type="button" aria-label="Comments" title="Comments">
+                    <span class="action-icon comments-icon" aria-hidden="true"></span>
+                </button>
+                <button class="share-button" type="button">Share</button>
+                <button class="profile-button" type="button" aria-label="Account" title="Account">
+                    <span class="profile-icon" aria-hidden="true"></span>
+                </button>
+            </div>
+        </header>
+        <div class="resize-title">
+            <div class="resize-control">
+                <span class="resize-label">Resize Ribbon</span>
+                <div id='ribbonSlider'></div>
+            </div>
+        </div>
+        <div id="ribbon"></div>
+        <div id="ribbonPlaceHolder">
+            <div class="content1"></div>
+            <div class="content2"></div>
+            <div class="content3"></div>
+            <div class="content4"></div>
+            <div id="toast"></div>
+        </div>
+        <div id="pictureList"></div>
+    </div>
+</div>
+
+<style>
+    #ribbonContainer #pictureList {
+        display: none;
+        border: 1px;
+        box-shadow: 0 0 2px;
+    }
+
+    #pictureddl-popup #pictureList {
+        display: block;
+    }
+
+    .e-bigger #ribbonContainer #pictureList .e-list-header {
+        background-color: white;
+    }
+
+    body[class*="dark"].e-bigger #ribbonContainer #pictureList .e-list-header,
+    body[class*="high"].e-bigger #ribbonContainer #pictureList .e-list-header {
+        background-color: #212529;
+    }
+
+    .e-bigger #ribbonContainer #pictureList ul {
+        padding: 0px;
+        margin-top: 0px;
+    }
+
+    #ribbonContainer {
+        padding: 12px 20px 20px;
+        background: linear-gradient(180deg, #f7f9fc 0%, #eceff3 100%);
+        display: flex;
+        flex-direction: column;
+        height: 550px;
+        box-sizing: border-box;
+    }
+
+    #ribbonContainer .title-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 48px;
+        flex: none;
+        padding: 6px 8px 6px 4px;
+        margin-bottom: 4px;
+        border: 1px solid rgba(15, 60, 110, 0.08);
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.92);
+        box-shadow: 0 2px 10px rgba(31, 52, 78, 0.06);
+        color: #242424;
+        font-family: 'Segoe UI', -apple-system, Roboto, sans-serif;
+        white-space: nowrap;
+    }
+
+    #ribbonContainer .title-left {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+        max-width: 38%;
+    }
+
+    #ribbonContainer .app-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        flex: none;
+        border-radius: 7px;
+        background: linear-gradient(145deg, #2b7cd3 0%, #185abd 100%);
+        color: #fff;
+        font-family: 'Segoe UI', sans-serif;
+        font-size: 17px;
+        font-weight: 700;
+        line-height: 34px;
+        box-shadow: 0 3px 8px rgba(24, 90, 189, 0.22);
+    }
+
+    #ribbonContainer .document-meta {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+    }
+
+    #ribbonContainer .doc-name {
+        font-size: 14px;
+        line-height: 18px;
+        font-weight: 600;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    #ribbonContainer .save-status {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        color: #616161;
+        font-size: 11px;
+        line-height: 14px;
+    }
+
+    #ribbonContainer .save-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #107c10;
+    }
+
+    #ribbonContainer .title-actions {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    #ribbonContainer .header-icon-button,
+    #ribbonContainer .profile-button,
+    #ribbonContainer .share-button {
+        border: 0;
+        font-family: 'Segoe UI', sans-serif;
+        cursor: pointer;
+    }
+
+    #ribbonContainer .header-icon-button {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: transparent;
+        color: #424242;
+    }
+
+    #ribbonContainer .header-icon-button:hover,
+    #ribbonContainer .profile-button:hover,
+    #ribbonContainer .share-button:hover {
+        box-shadow: 0 0 0 2px rgba(15, 108, 189, 0.14);
+    }
+
+    #ribbonContainer .comments-icon {
+        display: inline-block;
+        width: 15px;
+        height: 12px;
+        border: 1.5px solid currentColor;
+        border-radius: 3px;
+        position: relative;
+        top: 1px;
+    }
+
+    #ribbonContainer .comments-icon::after {
+        content: '';
+        position: absolute;
+        width: 5px;
+        height: 5px;
+        left: 2px;
+        bottom: -4px;
+        border-left: 1.5px solid currentColor;
+        border-bottom: 1.5px solid currentColor;
+        transform: rotate(-45deg);
+        background: #fff;
+    }
+
+    #ribbonContainer .share-button {
+        height: 32px;
+        padding: 0 16px;
+        border-radius: 6px;
+        background: #0f6cbd;
+        color: #fff;
+        font-size: 12px;
+        font-weight: 600;
+        box-shadow: 0 2px 5px rgba(15, 108, 189, 0.18);
+    }
+
+    #ribbonContainer .profile-button {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: #735da8;
+        color: #fff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #ribbonContainer .profile-icon {
+        width: 14px;
+        height: 14px;
+        display: block;
+        position: relative;
+    }
+
+    #ribbonContainer .profile-icon::before {
+        content: '';
+        position: absolute;
+        width: 6px;
+        height: 6px;
+        left: 4px;
+        top: 1px;
+        border: 1.5px solid #fff;
+        border-radius: 50%;
+    }
+
+    #ribbonContainer .profile-icon::after {
+        content: '';
+        position: absolute;
+        width: 12px;
+        height: 6px;
+        left: 1px;
+        bottom: 0;
+        border: 1.5px solid #fff;
+        border-bottom: 0;
+        border-radius: 8px 8px 0 0;
+    }
+
+    #ribbonContainer .resize-title {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        width: 100%;
+        height: 38px;
+        flex: none;
+        box-sizing: border-box;
+        white-space: nowrap;
+    }
+
+    #ribbonContainer .resize-control {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    #ribbonContainer .resize-label {
+        display: block;
+        flex: 0 0 auto;
+        color: #323130;
+        font-family: 'Segoe UI', sans-serif;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 38px;
+        white-space: nowrap;
+    }
+
+    #ribbonSlider {
+        width: 180px;
+        max-width: 180px;
+        min-width: 70px;
+        flex: 0 1 180px;
+    }
+
+    #ribbonContainer #ribbon {
+        box-sizing: border-box;
+    }
+
+    #ribbonContainer #ribbonPlaceHolder .content1 {
+        background-color: #3a9ae5;
+        width: 150px;
+        height: 50%;
+    }
+
+    #ribbonContainer #ribbonPlaceHolder .content2 {
+        background-color: #9d9c9a;
+        width: calc(100% - 160px);
+        height: 50%;
+    }
+
+    #ribbonContainer #ribbonPlaceHolder .content3 {
+        background-color: #7f7e7d;
+        width: 150px;
+        height: calc(50% - 60px);
+    }
+
+    #ribbonContainer #ribbonPlaceHolder .content4 {
+        background-color: #c8c6c4;
+        width: calc(100% - 160px);
+        height: calc(50% - 60px);
+    }
+
+    #ribbonContainer #ribbonPlaceHolder #toast .e-toast-close-icon {
+        position: absolute;
+        top: 50%;
+        right: 2px ;
+        transform: translateY(-50%);
+        margin: 0;
+    }
+
+    #ribbonContainer #ribbonPlaceHolder #toast .e-toast-content {
+        padding-right: 25px;
+    }
+
+    #ribbonContainer #ribbonPlaceHolder .e-slider-container {
+        height: 2px;
+    }
+
+    #ribbonContainer #ribbonPlaceHolder {
+        flex-grow: 1;
+        background-color: transparent;
+        box-sizing: border-box;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 15px;
+    }
+
+    #ribbonContainer #ribbonSlider .e-slider-track {
+        background: #848587;
+    }
+
+    body[class*="dark"] #ribbonContainer,
+    body[class*="high"] #ribbonContainer {
+        background: #a7a7a742;
+    }
+
+    #ribbonContainer .font-group .e-ribbon-group-content {
+        justify-content: center;
+    }
+
+    #ribbonContainer .e-ribbon:not(.e-ribbon-simplified-mode) #paragraph .e-ribbon-group-content {
+        justify-content: center;
+    }
+
+    #ribbonContainer .e-insert-hierarchy-charts {
+        transform: scale(1.6);
+    }
+
+    #ribbonContainer .e-ribbon:not(.e-ribbon-simplified-mode) #styles .e-ribbon-collection {
+        height: 100%;
+        align-items: center;
+    }
+
+    #ribbonContainer .e-ribbon:not(.e-ribbon-simplified-mode) #style-gallery_container {
+        height: 52px;
+        min-height: 52px;
+        max-height: 52px;
+        align-items: center;
+    }
+
+    #ribbonContainer .e-ribbon:not(.e-ribbon-simplified-mode) #style-gallery_container .e-ribbon-gallery-wrapper,
+    #ribbonContainer .e-ribbon:not(.e-ribbon-simplified-mode) #style-gallery_container .e-ribbon-gallery-button {
+        height: 52px;
+        min-height: 52px;
+        max-height: 52px;
+    }
+
+    .tailwind3 #ribbonContainer .e-ribbon.e-ribbon-simplified-mode #style-gallery_container .e-ribbon-gallery-text,
+    .tailwind3-dark #ribbonContainer .e-ribbon.e-ribbon-simplified-mode #style-gallery_container .e-ribbon-gallery-text {
+        line-height: 16px;
+    }
+
+    #ribbonContainer .e-ribbon:not(.e-ribbon-simplified-mode) #style-gallery_container .e-ribbon-gallery-item.e-ribbon-gallery-selected,
+    #ribbonContainer .e-ribbon:not(.e-ribbon-simplified-mode) #style-gallery_container .e-ribbon-gallery-item:hover {
+        padding: 2px;
+        background-clip: content-box;
+        border-color: transparent;
+    }
+
+    #ribbonContainer #style-gallery_container .e-ribbon-gallery-button {
+        border-left: 1px solid var(--color-sf-border);
+    }
+
+    #style-gallery_galleryPopup .e-ribbon-gallery-item {
+        flex: 0 0 69px;
+        width: 69px;
+    }
+
+    #ribbonContainer .e-ribbon #paragraph .e-ribbon-group-overflow-ddb,
+    #ribbonContainer .e-ribbon #font .e-ribbon-group-overflow-ddb {
+        min-width: 0;
+        width: auto;
+        padding: 0 2px;
+    }
+
+    #ribbonContainer .e-ribbon #header_footer .e-ribbon-group-overflow-ddb {
+        min-width: 10ch;
+        height: 85px;
+    }
+
+    #ribbonContainer .e-ribbon #paragraph .e-ribbon-group-overflow-ddb .e-btn,
+    #ribbonContainer .e-ribbon #font .e-ribbon-group-overflow-ddb .e-btn,
+    #ribbonContainer .e-ribbon #paragraph .e-ribbon-group-overflow-ddb .e-dropdown-btn,
+    #ribbonContainer .e-ribbon #font .e-ribbon-group-overflow-ddb .e-dropdown-btn {
+        min-width: 0;
+        padding-left: 2px;
+        padding-right: 2px;
+    }
+
+    .bootstrap5\.3.e-bigger #ribbonContainer #ribbonPlaceHolder .e-toast-content:last-child {
+        padding: 0px;
+    }
+
+    .bootstrap5\.3.e-bigger #ribbonContainer #ribbonPlaceHolder .e-toast-content:first-child {
+        padding: 10px;
+    }
+</style>
+
+<div id="action-description">
+    <p>This sample demonstrates the <code>overflowPriority</code> property of Ribbon items in Simplified layout, which determines the order in which items move to the overflow popup as the Ribbon becomes narrower.</p>
+</div>
+
+<div id="description">
+    <p>
+        The Ribbon supports two layouts: <code>Classic</code> and <code>Simplified</code>. In the Simplified layout, when a tab contains at least one group with <code>enableGroupOverflow</code> enabled, items can be assigned an <code>overflowPriority</code> value of type <code>RibbonOverflowPriority</code>. Items with higher priority move to the overflow popup first, while items with a <code>Critical</code> priority remain visible until only critical items are left.
+    </p>
+
+    <p>The available priority values are:</p>
+
+    <ul>
+        <li><b>Critical</b> - Remains visible until all other items have moved to the overflow popup.</li>
+        <li><b>High</b> - Moves to the overflow popup after all <b>Medium</b> priority items.</li>
+        <li><b>Medium</b> - Moves to the overflow popup after all <b>Low</b> priority items.</li>
+        <li><b>Low</b> - Moves to the overflow popup after all <b>OverflowFirst</b> priority items.</li>
+        <li><b>OverflowFirst</b> - Moves to the overflow popup first. This is the default value.</li>
+    </ul>
+
+    <p>Use the slider above to resize the Ribbon and observe how items move to the overflow popup based on their assigned priority.</p>
+</div>

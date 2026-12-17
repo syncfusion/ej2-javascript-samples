@@ -1,5 +1,6 @@
 
 <div class="control-section">
+    <link href="https://ej2.syncfusion.com/demos/src/diagram/styles/diagram-common.css" rel="stylesheet">
     <style>
            
             
@@ -45,9 +46,6 @@
                     content: "\e70f";
                 }
 
-                .e-toggle-palette::before{
-                    content: "\e700";
-                }
                 #palette-icon{
                     display: none;
                 }
@@ -105,7 +103,7 @@
             
                     #palette-icon {
                         font-size: 20px;
-                        display: block;
+                        display: inline-flex;
                     }
                 }
                     
@@ -115,30 +113,15 @@
                     right: 15px;
                 }
             
-                .e-ddb-icons2 {
-                    font-family: 'e-ddb-icons2';
-                    speak: none;
-                    font-size: 16px;
-                    font-style: normal;
-                    font-weight: normal;
-                    font-variant: normal;
-                    text-transform: none;
-                    line-height: 1;
-                    -webkit-font-smoothing: antialiased;
-                    -moz-osx-font-smoothing: grayscale;
-                }
-            
-                @media (max-width: 550px) {
-                    #palette-icon {
-                        display: inline-flex;
-                    }
-                }
             </style>
     <div style="width: 100%;height: 10%">
         <div id='toolbar' style="width:100%;height: 10%;margin-top: 10px;">
         </div>
     </div>
     <div style="width: 100%;height: 80%">
+        <div class="sb-mobile-palette-bar">
+            <div id="palette-icon" role="button" class="e-ddb-icons1 e-toggle-palette"></div>
+        </div>
         <div id="palette-space" class="sb-mobile-palette">
             <div id="symbolpalette" style="width:90%;"></div>
         </div>

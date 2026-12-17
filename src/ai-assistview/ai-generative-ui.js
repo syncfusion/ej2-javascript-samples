@@ -1,73 +1,89 @@
 this.default = function() {
     var aiAssistViewInst = new ej.interactivechat.AIAssistView({
-        bannerTemplate: '#bannerContent',
-        promptSuggestionsHeader: "Suggested Prompts",
+        showConversationHistory: true,
+        conversationStorage: 'Memory',
+        bannerTemplate: bannerContent,
+        // promptSuggestionsHeader: "Suggested Prompts",
         promptSuggestions: window.generativeSuggestions,
-        enableStreaming: true,
-        showClearButton: true,
-        prompts: window.promptsData,
         toolbarSettings: {
             items: [ { iconCss: 'e-icons e-refresh', align: 'Right' } ],
             itemClicked: toolbarItemClicked
         },
+        showClearButton: true,
+        prompts: window.promptsData,
         stopRespondingClick: stopAIResponse,
-        promptRequest: onPromptRequest
+        promptRequest: onPromptRequest,
+        uiTemplates: {
+            'weather-card': function (ctx) {
+                return weatherCardMarkup((ctx && ctx.data) || {});
+            },
+            'chart-tool': function (ctx) {
+                window.setTimeout(function () {
+                    var host = document.querySelector('.generative-aiassistview .chartContainer:not([data-rendered])');
+                    if (host) {
+                        mountChart(host, (ctx && ctx.data) || {});
+                    }
+                }, 0);
+                return '<div class="chartContainer"></div>';
+            },
+            'grid-tool': function (ctx) {
+                window.setTimeout(function () {
+                    var host = document.querySelector('.generative-aiassistview .gridContainer:not([data-rendered])');
+                    if (host) {
+                        mountGrid(host, (ctx && ctx.data) || {});
+                    }
+                }, 0);
+                return '<div class="gridContainer"></div>';
+            }
+        }
     });
 
-    function weatherTemplate(args) {
-        var defaults = {
-            location: 'Unknown Location',
-            temperature: '--',
-            condition: '--',
-            humidity: '--',
-            windSpeed: '--'
-        };
-        var data = Object.assign({}, defaults, args);
-        
-        return `<div tabindex="0" class="e-card" id="weather_card" role="button">
-            <div class="e-card-header">
-                <div class="e-card-header-caption">
-                    <div class="e-card-header-title">${data.location}</div>
-                    <div class="e-card-sub-title">${data.condition}</div>
+    function weatherCardMarkup(data) {
+            var defaults = {
+                location: 'Unknown Location',
+                temperature: '--',
+                condition: '--',
+                humidity: '--',
+                windSpeed: '--'
+            };
+            var card = Object.assign({}, defaults, data || {});
+            return `<div tabindex="0" class="e-card" id="weather_card" role="button">
+                <div class="e-card-header">
+                    <div class="e-card-header-caption">
+                        <div class="e-card-header-title">${card.location}</div>
+                        <div class="e-card-sub-title">${card.condition}</div>
+                    </div>
                 </div>
-            </div>
-            <div class="e-card-header weather_report">
-                <div class="e-card-header-image"></div>
-                <div class="e-card-header-caption">
-                    <div class="e-card-header-title">${data.temperature}</div>
-                    <div class="e-card-sub-title">Humidity: ${data.humidity}</div>
-                    <div class="e-card-sub-title">Wind: ${data.windSpeed}</div>
+                <div class="e-card-header weather_report">
+                    <div class="e-card-header-image"></div>
+                    <div class="e-card-header-caption">
+                        <div class="e-card-header-title">${card.temperature}</div>
+                        <div class="e-card-sub-title">Humidity: ${card.humidity}</div>
+                        <div class="e-card-sub-title">Wind: ${card.windSpeed}</div>
+                    </div>
                 </div>
-            </div>
-        </div>`;
+            </div>`;
     }
 
-    // Registering generative tool UI
-    aiAssistViewInst.registerToolUI({
-        toolName: 'weather-card',
-        template: weatherTemplate
-    });
-
-    // Registering chart component
-    aiAssistViewInst.registerToolUI({
-        toolName: 'chart-tool',
-        template: '<div class="chartContainer"></div>',
-        handler: function(container, args) {
+    function mountChart(chartElement, args) {
+            if (!chartElement || chartElement.getAttribute('data-rendered')) { return; }
+            chartElement.setAttribute('data-rendered', 'true');
+            var chartArgs = args || {};
             var chartConfig = {
-                dataSource: args.dataSource || args.data || [],
-                xField: args.xField || args.xName,
-                yField: args.yField || args.yName,
-                chartType: args.chartType || args.type || 'Line'
+                dataSource: chartArgs.dataSource || chartArgs.data || [],
+                xField: chartArgs.xField || chartArgs.xName,
+                yField: chartArgs.yField || chartArgs.yName,
+                chartType: chartArgs.chartType || chartArgs.type || 'Line'
             };
             if (chartConfig.chartType === 'Pie' || chartConfig.chartType === 'Doughnut') {
                 chartConfig.chartType = 'Line';
             }
-            new ej.charts.Chart({
-                title: args.title || '',
-                primaryXAxis: { valueType: 'Category', title: args.xAxisTitle || chartConfig.xField, labelIntersectAction: 'Rotate45' },
-                primaryYAxis: { title: args.yAxisTitle || chartConfig.yField },
-                tooltip: { enable: args.enableTooltip !== false },
-                legendSettings: { visible: args.enableLegend !== false },
+            var chart = new ej.charts.Chart({
+                title: chartArgs.title || '',
+                primaryXAxis: { valueType: 'Category', title: chartArgs.xAxisTitle || chartConfig.xField, labelIntersectAction: 'Rotate45' },
+                primaryYAxis: { title: chartArgs.yAxisTitle || chartConfig.yField },
+                tooltip: { enable: chartArgs.enableTooltip !== false },
+                legendSettings: { visible: chartArgs.enableLegend !== false },
                 series: [{
                     type: chartConfig.chartType,
                     dataSource: chartConfig.dataSource,
@@ -75,34 +91,72 @@ this.default = function() {
                     yName: chartConfig.yField,
                     marker: { visible: true }
                 }]
-            }).appendTo(container.querySelector('.chartContainer'));
-        }
-    });
-    // Registering grid component
-    aiAssistViewInst.registerToolUI({
-        toolName: 'grid-tool',
-        template: '<div class="gridContainer"></div>',
-        handler: function (container, args) {
-            var data = args.data || [];
-            var columns = args.columns || (data.length ? Object.keys(data[0]).map(function (field) {
+            });
+            chart.appendTo(chartElement);
+    }
+
+    function mountGrid(gridElement, args) {
+            if (!gridElement || gridElement.getAttribute('data-rendered')) { return; }
+            gridElement.setAttribute('data-rendered', 'true');
+            var gridArgs = args || {};
+            var rows = gridArgs.data || gridArgs.dataSource || gridArgs.gridData || [];
+            var columns = gridArgs.columns || (rows.length ? Object.keys(rows[0]).map(function (field) {
                 return {
                     field: field,
                     headerText: field,
                     width: 150
                 };
             }) : []);
-            
-            new ej.grids.Grid({
-                dataSource: data,
+            var grid = new ej.grids.Grid({
+                dataSource: rows,
                 columns: columns,
                 allowPaging: false,
                 pageSettings: { pageSize: 8 },
                 width: 'fit-content'
-            }).appendTo(container.querySelector('.gridContainer'));
-        }
-    });
+            });
+            grid.appendTo(gridElement);
+    }
 
     aiAssistViewInst.appendTo('#aiAssistView');
+    if (window.promptsData && window.promptsData.length) {
+        showTools(aiAssistViewInst, window.promptsData[0].blocks || []);
+    }
+
+    function showTools(view, blocks) {
+        var tool = (blocks || []).filter(function (block) {
+            return block && block.blockType === 'tool';
+        })[0];
+        var state = view.runtime && view.runtime.getState && view.runtime.getState();
+        var threads = state && state.threads;
+        var thread = threads && (threads[state.activeThreadId] || threads[Object.keys(threads)[0]]);
+        if (!tool || !thread) {
+            return;
+        }
+        Object.keys(thread.messages || {}).forEach(function (id) {
+            var node = thread.messages[id];
+            if (!node || node.role !== 'assistant') {
+                return;
+            }
+            node.parts = node.parts || [];
+            if (node.parts.some(function (part) { return part.type === 'ui'; })) {
+                return;
+            }
+            var textIndex = node.parts.findIndex(function (part) { return part.type === 'text'; });
+            node.parts.splice(textIndex < 0 ? node.parts.length : textIndex + 1, 0, {
+                type: 'ui',
+                uiId: tool.toolName + '-' + id,
+                status: 'submitted',
+                spec: {
+                    type: tool.toolName,
+                    title: (tool.props && tool.props.title) || tool.toolName,
+                    data: tool.props || {}
+                }
+            });
+        });
+        if (view.threadView && view.threadView.refresh) {
+            view.threadView.refresh();
+        }
+    }
 
     async function onPromptRequest(args) {
         try {
@@ -110,14 +164,26 @@ this.default = function() {
                 prompt: args.prompt,
                 systemPrompt: window.toolSystemPrompt
             };
-            var reply = await window.getAIResponse(aiArgs);
+            var reply = await window.getOpenAIModelAssistview(aiArgs);
+            if (!reply) {
+                return;
+            }
             var jsonText = reply.response || '{}';
             var aiData = JSON.parse(jsonText);
-            
-            aiAssistViewInst.addPromptResponse({ blocks: aiData.blocks || [{ blockType: 'text', content: "We could not reach the AI service; please try again later." }] });
+            var blocks = aiData.blocks || [{ blockType: 'text', content: 'We could not reach the AI service; please try again later.' }];
+            aiAssistViewInst.addPromptResponse({ blocks: blocks });
+            showTools(aiAssistViewInst, blocks);
         } catch (error) {
             aiAssistViewInst.addPromptResponse("We could not reach the AI service; please try again later.");
         }
+    }
+
+    function bannerContent() {
+        return `<div class="banner-content">
+                    <div class="e-icons e-assistview-icon">
+                    </div><h3>AI Assistance</h3>
+                    <p>Render interactive tools such as weather cards, charts, data grids etc directly inside AI responses.</p>
+                </div>`;
     }
 
     function toolbarItemClicked(args) {

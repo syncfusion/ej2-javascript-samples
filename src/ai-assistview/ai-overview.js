@@ -2,6 +2,10 @@ this.default = function() {
     var defaultPrompts = [
         {
             prompt: 'How does the weather vary throughout the week in Germany and Japan?',
+            response: '**Weekly Weather Overview**<p>The chart below shows temperature variations across the week. The column series represents daily temperature highs, while the spline series reflects a smoother trend of average temperatures.</p>',
+            sources: window.overviewWeatherSources,
+            usage: window.overviewWeatherUsage,
+            suggestions: window.overviewSuggesstions,
             blocks: [
             {
                 blockType: 'thinking',
@@ -45,10 +49,6 @@ this.default = function() {
                 ]
             },
             {
-                blockType: 'text',
-                content: '**Weekly Weather Overview**<p>The chart below shows temperature variations across the week. The column series represents daily temperature highs, while the spline series reflects a smoother trend of average temperatures.</p>'
-            },
-            {
                 blockType: 'tool',
                 toolName: 'weather-chart',
                 props: {
@@ -72,28 +72,105 @@ this.default = function() {
     ];
     var abortController;
     var aiAssistView = new ej.interactivechat.AIAssistView({
-        enableStreaming: true,
+        showConversationHistory: true,
+        layout: 'Full',
         prompts: defaultPrompts,
+        conversationHistory: [
+            {
+                id: 'weather',
+                title: 'Weekly weather',
+                prompts: defaultPrompts
+            },
+            {
+                id: 'notes',
+                title: 'Meeting notes',
+                isPinned: true,
+                prompts: [
+                    {
+                        prompt: 'Summarize the planning meeting.',
+                        response: 'The team agreed to compare weekly forecasts and publish the chart [1].',
+                        sources: window.overviewWeatherSources,
+                        usage: window.overviewWeatherUsage
+                    }
+                ]
+            }
+        ],
+        activeConversationId: 'weather',
         promptSuggestions: window.overviewSuggesstions,
-        toolbarSettings: {
-            items: [{ iconCss: 'e-icons e-refresh', align: 'Right', tooltip: 'Start new chat' }],
-            itemClicked: toolbarItemClicked
-        },
-        footerToolbarSettings: {
-            toolbarPosition: 'Bottom',
-            items: [
-                { iconCss: 'e-icons e-assist-send', align: 'Right' },
-                { iconCss: 'e-icons e-assist-attachment-icon', align: 'Left', tooltip: 'Attach File' },
-                { iconCss: 'e-icons e-assist-speech-to-text', align: 'Left' }
-            ]
-        },
+        footerToolbarSettings: { toolbarPosition: 'Bottom' },
+        agentModeSettings: { enable: true },
+        showCitations: true,
+        showHeader: true,
+        showPlanProgress: true,
+        showCheckpoints: true,
+        models: [
+            { id: 'gpt-4o-mini', name: 'gpt-4o-mini' },
+            { id: 'gpt-5-mini', name: 'gpt-5-mini' },
+            { id: 'gpt-5', name: 'gpt-5' }
+        ],
+        selectedModel: 'gpt-4o-mini',
+        contextWindowSettings: { enable: true },
+        voiceSettings: { enable: true },
+        allowCustomConnectors: true,
+        connectors: [
+            {
+                id: 'weather-mcp',
+                name: 'Weather MCP',
+                description: 'Remote MCP server for weekly forecasts.',
+                status: 'connected',
+                enabled: true,
+                transport: 'mcp',
+                serverUrl: 'https://example.com/mcp/weather',
+                tools: [
+                    { id: 'weekly-forecast', description: 'Reads the weekly forecast for a region.' }
+                ]
+            },
+            {
+                id: 'deepwiki',
+                name: 'DeepWiki',
+                description: 'Documentation of public GitHub repositories.',
+                status: 'connected',
+                enabled: true,
+                transport: 'mcp',
+                serverUrl: 'https://mcp.deepwiki.com/mcp',
+                tools: [
+                    { id: 'read-wiki', description: 'Reads documentation for a public repository.' }
+                ]
+            },
+            {
+                id: 'clock',
+                name: 'World clock',
+                description: 'Local time anywhere.',
+                status: 'connected',
+                enabled: true,
+                tools: [
+                    { id: 'get-local-time', description: 'Current date and time in a time zone.' }
+                ]
+            }
+        ],
+        skills: [
+            {
+                id: 'summarize',
+                name: 'Summarize',
+                description: 'Summarizes the selected weather comparison.',
+                sample: 'Summarize the weekly weather comparison.',
+                instructions: 'Summarize the comparison in a short paragraph and keep the cited sources.'
+            },
+            {
+                id: 'rewrite',
+                name: 'Rewrite',
+                description: 'Rewrite content for clarity and professionalism.',
+                sample: 'Improve clarity and professional tone',
+                instructions: 'Rewrite the content for clarity and a professional tone.'
+            }
+        ],
         responseToolbarSettings: {
             items: [
-                { type: 'Button', iconCss: 'e-icons e-assist-copy', tooltip: 'Copy' },
-                { type: 'Button', iconCss: 'e-icons e-assist-like', tooltip: 'Like' },
-                { type: 'Button', iconCss: 'e-icons e-assist-dislike', tooltip: 'Need Improvement' },
-                { type: 'Button', iconCss: 'e-icons e-assist-audio', tooltip: 'Read Aloud' },
-                { type: 'Button', iconCss: 'e-icons e-assist-regenerate', tooltip: 'Regenerate' }
+                { iconCss: 'e-icons e-assist-copy', tooltip: 'Copy' },
+                { iconCss: 'e-icons e-assist-like', tooltip: 'Like' },
+                { iconCss: 'e-icons e-assist-dislike', tooltip: 'Need Improvement' },
+                { iconCss: 'e-icons e-assist-audio', tooltip: 'Read Aloud' },
+                { iconCss: 'e-icons e-assist-regenerate', tooltip: 'Regenerate' }
             ]
         },
         enableAttachments: true,
@@ -102,16 +179,23 @@ this.default = function() {
             removeUrl: 'https://services.syncfusion.com/js/production/api/FileUploader/Remove'
         },
         speechToTextSettings: { enable: true },
-        bannerTemplate: '#bannerContent',
+        bannerTemplate: bannerContent,
         stopRespondingClick: stopAIResponse,
         promptRequest: onPromptRequest,
+        uiTemplates: {
+            'weather-chart': function (ctx) {
+                window.setTimeout(function () {
+                    var host = document.querySelector('.overview-aiassistview .chart-container:not([data-rendered])');
+                    if (host) {
+                        mountWeatherChart(host.parentElement || host, (ctx && ctx.data) || {});
+                    }
+                }, 0);
+                return '<div class="chart-container"></div>';
+            }
+        }
     });
 
-    // Registering chart component
-    aiAssistView.registerToolUI({
-        toolName: 'weather-chart',
-        template: '<div class="chart-container"></div>',
-        handler: function (container, args) {
+    function mountWeatherChart(container, args) {
             var chart = new ej.charts.Chart({
                 primaryXAxis: {
                     valueType: 'Category',
@@ -122,7 +206,7 @@ this.default = function() {
                 primaryYAxis: {
                     minimum: 0, maximum: 100, interval: 20,
                     lineStyle: { width: 0 },
-                    labelFormat: '{value}°F',  majorTickLines: { width: 0 }  
+                    labelFormat: '{value}°F',  majorTickLines: { width: 0 }
                 },
                 chartArea: {
                     border: {
@@ -162,15 +246,49 @@ this.default = function() {
                 },
                 tooltip: { enable: true, enableHighlight: true },
                 width: ej.base.Browser.isDevice ? '100%' : '75%',
-                title: 'Weather Data',
-
+                title: 'Weather Data'
             });
             var chartElement = container.querySelector('.chart-container');
             chart.appendTo(chartElement);
-        }
-    });
+    }
 
     aiAssistView.appendTo('#aiAssistView');
+    showChart(aiAssistView, defaultPrompts[0]);
+
+    function showChart(view, prompt) {
+        var tool = ((prompt && prompt.blocks) || []).filter(function (block) {
+            return block && block.blockType === 'tool' && block.toolName === 'weather-chart';
+        })[0];
+        var state = view.runtime && view.runtime.getState && view.runtime.getState();
+        var thread = state && state.threads && state.threads.weather;
+        if (!tool || !thread) {
+            return;
+        }
+        Object.keys(thread.messages || {}).forEach(function (id) {
+            var node = thread.messages[id];
+            if (!node || node.role !== 'assistant') {
+                return;
+            }
+            node.parts = node.parts || [];
+            if (node.parts.some(function (part) { return part.type === 'ui'; })) {
+                return;
+            }
+            var textIndex = node.parts.findIndex(function (part) { return part.type === 'text'; });
+            node.parts.splice(textIndex < 0 ? node.parts.length : textIndex + 1, 0, {
+                type: 'ui',
+                uiId: 'weather-chart-' + id,
+                status: 'submitted',
+                spec: {
+                    type: 'weather-chart',
+                    title: 'Weather Data',
+                    data: tool.props || {}
+                }
+            });
+        });
+        if (view.threadView && view.threadView.refresh) {
+            view.threadView.refresh();
+        }
+    }
 
     function getRandomResponse(regeneratedResponses) {
         if (Array.isArray(regeneratedResponses)) {
@@ -179,19 +297,39 @@ this.default = function() {
         return regeneratedResponses;
     }
 
-    function toolbarItemClicked(args) {
-        if (args.item.iconCss === 'e-icons e-refresh') {
-            aiAssistView.prompts = [];
-            stopAIResponse();
-        }
-    }
-
     async function onPromptRequest(args) {
         abortController = new AbortController();
         var foundPrompt = (window.defaultPromptResponseData || []).find(p => p.prompt === args.prompt);
-        var responseHtml = await window.getAIResponse(args, abortController);
-        aiAssistView.addPromptResponse(responseHtml);
+        var result = await window.getOpenAIModelAssistview(args, abortController);
+        if (!result) {
+            return;
+        }
+        var responseHtml = result.response;
+        var planId = aiAssistView.updatePlan({
+            title: 'Response plan',
+            items: [
+                { id: 'gather', text: 'Gather the answer', status: 'complete' },
+                { id: 'cite', text: 'Attach sources', status: 'complete' }
+            ]
+        });
+        if (planId) {
+            aiAssistView.updatePlanItem(planId, 'cite', 'complete', 'Sources ready');
+        }
+        aiAssistView.addCheckpoint('Response ready');
+        aiAssistView.addPromptResponse(responseHtml, true, {
+            sources: window.overviewWeatherSources,
+            usage: result.usage || window.overviewWeatherUsage,
+            suggestions: foundPrompt && foundPrompt.suggestions ? foundPrompt.suggestions : window.overviewSuggesstions
+        });
         aiAssistView.promptSuggestions = foundPrompt?.suggestions || window.overviewSuggesstions || [];
+    }
+
+    function bannerContent() {
+        return `<div class="banner-content">
+                    <div class="e-icons e-assistview-icon">
+                    </div><h3>AI Assistance</h3>
+                    <p>Ask anything. Create faster. Work smarter with AI.</p>
+                </div>`;
     }
 
     function stopAIResponse() {

@@ -15,10 +15,14 @@
                 </td>
                 <td style="width: 60%;">
                     <div>
-                        <select id="mode" name="ddl-view-mode">
+                        <select id="mode" name="ddl-view-mode" aria-label="Export type">
                             <option value="excel">Excel</option>
                             <option value="csv">CSV</option>
                             <option value="pdf">PDF</option>
+                            <option value="html">HTML</option>
+                            <option value="png">PNG</option>
+                            <option value="jpeg">JPEG</option>
+                            <option value="svg">SVG</option>
                         </select>
                     </div>
                 </td>
@@ -27,7 +31,7 @@
                 <td></td>
                 <td>
                     <div style="float: right;">
-                        <button id="export-btn">Export</button>
+                        <button id="export-btn" aria-label="Export">Export</button>
                     </div>
                 </td>
             </tr>
@@ -36,15 +40,17 @@
 </div>
 <!-- custom code start -->
 <div id="action-description">
-    <p>This sample demonstrates client-side exporting of the pivot table to Excel, CSV and PDF formats.</p>
+    <p>This sample demonstrates client-side exporting of the pivot table to Excel, CSV, PDF, HTML and image (PNG, JPEG, SVG) formats.</p>
 </div>
 <div id="description">
     <p>
-        The pivot table supports client-side exporting and allows data to be exported in Excel, CSV, and PDF formats
+        The pivot table supports client-side exporting and allows data to be exported in Excel, CSV, PDF, HTML, and image (PNG, JPEG, SVG) formats
         using the
         <code>excelExport</code>,
-        <code>csvExport</code>, and
-        <code>pdfExport</code> methods.
+        <code>csvExport</code>,
+        <code>pdfExport</code>,
+        <code>exportToHTML</code>, and
+        <code>exportToImage</code> methods.
         To perform an export, the desired document type can be selected from the dropdown list in the property panel,
         followed by clicking the "Export" button.
     </p>

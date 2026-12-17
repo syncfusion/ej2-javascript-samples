@@ -4,7 +4,6 @@ this.default = function () {
     if (typeof loadCultureFiles === 'function') loadCultureFiles();
 
     var Browser = ej.base.Browser;
-    var extend = ej.base.extend;
 
     // Inject required modules into global ej instances
     ej.charts.Chart.Inject(ej.charts.ColumnSeries, ej.charts.Category, ej.charts.Legend, ej.charts.Tooltip, ej.charts.Highlight);
@@ -344,49 +343,6 @@ this.default = function () {
         }
     });
     tripChart.appendTo('#chart');
-
-    (function tryPaths(i) {
-        var candidatePaths = ['./datasource.json', 'datasource.json', '/src/schedule/datasource.json', '/src/schedule/datasource.json'];
-        if (i >= candidatePaths.length) {
-            if (!truckEvents || truckEvents.length === 0) {
-                var baseDate = scheduleInstance.selectedDate || new Date();
-                var baseYear = baseDate.getFullYear();
-                var baseMonth = baseDate.getMonth();
-                var baseDay = baseDate.getDate();
-                var fallback = [];
-                for (var idx = 0; idx < driversMaster.length; idx++) {
-                    var d = driversMaster[idx];
-                    var startHour = 8 + (idx % 8); // stagger start times
-                    var start = new Date(baseYear, baseMonth, baseDay, startHour, 0, 0);
-                    var end = new Date(start.getTime() + (2 * 60 * 60 * 1000)); // 2 hour duration
-                    fallback.push({
-                        Id: idx + 1,
-                        Subject: d.driver,
-                        StartTime: start,
-                        EndTime: end,
-                        IsAllDay: false,
-                        DriverID: d.id
-                    });
-                }
-                truckEvents = extend([], fallback, null, true);
-            }
-            scheduleInstance.eventSettings.dataSource = truckEvents;
-            scheduleInstance.dataBind();
-            updateChart();
-            return;
-        }
-        fetch(candidatePaths[i]).then(function (r) { return r.json(); }).then(function (json) {
-            if (json && json.truckData) {
-                truckEvents = extend([], json.truckData, null, true);
-            }
-            else if (json) {
-                truckEvents = extend([], json, null, true);
-            }
-            scheduleInstance.eventSettings.dataSource = truckEvents;
-            scheduleInstance.dataBind();
-            updateChart();
-        }).catch(function () { return tryPaths(i + 1); });
-    })(0);
 
     var ddlData = [
         { text: 'Trip Count', value: 'tripcount' },

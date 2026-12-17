@@ -235,13 +235,22 @@ this.default = function () {
         connectors.push(diagramConnector);
     }
     initDiagramModel();
+    var diagramCreated = false;
     diagram = new ej.diagrams.Diagram({
         width: '100%', height: '600px',
         nodes: nodes, connectors: connectors,
         tool: ej.diagrams.DiagramTools.ZoomPan,
         snapSettings: { constraints: ej.diagrams.SnapConstraints.None },
         constraints: ej.diagrams.DiagramConstraints.Default | ej.diagrams.DiagramConstraints.LineRouting | ej.diagrams.DiagramConstraints.AvoidLineOverlapping,
+        created: function () {
+            diagramCreated = true;
+            diagram.fitToPage();
+        },
+        load: function () {
+            if (diagramCreated) {
+                setTimeout(function () { diagram.fitToPage(); }, 100);
+            }
+        }
     });
     diagram.appendTo('#diagram');
-    diagram.fitToPage();
 };

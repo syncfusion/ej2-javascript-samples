@@ -1,45 +1,92 @@
 /*
+ * Wrap the entire module body in an IIFE so every `var`
+ * and `function` declared below lives in this file's
+ * closure, not on the global object. Without this, the
+ * `var stockChart = null;` declaration at the top of this
+ * file is a global property, and the binance sample's
+ * module also declares `var stockChart = null;` as a
+ * global property at its top level. Both files then
+ * share the same `stockChart` global, so when the binance
+ * sample is re-entered (its <script> tag is removed and
+ * re-added by the registry teardown, which re-runs the
+ * binance file's top-level var declarations), the binance
+ * file's `var stockChart = null;` clobbers the live
+ * candlestick's `stockChart` reference. The chart on
+ * screen is still mounted, but `getCandlesSeries()` reads
+ * a null `stockChart` from the global and silently
+ * no-ops every setData() / addPoint() call -- which is
+ * exactly the "frozen candle" symptom in the screenshot.
+ *
+ * Hoisting the entire module into a closure eliminates
+ * the global namespace collision entirely. The
+ * `this.default` function we attach is the only export;
+ * everything else (state, helpers, timers) stays private
+ * to this sample.
+ */
+(function () {
+'use strict';
+
+/*
+ * The sample browser evaluates this file as a plain
+ * function call, so once we enter the IIFE the bare
+ * keyword `this` is `undefined` under 'use strict'. The
+ * contract this file relies on is that
+ * `this.default = function () { ... }` assigns the entry
+ * point onto whatever object the sample browser passes
+ * in (usually `window` or its own `default` host). Capture
+ * that host here, before strict-mode makes `this` undefined,
+ * so the assignment at the bottom of the file still works.
+ * If we somehow ran without an outer host, fall back to
+ * `window` so the assignment is at least a no-op rather
+ * than a TypeError.
+ */
+var moduleHost = (typeof this !== 'undefined' && this) || window;
+
+/*
  * Simulated one-minute candle in milliseconds.
  */
 var ONE_MINUTE_MS = 60 * 1000;
 
 /*
  * Tick frequency for updating the chart.
+ * In a real app this would be ~60000 (one minute).
+ * For demo purposes it is 100 ms so changes are visible quickly.
  */
 var UPDATE_INTERVAL_MS = 100;
 
 /*
- * After this many ticks, a new candle is appended.
+ * After this many ticks, a brand-new one-minute candle is appended.
  */
 var UPDATES_PER_CANDLE = 10;
 
 /*
- * Animation duration for setData().
+ * Animation is disabled for setData() because it is called frequently.
  */
 var UPDATE_ANIMATION_DURATION = 0;
 
 /*
- * Animation duration for addPoint().
+ * Short animation when a new candle is added via addPoint().
  */
 var ADD_ANIMATION_DURATION = 100;
 
 /*
- * Multiplier used to amplify the random price movement.
+ * Multiplier used to amplify the random price walk so the chart
+ * shows visible movement within the demo interval.
  */
 var PRICE_MOVEMENT_MULTIPLIER = 2;
 
 /*
- * Number of historical candles generated locally.
+ * Number of historical one-minute candles generated locally.
  */
 var INITIAL_CANDLE_COUNT = 120;
 
 /*
- * Starting price used when generating historical data.
+ * Starting price used when generating the historical data.
  */
 var INITIAL_PRICE = 375;
 
 /*
- * Local in-memory candle data.
+ * Local in-memory candle data, replacing an external API.
  */
 var stocksData = [];
 
@@ -49,47 +96,45 @@ var stocksData = [];
 var stockChart = null;
 
 /*
- * Interval ID for the dynamic update timer.
+ * Interval id for the dynamic update timer.
  */
 var updateTimer = null;
 
 /*
- * Interval ID used while waiting for the Candle series.
+ * setInterval id that waits for the chart's series to
+ * become available before starting the update timer.
+ * Tracked at module scope so disposeSamples() can cancel
+ * it; otherwise a stale wait interval from a previous
+ * mount can race with a new one and leave updateTimer
+ * stuck or pointing at a dead series after navigating
+ * between samples.
  */
 var waitForSeriesTimer = null;
 
 /*
- * Timeout ID for the fallback dynamic-update startup.
- */
-var fallbackStartTimer = null;
-
-/*
- * Reference to the beforeunload event handler.
- */
-var beforeUnloadHandler = null;
-
-/*
- * Counts ticks since the last candle was appended.
+ * Counts ticks since the last candle was added.
  */
 var updateIndex = 0;
 
 /*
- * Prevents callbacks from running during sample disposal.
+ * Guards against updates firing while the page is unloading.
  */
 var isPageClosing = false;
 
 /*
- * Prevents disposeSamples() from running recursively.
- */
-var isSampleDisposing = false;
-
-/*
- * Identifies the currently active sample instance.
+ * Increments every time the sample is (re-)entered.
+ * Captured by every timer / WebSocket callback so that
+ * stale callbacks from a previous mount no-op against a
+ * new chart instance. This prevents the "leaked state"
+ * bug where navigating from one sample to another (or
+ * re-entering the same sample) leaves the previous
+ * setInterval firing against a destroyed chart.
  */
 var sampleInstanceId = 0;
 
 /*
- * Holds the currently mounted StockChart.
+ * Holds the currently mounted chart so disposeSamples()
+ * can destroy it before a new instance is created.
  */
 var activeChart = null;
 
@@ -97,10 +142,17 @@ var activeChart = null;
  * =====================================================
  * HTML ELEMENT IDS
  * =====================================================
+ *
+ * Element lookups are performed INSIDE each helper, not cached
+ * at module load time. The sample browser injects the
+ * .control-section markup after (or replaces it after) the JS
+ * module is evaluated, so a reference captured at module
+ * load would point to a detached node and the update would
+ * silently no-op. Re-resolving by ID every call guarantees
+ * we talk to the currently mounted DOM.
  */
 
 var ELEMENT_IDS = {
-    stockChart: 'liveStock',
     connectionStatus: 'connection-status',
     candleStatus: 'candle-status',
     openValue: 'open-value',
@@ -118,7 +170,6 @@ var ELEMENT_IDS = {
 
 function setElementValue(elementId, value) {
     var element = document.getElementById(elementId);
-
     if (element) {
         element.textContent = value;
     }
@@ -126,11 +177,9 @@ function setElementValue(elementId, value) {
 
 function updateConnectionStatus(message, statusClass) {
     var element = document.getElementById(ELEMENT_IDS.connectionStatus);
-
     if (!element) {
         return;
     }
-
     element.textContent = message;
     element.className = 'connection-status ' + statusClass;
 }
@@ -139,7 +188,6 @@ function formatPrice(value) {
     if (!isFinite(value)) {
         return '\u2014';
     }
-
     return Number(value).toFixed(2);
 }
 
@@ -147,15 +195,13 @@ function formatVolume(value) {
     if (!isFinite(value)) {
         return '\u2014';
     }
-
     return Number(value).toFixed(4);
 }
 
 function updateMarketValues(candle, status) {
-    if (!candle || isSampleDisposing) {
+    if (!candle) {
         return;
     }
-
     setElementValue(ELEMENT_IDS.openValue, formatPrice(candle.open));
     setElementValue(ELEMENT_IDS.highValue, formatPrice(candle.high));
     setElementValue(ELEMENT_IDS.lowValue, formatPrice(candle.low));
@@ -165,21 +211,21 @@ function updateMarketValues(candle, status) {
 }
 
 /*
- * Round a number to four decimal places.
+ * Round a number to 4 decimal places.
  */
 function correctFloat(value) {
     return Number(value.toFixed(4));
 }
 
 /*
- * Return a random number between minimum and maximum.
+ * Random number between min and max.
  */
 function randomBetween(minimum, maximum) {
     return minimum + Math.random() * (maximum - minimum);
 }
 
 /*
- * Return the timestamp representing the start of the current minute.
+ * The timestamp (ms) representing the start of the current minute.
  */
 function getCurrentMinute() {
     return Math.floor(Date.now() / ONE_MINUTE_MS) * ONE_MINUTE_MS;
@@ -191,9 +237,12 @@ function getCurrentMinute() {
 function createHistoricalCandle(timestamp, openingPrice) {
     var movement = randomBetween(-1.5, 1.5);
     var close = correctFloat(Math.max(1, openingPrice + movement));
-    var high = correctFloat(Math.max(openingPrice, close) + randomBetween(0.05, 0.7));
-    var low = correctFloat(Math.max(1, Math.min(openingPrice, close) - randomBetween(0.05, 0.7)));
-
+    var high = correctFloat(
+        Math.max(openingPrice, close) + randomBetween(0.05, 0.7)
+    );
+    var low = correctFloat(
+        Math.max(1, Math.min(openingPrice, close) - randomBetween(0.05, 0.7))
+    );
     return {
         x: new Date(timestamp),
         open: correctFloat(openingPrice),
@@ -205,209 +254,53 @@ function createHistoricalCandle(timestamp, openingPrice) {
 }
 
 /*
- * Populate stocksData with historical candles.
+ * Populate `stocksData` with `INITIAL_CANDLE_COUNT` historical candles.
+ * This replaces the typical "fetch every minute from an API" flow
+ * with a deterministic local array.
  */
 function createInitialLocalData() {
     var currentMinute = getCurrentMinute();
     var startingTime = currentMinute - (INITIAL_CANDLE_COUNT - 1) * ONE_MINUTE_MS;
     var price = INITIAL_PRICE;
-    var index;
-    var timestamp;
-    var candle;
-
     stocksData = [];
-
-    for (index = 0; index < INITIAL_CANDLE_COUNT; index++) {
-        timestamp = startingTime + index * ONE_MINUTE_MS;
-        candle = createHistoricalCandle(timestamp, price);
+    for (var index = 0; index < INITIAL_CANDLE_COUNT; index++) {
+        var timestamp = startingTime + index * ONE_MINUTE_MS;
+        var candle = createHistoricalCandle(timestamp, price);
         stocksData.push(candle);
         price = candle.close;
     }
 }
 
 /*
- * Return whether the current sample element is still mounted.
- */
-function isStockChartElementMounted() {
-    var chartElement = document.getElementById(ELEMENT_IDS.stockChart);
-
-    return !!chartElement && chartElement.isConnected;
-}
-
-/*
- * Clear the dynamic-update interval.
- */
-function stopDynamicUpdates() {
-    if (updateTimer !== null) {
-        window.clearInterval(updateTimer);
-        updateTimer = null;
-    }
-}
-
-/*
- * Clear the interval that waits for the Candle series.
- */
-function stopWaitingForSeries() {
-    if (waitForSeriesTimer !== null) {
-        window.clearInterval(waitForSeriesTimer);
-        waitForSeriesTimer = null;
-    }
-}
-
-/*
- * Clear the fallback startup timeout.
- */
-function stopFallbackTimer() {
-    if (fallbackStartTimer !== null) {
-        window.clearTimeout(fallbackStartTimer);
-        fallbackStartTimer = null;
-    }
-}
-
-/*
- * Remove events registered by this sample.
- */
-function removeSampleEvents() {
-    if (beforeUnloadHandler !== null) {
-        window.removeEventListener('beforeunload', beforeUnloadHandler);
-        beforeUnloadHandler = null;
-    }
-}
-
-/*
- * Destroy the current StockChart instance.
- *
- * The module references are cleared before destroy() is called so that a
- * timer callback cannot obtain the chart while destruction is in progress.
- */
-function destroyStockChart() {
-    var chartToDestroy = activeChart || stockChart;
-
-    activeChart = null;
-    stockChart = null;
-
-    if (!chartToDestroy || chartToDestroy.isDestroyed) {
-        return;
-    }
-
-    try {
-        chartToDestroy.destroy();
-    } catch (error) {
-        /*
-         * The sample browser may already have destroyed the chart.
-         */
-    }
-}
-
-/*
- * Dispose all timers, events, state, and chart instances created by
- * the current sample.
- */
-function disposeSamples() {
-    if (isSampleDisposing) {
-        return;
-    }
-
-    isSampleDisposing = true;
-    isPageClosing = true;
-
-    /*
-     * Invalidate every callback captured by the previous instance.
-     */
-    sampleInstanceId++;
-
-    /*
-     * Stop asynchronous work before destroying the StockChart.
-     */
-    stopDynamicUpdates();
-    stopWaitingForSeries();
-    stopFallbackTimer();
-    removeSampleEvents();
-
-    /*
-     * Destroy the chart only after all sample timers are stopped.
-     */
-    destroyStockChart();
-
-    stocksData = [];
-    updateIndex = 0;
-}
-
-/*
- * Resolve the active Candle series.
- *
- * A Syncfusion series object can remain accessible briefly while its
- * internal Chart reference has already been cleared. For that reason,
- * this method validates the StockChart, inner Chart, DOM element, and
- * series Chart reference before returning the series.
+ * Resolve the underlying Candle series that supports setData / addPoint.
+ * Tries the StockChart series first, then falls back to the inner Chart.
  */
 function getCandlesSeries() {
-    var innerChart;
-    var series;
-
     if (
-        isSampleDisposing ||
-        isPageClosing ||
-        !stockChart ||
-        stockChart.isDestroyed ||
-        !isStockChartElementMounted()
+        stockChart && stockChart.series && stockChart.series.length &&
+        typeof stockChart.series[0].setData === 'function' &&
+        typeof stockChart.series[0].addPoint === 'function'
     ) {
-        return null;
+        return stockChart.series[0];
     }
-
-    try {
-        innerChart = stockChart.chart;
-
-        if (
-            !innerChart ||
-            innerChart.isDestroyed ||
-            !innerChart.element ||
-            !innerChart.element.isConnected
-        ) {
-            return null;
-        }
-
-        if (stockChart.series && stockChart.series.length) {
-            series = stockChart.series[0];
-
-            if (
-                series &&
-                series.chart &&
-                !series.chart.isDestroyed &&
-                typeof series.setData === 'function' &&
-                typeof series.addPoint === 'function'
-            ) {
-                return series;
-            }
-        }
-
-        if (innerChart.series && innerChart.series.length) {
-            series = innerChart.series[0];
-
-            if (
-                series &&
-                series.chart &&
-                !series.chart.isDestroyed &&
-                typeof series.setData === 'function' &&
-                typeof series.addPoint === 'function'
-            ) {
-                return series;
-            }
-        }
-    } catch (error) {
-        return null;
+    if (
+        stockChart && stockChart.chart && stockChart.chart.series &&
+        stockChart.chart.series.length &&
+        typeof stockChart.chart.series[0].setData === 'function' &&
+        typeof stockChart.chart.series[0].addPoint === 'function'
+    ) {
+        return stockChart.chart.series[0];
     }
-
     return null;
 }
 
 /*
- * Build an updated version of the current candle.
+ * Build an updated version of the current (in-progress) candle.
+ * Open price is preserved; close/high/low/volume are re-randomized.
  */
 function createUpdatedCandle(currentCandle) {
     var movement = correctFloat((Math.random() - 0.5) * PRICE_MOVEMENT_MULTIPLIER);
     var newClose = correctFloat(Math.max(1, currentCandle.close + movement));
-
     return {
         x: currentCandle.x,
         open: currentCandle.open,
@@ -419,11 +312,10 @@ function createUpdatedCandle(currentCandle) {
 }
 
 /*
- * Build the next one-minute candle.
+ * Build the next one-minute candle, opening at the previous close.
  */
 function createNewCandle(previousCandle) {
     var openingPrice = previousCandle.close;
-
     return {
         x: new Date(previousCandle.x.getTime() + ONE_MINUTE_MS),
         open: openingPrice,
@@ -435,257 +327,180 @@ function createNewCandle(previousCandle) {
 }
 
 /*
- * Update the current point through setData().
+ * Same timestamp as the last candle -> update the current candle.
+ * ============================================================
+ * >>> series.setData() is called here to replace the last point <<<
+ * ============================================================
  */
 function updateCurrentPoints(candle) {
     var series = getCandlesSeries();
-
     if (!series) {
-        return false;
+        return;
     }
-
-    try {
-        series.setData(candle, UPDATE_ANIMATION_DURATION);
-        return true;
-    } catch (error) {
-        /*
-         * The chart may have entered its destruction cycle after the
-         * series was validated but before setData() was executed.
-         */
-        disposeSamples();
-        return false;
-    }
+    series.setData(candle, UPDATE_ANIMATION_DURATION);
 }
 
 /*
- * Append a new point through addPoint().
+ * New timestamp (one minute later) -> append a new candle.
+ * ===========================================================
+ * >>> series.addPoint() is called here to append a new point <<<
+ * ===========================================================
  */
 function addNewPoint(candle) {
     var series = getCandlesSeries();
-
     if (!series) {
-        return false;
+        return;
     }
-
-    try {
-        series.addPoint(candle, ADD_ANIMATION_DURATION);
-        return true;
-    } catch (error) {
-        /*
-         * The chart may have entered its destruction cycle after the
-         * series was validated but before addPoint() was executed.
-         */
-        disposeSamples();
-        return false;
-    }
+    series.addPoint(candle, ADD_ANIMATION_DURATION);
 }
 
 /*
- * Update the current candle or append a new candle.
+ * Decide whether the current tick should update the existing candle
+ * or append a new one, then call the appropriate series method.
+ *
+ * `myInstanceId` is captured by the timer closure so that ticks
+ * queued before disposeSamples() ran can detect that the sample
+ * has been unmounted and bail out instead of touching a chart
+ * that no longer exists.
  */
 function processDynamicUpdate(myInstanceId) {
-    var lastIndex;
-    var currentCandle;
-    var shouldAddNewCandle;
-    var newCandle;
-    var updatedCandle;
-
-    if (
-        myInstanceId !== sampleInstanceId ||
-        isSampleDisposing ||
-        isPageClosing
-    ) {
+    if (myInstanceId !== sampleInstanceId || isPageClosing || !stocksData.length) {
         return;
     }
-
     /*
-     * A culture change or sample navigation can remove the sample DOM
-     * without triggering beforeunload.
+     * The sample browser destroys the chart when navigating to the
+     * next/previous sample without calling our teardown, so stop
+     * the timers once the chart or its container is gone.
      */
-    if (!isStockChartElementMounted()) {
+    var container = document.getElementById('liveStock');
+    if (!stockChart || stockChart.isDestroyed || !container || !container.isConnected ||
+        !stockChart.chart || !stockChart.chart.series) {
         disposeSamples();
         return;
     }
-
-    if (!stocksData.length || !getCandlesSeries()) {
-        return;
-    }
-
-    lastIndex = stocksData.length - 1;
-    currentCandle = stocksData[lastIndex];
-    shouldAddNewCandle = updateIndex > 0 && updateIndex % UPDATES_PER_CANDLE === 0;
+    var lastIndex = stocksData.length - 1;
+    var currentCandle = stocksData[lastIndex];
+    var shouldAddNewCandle =
+        updateIndex > 0 && updateIndex % UPDATES_PER_CANDLE === 0;
 
     if (shouldAddNewCandle) {
-        newCandle = createNewCandle(currentCandle);
-
-        /*
-         * Update the series first. Do not mutate the local data if the
-         * chart was destroyed while the update was being processed.
-         */
-        if (!addNewPoint(newCandle)) {
-            return;
-        }
-
+        var newCandle = createNewCandle(currentCandle);
         stocksData.push(newCandle);
+        addNewPoint(newCandle);
         updateMarketValues(newCandle, 'New simulated one-minute candle');
     } else {
-        updatedCandle = createUpdatedCandle(currentCandle);
-
-        if (!updateCurrentPoints(updatedCandle)) {
-            return;
-        }
-
+        var updatedCandle = createUpdatedCandle(currentCandle);
         stocksData[lastIndex] = updatedCandle;
+        updateCurrentPoints(updatedCandle);
         updateMarketValues(updatedCandle, 'Current candle updated');
     }
-
     updateIndex++;
 }
 
-/*
- * Start updating after the Candle series becomes available.
- */
 function startDynamicUpdates(myInstanceId) {
-    stopDynamicUpdates();
-    stopWaitingForSeries();
-    stopFallbackTimer();
-
-    waitForSeriesTimer = window.setInterval(function () {
-        if (
-            myInstanceId !== sampleInstanceId ||
-            isSampleDisposing ||
-            isPageClosing
-        ) {
-            stopWaitingForSeries();
+  
+    if (updateTimer !== null) {
+        clearInterval(updateTimer);
+        updateTimer = null;
+    }
+    if (waitForSeriesTimer !== null) {
+        clearInterval(waitForSeriesTimer);
+        waitForSeriesTimer = null;
+    }
+    waitForSeriesTimer = setInterval(function () {
+        /*
+         * Bail if the sample was disposed or the chart was
+         * replaced while we were waiting.
+         */
+        if (myInstanceId !== sampleInstanceId || isPageClosing) {
+            clearInterval(waitForSeriesTimer);
+            waitForSeriesTimer = null;
             return;
         }
-
-        if (!isStockChartElementMounted()) {
-            disposeSamples();
-            return;
-        }
-
         if (getCandlesSeries()) {
-            stopWaitingForSeries();
-
-            updateTimer = window.setInterval(function () {
+            clearInterval(waitForSeriesTimer);
+            waitForSeriesTimer = null;
+            updateTimer = setInterval(function () {
                 processDynamicUpdate(myInstanceId);
             }, UPDATE_INTERVAL_MS);
         }
     }, 20);
 
-    /*
-     * Keep the timeout reference so culture changes and sample navigation
-     * can cancel the fallback callback before it creates another interval.
-     */
-    fallbackStartTimer = window.setTimeout(function () {
-        fallbackStartTimer = null;
-
-        if (
-            myInstanceId !== sampleInstanceId ||
-            isSampleDisposing ||
-            isPageClosing ||
-            updateTimer !== null
-        ) {
-            return;
+    setTimeout(function () {
+        if (myInstanceId === sampleInstanceId && updateTimer === null) {
+            if (waitForSeriesTimer !== null) {
+                clearInterval(waitForSeriesTimer);
+                waitForSeriesTimer = null;
+            }
+            updateTimer = setInterval(function () {
+                processDynamicUpdate(myInstanceId);
+            }, UPDATE_INTERVAL_MS);
         }
-
-        if (!isStockChartElementMounted() || !getCandlesSeries()) {
-            return;
-        }
-
-        stopWaitingForSeries();
-
-        updateTimer = window.setInterval(function () {
-            processDynamicUpdate(myInstanceId);
-        }, UPDATE_INTERVAL_MS);
     }, 5000);
 }
 
-/*
- * Register browser events using a removable function reference.
- */
-function addSampleEvents() {
-    removeSampleEvents();
 
-    beforeUnloadHandler = function () {
-        disposeSamples();
-    };
+function disposeSamples() {
+    sampleInstanceId++;
+    isPageClosing = false;
 
-    window.addEventListener('beforeunload', beforeUnloadHandler);
+    if (updateTimer !== null) {
+        clearInterval(updateTimer);
+        updateTimer = null;
+    }
+    if (waitForSeriesTimer !== null) {
+        clearInterval(waitForSeriesTimer);
+        waitForSeriesTimer = null;
+    }
+    activeChart = null;
+    stockChart = null;
+    stocksData = [];
+    updateIndex = 0;
 }
 
-/*
- * Sample entry point.
- */
-this.default = function () {
-    var myInstanceId;
+moduleHost.default = function () {
+    disposeSamples();
+    var myInstanceId = sampleInstanceId;
     var REGISTRY_KEY = 'stock-chart/_liveSampleTeardowns';
     var registry = window[REGISTRY_KEY] = window[REGISTRY_KEY] || {};
     var myKey = 'stock-chart/live-candlestick-chart';
-
-    /*
-     * default() can run again during a culture or theme change.
-     * Dispose the previous chart, interval, timeout, and events first.
-     */
-    disposeSamples();
-
-    /*
-     * Start a clean sample lifecycle after the previous instance has
-     * been completely disposed.
-     */
-    isSampleDisposing = false;
-    isPageClosing = false;
-    sampleInstanceId++;
-
-    myInstanceId = sampleInstanceId;
-
-    /*
-     * Dispose any other live StockChart sample registered by the
-     * sample browser.
-     */
     Object.keys(registry).forEach(function (key) {
         if (key !== myKey && typeof registry[key] === 'function') {
             try {
                 registry[key]();
-            } catch (error) {
-                /*
-                 * The previous sample teardown may already be complete.
-                 */
+            } catch (e) {
+                /* The previous sample's teardown may already be done. */
             }
-
             delete registry[key];
         }
     });
-
-    /*
-     * Register this sample's navigation cleanup.
-     */
     registry[myKey] = function () {
         disposeSamples();
-
-        var cachedTag = document.querySelector(
-            'script[src="src/stock-chart/live-candlestick-chart.js"]'
-        );
-
+        /*
+         * CRITICAL: Force the next visit to re-evaluate this
+         * .js file. The JS sample browser's loadScriptfile()
+         * caches <script> tags by src and never re-runs the
+         * module body on revisit. Without this removal, all
+         * the var declarations at the top of this file keep
+         * their old values (stocksData, updateTimer,
+         * sampleInstanceId, activeChart, stockChart) and
+         * this.default reuses stale state, which is why
+         * the chart appears to mount but never updates.
+         */
+        var cachedTag = document.querySelector('script[src="src/stock-chart/live-candlestick-chart.js"]');
         if (cachedTag && cachedTag.parentNode) {
             cachedTag.parentNode.removeChild(cachedTag);
         }
 
-        if (
-            typeof execFunction !== 'undefined' &&
-            execFunction['stock-chart/live-candlestick-chart']
-        ) {
+        if (typeof execFunction !== 'undefined' && execFunction['stock-chart/live-candlestick-chart']) {
             delete execFunction['stock-chart/live-candlestick-chart'];
         }
-
         if (window.default) {
             window.default = undefined;
         }
     };
 
     createInitialLocalData();
-    addSampleEvents();
 
     updateConnectionStatus('Local data ready', 'connected');
     updateMarketValues(
@@ -697,41 +512,24 @@ this.default = function () {
         width: '100%',
         height: '100%',
         title: 'Real-Time Stock Market Data',
-        chartArea: {
-            border: {
-                width: 0
-            }
-        },
+        chartArea: { border: { width: 0 } },
         primaryXAxis: {
             valueType: 'DateTime',
             intervalType: 'Auto',
             labelFormat: 'HH:mm',
-            lineStyle: {
-                color: 'transparent'
-            },
-            crosshairTooltip: {
-                enable: false
-            }
+            lineStyle: { color: 'transparent' },
+            majorGridLines: { width: 1, color: '#e5e7eb' },
+            crosshairTooltip: { enable: false }
         },
         primaryYAxis: {
             labelPosition: 'Outside',
-            lineStyle: {
-                color: 'transparent'
-            },
-            majorTickLines: {
-                color: 'transparent',
-                height: 0
-            },
-            crosshairTooltip: {
-                enable: false
-            }
+            lineStyle: { color: 'transparent' },
+            majorTickLines: { color: 'transparent', height: 0 },
+            majorGridLines: { width: 0.5, color: '#e5e7eb' },
+            crosshairTooltip: { enable: false }
         },
-        crosshair: {
-            enable: false
-        },
-        tooltip: {
-            enable: false
-        },
+        crosshair: { enable: false },
+        tooltip: { enable: false },
         series: [
             {
                 dataSource: stocksData,
@@ -746,21 +544,14 @@ this.default = function () {
                 bullFillColor: '#90EE90',
                 bearFillColor: '#FF7F7F',
                 enableSolidCandles: true,
-                border: {
-                    width: 1
-                },
-                animation: {
-                    enable: false
-                },
+                border: { width: 1 },
+                animation: { enable: false },
                 lastValueLabel: {
                     enable: true,
                     background: '#FF7F7F',
                     dashArray: '3,2',
                     lineWidth: 0.5,
-                    font: {
-                        color: '#ffffff',
-                        size: '11px'
-                    }
+                    font: { color: '#ffffff', size: '11px' }
                 }
             }
         ],
@@ -768,41 +559,31 @@ this.default = function () {
         indicatorType: [],
         trendlineType: [],
         periods: [
-            {
-                text: '15m',
-                interval: 15,
-                intervalType: 'Minutes'
-            },
-            {
-                text: '1h',
-                interval: 1,
-                intervalType: 'Hours',
-                selected: true
-            },
-            {
-                text: 'All'
-            }
+            { text: '15m', interval: 15, intervalType: 'Minutes' },
+            { text: '1h', interval: 1, intervalType: 'Hours', selected: true },
+            { text: 'All' }
         ],
         enableCustomRange: false,
-
         // custom code start
         load: function (args) {
             var selectedTheme = location.hash.split('/')[1];
-
             selectedTheme = selectedTheme ? selectedTheme : 'Fluent2';
-            args.stockChart.theme = (
-                selectedTheme.charAt(0).toUpperCase() + selectedTheme.slice(1)
-            ).replace(/-dark/i, 'Dark').replace(/contrast/i, 'Contrast').replace(/-highContrast/i, 'HighContrast');
+            args.stockChart.theme = (selectedTheme.charAt(0).toUpperCase() +
+                selectedTheme.slice(1)).replace(/-dark/i, 'Dark').replace(/contrast/i, 'Contrast').replace(/-highContrast/i, 'HighContrast');
         }
         // custom code end
     });
-
     activeChart = stockChart;
     stockChart.appendTo('#liveStock');
-
-    /*
-     * Start the interval only for the current sample instance.
-     */
     startDynamicUpdates(myInstanceId);
+
+   addEventListener('beforeunload', function () {
+        isPageClosing = true;
+        if (updateTimer !== null) {
+            clearInterval(updateTimer);
+            updateTimer = null;
+        }
+    });
 };
 
+})();

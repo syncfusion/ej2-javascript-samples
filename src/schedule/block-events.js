@@ -1,15 +1,4 @@
 this.default = function () {
-    window.getEmployeeName = function (value) {
-        return value.resourceData[value.resource.textField];
-    };
-    window.getEmployeeImage = function (value) {
-        var resourceName = value.resourceData[value.resource.textField];
-        return '<img class="employee-image" src="src/schedule/images/' +
-            resourceName.toLowerCase() + '.png" alt="' + resourceName.toLowerCase() + '"/>';
-    };
-    window.getEmployeeDesignation = function (value) {
-        return value.resourceData.Designation;
-    };
     var data = new ej.base.extend([], window.blockData, null, true);
     var scheduleObj = new ej.schedule.Schedule({
         width: '100%',

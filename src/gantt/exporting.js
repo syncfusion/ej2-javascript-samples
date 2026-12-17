@@ -19,7 +19,8 @@ this.default = function () {
         ],
         allowExcelExport: true,
         allowPdfExport: true,
-        toolbar: ['ExcelExport', 'CsvExport', 'PdfExport'],
+        allowIcsExport: true,
+        toolbar: ['ExcelExport', 'CsvExport', 'PdfExport', 'IcsExport'],
         toolbarClick: function (args) {
             if (args.item.id === 'GanttExport_excelexport') {
                 ganttChart.excelExport();
@@ -27,6 +28,8 @@ this.default = function () {
                 ganttChart.csvExport();
             } else if (args.item.id === 'GanttExport_pdfexport') {
                 ganttChart.pdfExport();
+            } else if (args.item.id === 'GanttExport_icsexport') {
+                ganttChart.icsExport();
             }
         },
         allowSelection: true,

@@ -110,7 +110,7 @@ this.default = function () {
         allowSorting: true,
         enableVirtualization: true,
         enableDomVirtualization: true,
-        domVirtualizationSettings: { rowBuffer: 10 },
+        domVirtualizationSettings: { rowBuffer: 10, columnBuffer: 5, virtualDomType: 'Both' },
         pageSettings: { pageSize: 100 },
         filterSettings: { type: 'CheckBox' },
         height: 400,
@@ -149,6 +149,24 @@ this.default = function () {
                 field: 'Location', width: '160', headerText: 'Location'
             },
             { field: 'Address', headerText: 'Address', width: '240' },
+            { field: 'Department', headerText: 'Department', width: '160' },
+            { field: 'Phone', headerText: 'Phone', width: '150' },
+            { field: 'Experience', headerText: 'Experience', width: '130', textAlign: 'Right' },
+            { field: 'Project', headerText: 'Project', width: '180' },
+            { field: 'Manager', headerText: 'Manager', width: '170' },
+            { field: 'Team', headerText: 'Team', width: '150' },
+            { field: 'Shift', headerText: 'Shift', width: '130' },
+            { field: 'WorkMode', headerText: 'Work Mode', width: '140' },
+            { field: 'Bonus', headerText: 'Bonus', format: 'C2', textAlign: 'Right', width: '140' },
+            { field: 'PerformanceScore', headerText: 'Performance', width: '170', textAlign: 'Right' },
+            { field: 'Skills', headerText: 'Skills', width: '200' },
+            { field: 'Certification', headerText: 'Certification', width: '180' },
+            { field: 'Language', headerText: 'Language', width: '140' },
+            { field: 'CountryCode', headerText: 'Country Code', width: '140' },
+            { field: 'PostalCode', headerText: 'Postal Code', width: '140' },
+            { field: 'City', headerText: 'City', width: '150' },
+            { field: 'State', headerText: 'State', width: '150' },
+            { field: 'EmploymentType', headerText: 'Employee Type', width: '160' }
         ]
     });
     grid.appendTo('#DOMVirtualGrid');

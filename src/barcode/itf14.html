@@ -1,0 +1,154 @@
+<div class="col-lg-8 control-section" style="width: 64%">
+    <style>
+        .barcode-sample-itf14-preview {
+            margin: 14px 17px;
+            min-width: 280px;
+            min-height: 280px;
+            display: grid;
+            place-items: center;
+            border: 2px solid lightgray;
+            padding: 24px
+        }
+        
+        .barcode-sample-itf14-preview .centercontrol {
+            margin: auto
+        }
+                
+        #propertypanel_itf14 .sb-child-row {
+            margin-top: 8px
+        }
+        
+        #propertypanel_itf14 .top {
+            margin-top: 10px
+        }
+        
+        #symbol-info-itf14 {
+            margin: 12px 0 0;
+            min-height: 20px;
+            font-size: 13px;
+            font-weight: 600
+        }
+        
+        #invalid-message-itf14 {
+            display: none;
+            margin: 12px 14px;
+            padding: 8px 10px;
+            color: #a4262c;
+            background: #fde7e9
+        }
+        
+        #invalid-message-itf14.visible {
+            display: block
+        }
+        
+    </style>
+    <div class="content-wrapper" style="width: 100%; height: 510px;">
+        <div class="barcode-sample-itf14-preview">
+            <div class="centercontrol" id="barcode_itf14"></div>
+        </div>
+        <p id="symbol-info-itf14" class="symbol-info" role="status"></p>
+        <div id="invalid-message-itf14" role="alert"></div>
+    </div>
+</div>
+<div class="col-lg-4 property-section" style="padding-right:0;min-width:36%">
+    <div class="property-panel-header">Properties</div>
+    <div id="propertypanel_itf14" class="e-remove-selection">
+        <div class="property-section-content">
+            <div class="row sb-child-row">
+                <div class="col-xs-2 top barcode-panel-left">Value</div>
+                <div class="col-xs-10 barcode-panel-left">
+                    <input id="barcodeValue_itf14" type="text" class="form-control" />
+                </div>
+            </div>
+            <div class="row sb-child-row">
+                <div class="col-xs-2 top barcode-panel-left">Width</div>
+                <div class="col-xs-4 barcode-panel-left">
+                    <input id="width_itf14" />
+                </div>
+                <div class="col-xs-2 top barcode-panel-left">Height</div>
+                <div class="col-xs-4 barcode-panel-left">
+                    <input id="height_itf14" />
+                </div>
+            </div>
+            <div class="row sb-child-row">
+                <div class="col-xs-3 top barcode-panel-left">Display Text</div>
+                <div class="col-xs-9 barcode-panel-left">
+                    <input id="displayText_itf14" />
+                </div>
+            </div>
+            <div class="row sb-child-row">
+                <div class="col-xs-6 barcode-panel-left">
+                    <input type="checkbox" id="textVisibility_itf14" checked="checked" />
+                    <label for="textVisibility_itf14">Text Visibility</label>
+                </div>
+                <div class="col-xs-6 barcode-panel-left">
+                    <input type="checkbox" id="svgMode_itf14" checked="checked" />
+                    <label for="svgMode_itf14">SVG Mode</label>
+                </div>
+            </div>
+            <div class="row sb-child-row">
+                <div class="col-xs-3 barcode-panel-left">Background</div>
+                <div class="col-xs-3 barcode-panel-left">
+                    <input id="bgColor_itf14" type="color" />
+                </div>
+                <div class="col-xs-3 barcode-panel-left">Foreground</div>
+                <div class="col-xs-3 barcode-panel-left">
+                    <input id="foreColor_itf14" type="color" />
+                </div>
+            </div>
+            <div class="property-panel-header">Margin</div>
+            <div class="row sb-child-row">
+                <div class="col-xs-2 top barcode-panel-left">Left</div>
+                <div class="col-xs-4 barcode-panel-left">
+                    <input id="marginLeft_itf14" />
+                </div>
+                <div class="col-xs-2 top barcode-panel-left">Right</div>
+                <div class="col-xs-4 barcode-panel-left">
+                    <input id="marginRight_itf14" />
+                </div>
+            </div>
+            <div class="row sb-child-row">
+                <div class="col-xs-2 top barcode-panel-left">Top</div>
+                <div class="col-xs-4 barcode-panel-left">
+                    <input id="marginTop_itf14" />
+                </div>
+                <div class="col-xs-2 top barcode-panel-left">Bottom</div>
+                <div class="col-xs-4 barcode-panel-left">
+                    <input id="marginBottom_itf14" />
+                </div>
+            </div>
+            <div class="row sb-child-row">
+                <div class="col-xs-4 top barcode-panel-left">Bearer&#32;Bar Style</div>
+                <div class="col-xs-8 barcode-panel-left">
+                    <input id="bearerBar_itf14" />
+                </div>
+            </div>
+            <div class="row sb-child-row">
+                <div class="col-xs-4 top barcode-panel-left">Bar Width</div>
+                <div class="col-xs-8 barcode-panel-left">
+                    <input id="bearerBarWidth_itf14" />
+                </div>
+            </div>
+            <div class="row sb-child-row">
+                <div class="col-xs-6 top barcode-panel-left">
+                    <button id="downloadBtn_itf14">Download PNG</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="action-description">
+    <p>This sample demonstrates how to generate an ITF-14 barcode. Designed for carton and case-level identification, this linear barcode encodes a 14-digit Global Trade Item Number (GTIN) in a compact, high-density format, making it ideal for packaging, warehousing, distribution, and supply chain applications.</p>
+</div>
+<div id="description">
+    <p>Customize the barcode with the following options:</p>
+    <ul>
+        <li>Type: The barcode type is fixed to <code>ITF14</code>.</li>
+        <li>Content and size: Modify the 14-digit GTIN in <code>value</code> and adjust <code>width</code> and <code>height</code>.</li>
+        <li>Colors: Set <code>backgroundColor</code> and <code>foreColor</code> to customize the symbol.</li>
+        <li>Text display: Edit <code>displayText.text</code> and toggle <code>displayText.visibility</code>.</li>
+        <li>Spacing: Adjust the left, right, top, and bottom values in <code>margin</code>.</li>
+        <li>Bearer&#32;bars: Configure <code>bearerBar</code> and <code>bearerBarWidth</code> for carton-level printing.</li>
+        <li>Export: Use Download PNG to save the generated barcode as an image.</li>
+    </ul>
+</div>

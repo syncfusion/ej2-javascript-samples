@@ -15,14 +15,13 @@ this.default = function() {
     var abortController;
 
     var defaultAIAssistView = new ej.interactivechat.AIAssistView({
+        showConversationHistory: true,
         views: [
             {
-                type: 'Assist',
                 name: "New AI chat"
             }
         ],
         promptSuggestions: window.notionSuggestions,
-        promptSuggestionItemTemplate: suggestionItemContent,
         promptRequest: onPromptRequest,
         stopRespondingClick: stopAIResponse,
         bannerTemplate: function () {
@@ -62,41 +61,7 @@ this.default = function() {
             ],
             itemClicked: toolbarItemClicked,
         },
-        footerToolbarSettings: {
-            toolbarPosition: 'Bottom',
-            items: [
-            {
-                iconCss: 'e-icons e-assist-attachment-icon',
-                align: 'Left',
-                tooltip: 'Attach File',
-            },
-            {
-                align: 'Left',
-                tooltip: 'Settings',
-                template: '<button id="settings-icon"></button>',
-            },
-            {
-                iconCss: 'e-icons e-edit',
-                align: 'Left',
-                tooltip: 'Edit access',
-                visible: false,
-            },
-            {
-                iconCss: 'e-icons e-time-zone',
-                align: 'Left',
-                tooltip: 'Web access',
-                visible: false,
-            },
-            {
-                align: 'Right',
-                text: 'Auto',
-                template: '<button id="custombtn">Auto</button>',
-            },
-            { iconCss: 'e-icons e-assist-speech-to-text', align: 'Right' },
-            { iconCss: 'e-icons e-assist-send', align: 'Right' },
-            ],
-            itemClick: footerToolbarItemClicked
-        },
+        footerToolbarSettings: { toolbarPosition: 'Bottom' },
         responseToolbarSettings: {
             items: [
             { iconCss: 'e-icons e-assist-copy' },
@@ -106,7 +71,6 @@ this.default = function() {
             ],
         },
         enableAttachments: true,
-        enableStreaming: true,
         attachmentSettings: {
             saveUrl:
             'https://services.syncfusion.com/js/production/api/FileUploader/Save',
@@ -150,7 +114,11 @@ this.default = function() {
             prompt: content,
             attachedFiles: args.attachedFiles || []
         };
-        defaultAIAssistView.addPromptResponse(await window.getAIResponse(modifiedArgs, abortController));
+        var result = await window.getOpenAIModelAssistview(modifiedArgs, abortController);
+        if (!result) {
+            return;
+        }
+        defaultAIAssistView.addPromptResponse(result.response);
         if (!isFirstSessionAdded && !activeSessionId) {
         createNewSession(true);
         isFirstSessionAdded = true;
@@ -178,12 +146,6 @@ this.default = function() {
             fabInst.element.style.display = '';
         } else if (args.item.iconCss === 'e-icons e-export') {
             toastObj.show();
-        }
-    }
-
-    function footerToolbarItemClicked(args) {
-        if (args.item.iconCss === 'e-icons e-edit' || args.item.iconCss === 'e-icons e-time-zone') {
-                settingsBtnObj.toggle();
         }
     }
 

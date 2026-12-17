@@ -4,6 +4,7 @@ this.default = function() {
     var abortController;
 
     var chatgptAIAssistView = new ej.interactivechat.AIAssistView({
+        showConversationHistory: true,
         promptRequest: onPromptRequest,
         showHeader: false,
         promptPlaceholder: 'Ask anything',
@@ -17,13 +18,7 @@ this.default = function() {
         },
         bannerTemplate: "#bannerContent",
         stopRespondingClick: stopAIResponse,
-        footerToolbarSettings: {
-            toolbarPosition: 'Inline',
-            items: [
-                { iconCss: 'e-icons e-assist-attachment-icon', align: 'Left', tooltip: 'Attach File' },
-                { iconCss: 'e-icons e-assist-speech-to-text', align: 'Right' }
-            ]
-        }
+        footerToolbarSettings: { toolbarPosition: 'Bottom' }
     });
 
     chatgptAIAssistView.appendTo('#chatgpt_aiassistview');

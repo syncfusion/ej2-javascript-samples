@@ -12020,3 +12020,15 @@ window.actionEventData = [
         CategoryColor: '#7fa900'
     }
 ];
+
+window.getEmployeeName = function (value) {
+    return value.resourceData[value.resource.textField];
+};
+window.getEmployeeImage = function (value) {
+    return '<img class="employee-image" src="src/schedule/images/' +
+        window.getEmployeeName(value).toLowerCase() + '.png"/>';
+};
+window.getEmployeeDesignation = function (value) {
+    return value.resourceData[value.resource.designationField || 'Designation'] ||
+        value.resourceData.designation;
+};

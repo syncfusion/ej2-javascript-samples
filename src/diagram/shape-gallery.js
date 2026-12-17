@@ -172,6 +172,7 @@ function getNodes() {
 }
 this.default = function () {
     var objects = getNodes();
+    var diagramCreated = false;
     //Initialize diagram control
     var diagram = new ej.diagrams.Diagram({
         width: '100%', height: '800px', snapSettings: { constraints: ej.diagrams.SnapConstraints.None },
@@ -180,7 +181,15 @@ this.default = function () {
         getNodeDefaults: function (obj, diagram) {
             return obj;
         },
-        created: function () { diagram.fitToPage({ mode: 'Height' }); }
+        created: function () {
+            diagramCreated = true;
+            diagram.fitToPage({ mode: 'Height' });
+        },
+        load: function () {
+            if (diagramCreated) {
+                setTimeout(function () { diagram.fitToPage(); }, 100);
+            }
+        }
     });
     diagram.appendTo('#diagram');
     

@@ -1,0 +1,85 @@
+<style>
+    #flash-cell-live-container {
+        display: flex;
+        margin-bottom: 7px;
+    }
+
+    #flash-cell-live-container label {
+        font-size: 15px;
+        margin-right: 8px;
+    }
+
+    .material3 #flash-cell-live-container .e-switch-wrapper.e-wrapper,
+    .material3-dark #flash-cell-live-container .e-switch-wrapper.e-wrapper,
+    .tailwind3 #flash-cell-live-container .e-switch-wrapper.e-wrapper,
+    .tailwind3-dark #flash-cell-live-container .e-switch-wrapper.e-wrapper {
+        margin: -1.25px 0px 0px 0px;
+    }
+
+    .bootstrap5\.3 #flash-cell-live-container .e-switch-wrapper.e-wrapper,
+    .bootstrap5\.3-dark #flash-cell-live-container .e-switch-wrapper.e-wrapper,
+    .fluent2 #flash-cell-live-container .e-switch-wrapper.e-wrapper,
+    .fluent2-dark #flash-cell-live-container .e-switch-wrapper.e-wrapper,
+    .fluent2-highcontrast #flash-cell-live-container .e-switch-wrapper.e-wrapper {
+        margin: 1.5px 0px 0px 0px;
+    }
+
+    .e-bigger.material3 #flash-cell-live-container .e-switch-wrapper.e-wrapper,
+    .e-bigger.material3-dark #flash-cell-live-container .e-switch-wrapper.e-wrapper,
+    .e-bigger.tailwind3 #flash-cell-live-container .e-switch-wrapper.e-wrapper,
+    .e-bigger.tailwind3-dark #flash-cell-live-container .e-switch-wrapper.e-wrapper {
+        margin: -5.5px 0px 0px 0px;
+    }
+
+    .e-bigger.bootstrap5\.3 #flash-cell-live-container .e-switch-wrapper.e-wrapper,
+    .e-bigger.bootstrap5\.3-dark #flash-cell-live-container .e-switch-wrapper.e-wrapper,
+    .e-bigger.fluent2 #flash-cell-live-container .e-switch-wrapper.e-wrapper,
+    .e-bigger.fluent2-dark #flash-cell-live-container .e-switch-wrapper.e-wrapper,
+    .e-bigger.fluent2-highcontrast #flash-cell-live-container .e-switch-wrapper.e-wrapper {
+        margin: -0.5px 0px 0px 0px;
+    }
+</style>
+<div class="control-section" id="flash-cell-live-sample">
+    <div id="flash-cell-live-container">
+        <label for="liveUpdateSwitch">Enable Live Updates</label>
+        <input id="liveUpdateSwitch" type="checkbox">
+    </div>
+    <div class="content-wrapper">
+        <div id="FlashCellLive"></div>
+    </div>
+</div>
+<div id="action-description">
+    <p>
+        This sample demonstrates automatic cell flashing in the grid, allowing updated values to be identified easily as data changes in real time.
+    </p>
+</div>
+
+<div id="description">
+    <p>
+        Flash cell is enabled by setting the <code><a target="_blank" class="code"
+            href="https://ej2.syncfusion.com/javascript/documentation/api/grid/#enablehighlightondatachange">enableHighlightOnDataChange</a></code>
+        property to <code>true</code>. The highlight animation can be customized using the
+        <code><a target="_blank" class="code"
+            href="https://ej2.syncfusion.com/javascript/documentation/api/grid/#highlightsettings">highlightSettings</a></code>
+        property, which allows you to configure the flash and fade durations applied to highlighted cells.
+    </p>
+
+    <p>
+        The "Enable Live Updates" switch simulates a real-time data scenario by periodically updating Data Grid values through the
+        <code>setCellValue</code> method. As values change, the Data Grid automatically highlights the modified cells, helping users quickly identify and track updates.
+    </p>
+
+    <p>
+        More information on cell highlighting can be found in the
+        <a target="_blank"
+            href="https://help.syncfusion.com/grid-sdk/javascript/data-grid/highlight-changes">
+            documentation section</a>.
+    </p>
+
+    <p>
+        Looking for the full JavaScript Data Grid component overview, features, pricing, and documentation? Visit our
+        <a target="_blank"
+            href="https://www.syncfusion.com/javascript-ui-controls/js-data-grid">
+            JavaScript Data Grid component</a> page.
+    </p>
+</div>

@@ -26,6 +26,8 @@ this.default = function () {
         toolbar: ['Export', 'FieldList'],
         allowExcelExport: true,
         allowPdfExport: true,
+        allowHtmlExport: true,
+        allowImageExport: true,
         gridSettings: {
             columnWidth: ej.base.Browser.isDevice ? 100 : 120,
             layout: 'Tabular'

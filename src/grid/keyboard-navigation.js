@@ -6,6 +6,7 @@ this.default = function () {
         allowSorting: true,
         allowPaging: true,
         allowSelection: true,
+        allowResizing: true,
         selectionSettings: { type: 'Multiple' },
         filterSettings: { type:'Menu' },
         editSettings: { allowEditing: true, allowAdding: true, allowDeleting: true, mode:'Normal' },

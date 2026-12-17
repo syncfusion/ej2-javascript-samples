@@ -4,12 +4,10 @@ this.default = function() {
     loadExternalFile();
     var abortController;
     var mermaidAIAssistview = new ej.interactivechat.AIAssistView({
+        showConversationHistory: true,
+        conversationStorage: 'Memory',
         stopRespondingClick: stopAIResponse,
         bannerTemplate: bannerContent,
-        toolbarSettings: {
-            items: [ { iconCss: 'e-icons e-refresh', align: 'Right' } ],
-            itemClicked: toolbarItemClicked
-        },
         promptSuggestions: window.mermaidSuggestions,
         promptRequest: onPromptRequest
     });
@@ -29,19 +27,11 @@ this.default = function() {
         mermaidAIAssistview.promptSuggestions = foundPrompt?.suggestions || window.mermaidSuggestions;
     }
 
-    function toolbarItemClicked(args) {
-        if (args.item.iconCss === 'e-icons e-refresh') {
-            mermaidAIAssistview.prompts = [];
-            mermaidAIAssistview.promptSuggestions = window.mermaidSuggestions;
-            stopAIResponse();
-        }
-    }
-
     function bannerContent() {
         return `<div class="banner-content">
             <div class="e-icons e-assistview-icon"></div>
             <h3>AI Assistant</h3>
-            <i>Type a request or try one of the suggestions to generate a diagram.</i>
+            <p>Type a request or try one of the suggestions to generate a diagram.</p>
         </div>`;
     }
 

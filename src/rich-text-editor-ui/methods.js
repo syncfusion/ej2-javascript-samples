@@ -6,10 +6,12 @@ this.default = function () {
                 'Bold', 'Italic', 'Underline', '|',
                 'FontColor', 'BackgroundColor', '|',
                 'Formats', '|',
-                'NumberFormatList', 'BulletFormatList', '|',
+                'Link', 'Image', 'Video', 'Audio', 'Table' , '|',
+                'NumberFormatList', 'BulletFormatList', 'Checklist', '|',
                 'Undo', 'Redo'
             ]
-        }
+        },
+        extensions: [ej.richtexteditorui.basicExtension, ej.richtexteditorui.backgroundColorExtension, ej.richtexteditorui.fontColorExtension, ej.richtexteditorui.tableExtension, ej.richtexteditorui.checklistExtension, ej.richtexteditorui.imageExtension, ej.richtexteditorui.videoExtension, ej.richtexteditorui.audioExtension, ej.richtexteditorui.markdownExtension]
     });
 
     editor.appendTo('#editor');
@@ -34,6 +36,10 @@ this.default = function () {
 
     document.getElementById('btn-getText').onclick = function () {
         log(editor.getText());
+    };
+
+    document.getElementById('btn-getMarkdown').onclick = function () {
+        log(editor.getMarkdown());
     };
 
     document.getElementById('btn-getDocument').onclick = function () {

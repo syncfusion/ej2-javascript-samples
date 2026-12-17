@@ -1,0 +1,23 @@
+{
+  "name": "DotCode",
+  "directory": "dotcode",
+  "category": "Data Visualization",
+  "ftName": "dotcode",
+  "type": "new",
+  "samples": [
+    {
+      "url": "dotcode",
+      "name": "DotCode",
+      "description": "This sample displays a two-dimensional barcode that combines encoding advantages for marking small items.",
+      "category": "Getting Started",
+      "type": "new"
+    },
+    {
+      "url": "gs1dotcode",
+      "name": "GS1 DotCode",
+      "description": "This sample demonstrates how to generate a GS1 DotCode. It encodes GS1 application identifiers in a two-dimensional symbol for product identification.",
+      "category": "Getting Started",
+      "type": "new"
+    }
+  ]
+}

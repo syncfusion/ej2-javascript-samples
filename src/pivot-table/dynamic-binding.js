@@ -427,7 +427,7 @@ this.default = function () {
     function enginePopulated() {
         if (shouldAutoConfig && pivot) {
             shouldAutoConfig = false;
-            pivot.displayOption = { view: 'Both', primary: 'Table' };
+            pivot.displayOption = { view: 'Both', primary: pivot.displayOption.primary };
             if (!pivot.dataSourceSettings.values || pivot.dataSourceSettings.values.length === 0) {
                 if (pivot.pivotFieldListModule && pivot.pivotFieldListModule.dialogRenderer) {
                     pivot.pivotFieldListModule.dialogRenderer.onShowFieldList();
@@ -451,7 +451,28 @@ this.default = function () {
                 if (parsed && typeof parsed === 'object' && 'pivotValues' in parsed) {
                     delete parsed.pivotValues;
                 }
-            } catch (_) { reportSettings = pivot.dataSourceSettings || {}; }
+            } catch (_) { reportSettings = pivot.dataSourceSettings || {}; }    
+            var hasInline =
+                Array.isArray(parsed.dataSourceSettings.dataSource) &&
+                parsed.dataSourceSettings.dataSource.length > 0;
+    
+            if (
+                !hasInline &&
+                lastRemote &&
+                lastRemote.url &&
+                !parsed.dataSourceSettings.dataUrl &&
+                !parsed.dataSourceSettings.csvUrl
+            ) {
+                if (lastRemote.kind === 'JSON') {
+                    parsed.dataSourceSettings.dataUrl = lastRemote.url;
+                    parsed.dataSourceSettings.type = 'JSON';
+                }
+    
+                if (lastRemote.kind === 'CSV') {
+                    parsed.dataSourceSettings.csvUrl = lastRemote.url;
+                    parsed.dataSourceSettings.type = 'CSV';
+                }
+            }  
             var json = JSON.stringify(parsed, null, 2);
             var blob = new Blob([json], { type: 'application/json' });
             var url = URL.createObjectURL(blob);
@@ -658,7 +679,7 @@ this.default = function () {
     }
 
     pivot = new ej.pivotview.PivotView({
-        height: 500, width: '100%', showFieldList: true, showToolbar: true, allowCalculatedField: true, allowPdfExport: true, allowExcelExport: true, allowNumberFormatting: true, allowConditionalFormatting: true, displayOption: { view: 'Both' }, gridSettings: { columnWidth: ej.base.Browser.isDevice ? 100 : 120 }, toolbar: ['Grid', 'Chart', 'Export', 'SubTotal', 'GrandTotal', 'Formatting', 'FieldList'],
+        height: 500, width: '100%', showFieldList: true, showToolbar: true, allowCalculatedField: true, allowPdfExport: true, allowExcelExport: true, allowHtmlExport: true, allowImageExport: true, allowNumberFormatting: true, allowConditionalFormatting: true, displayOption: { view: 'Both' }, gridSettings: { columnWidth: ej.base.Browser.isDevice ? 100 : 120 }, toolbar: ['Grid', 'Chart', 'Export', 'SubTotal', 'GrandTotal', 'Formatting', 'FieldList'],
         dataSourceSettings: { type: 'JSON', dataSource: window.Pivot_Data, expandAll: false, filters: [], drilledMembers: [{ name: 'Country', items: ['France'] }], formatSettings: [{ name: 'Amount', format: 'C0' }], rows: [{ name: 'Country' }, { name: 'Products' }], columns: [{ name: 'Year', caption: 'Production Year' }, { name: 'Quarter' }], values: [{ name: 'Sold', caption: 'Units Sold' }, { name: 'Amount', caption: 'Sold Amount' }] },
         toolbarRender: toolbarRender, dataBound: dataBound, enginePopulated: enginePopulated
     });

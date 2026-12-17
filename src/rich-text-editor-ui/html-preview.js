@@ -33,14 +33,16 @@ this.default = function () {
                 'Formats',
                 'Outdent', 'Indent',
                 'Link', 'Image', 'Table',
+                'NumberedList', 'BulletList', 'Checklist',
                 '|', 'Undo', 'Redo'
             ]
         },
 
         saveInterval: 1,
-        actionComplete: syncEditorToCodeMirror,
+        commandExecuted: syncEditorToCodeMirror,
         change: syncEditorToCodeMirror,
-        created: initializeCodeMirror
+        created: initializeCodeMirror,
+        extensions: [ej.richtexteditorui.basicExtension, ej.richtexteditorui.fontFamilyExtension, ej.richtexteditorui.fontSizeExtension, ej.richtexteditorui.indentOutdentExtension, ej.richtexteditorui.backgroundColorExtension, ej.richtexteditorui.fontColorExtension, ej.richtexteditorui.imageExtension, ej.richtexteditorui.tableExtension, ej.richtexteditorui.checklistExtension]
     });
     editor.appendTo('#editor');
 

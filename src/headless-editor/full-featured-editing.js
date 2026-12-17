@@ -1,9 +1,9 @@
-this.default = function() {
+this.default = function () {
     var headlessEditor = null;
     var container = document.getElementById('headless-editor');
-    
 
-    loadJson('./src/headless-editor/data/full-featured-editing.json', function(initialDocument) {
+
+    loadJson('./src/headless-editor/data/full-featured-editing.json', function (initialDocument) {
         var documentData = initialDocument;
 
         headlessEditor = ej.headlesseditor.HeadlessEditor.create({
@@ -37,7 +37,7 @@ this.default = function() {
                 ej.headlesseditor.fontFamilyExtension,
                 ej.headlesseditor.placeholderExtension.configure({
                     showOnlyWhenEditorEmpty: false,
-                    placeholder: function(ctx) {
+                    placeholder: function (ctx) {
                         var placeholders = {
                             paragraph: 'Write anything...',
                             heading: 'Heading',
@@ -62,7 +62,7 @@ this.default = function() {
         if (container) {
             headlessEditor.mount(container);
             headlessEditor.on('selectionChanged', refresh);
-            headlessEditor.on('documentChanged', function() {
+            headlessEditor.on('documentChanged', function () {
                 if (!toolbar || !toolbar.items) {
                     return;
                 }
@@ -93,7 +93,7 @@ this.default = function() {
     function loadJson(url, onSuccess, onError) {
         var xhr = new XMLHttpRequest();
         xhr.open('GET', url, true);
-        xhr.onreadystatechange = function() {
+        xhr.onreadystatechange = function () {
             if (xhr.readyState !== 4) {
                 return;
             }
@@ -107,7 +107,7 @@ this.default = function() {
                 onError('HTTP ' + xhr.status + ' while loading ' + url);
             }
         };
-        xhr.onerror = function() {
+        xhr.onerror = function () {
             onError('Network error while loading ' + url);
         };
         xhr.send(null);
@@ -119,9 +119,9 @@ this.default = function() {
             enableTabIndentation: true,
             exitOnArrowDown: false,
             languageClassPrefix: 'language-',
-            addNodeView: function() {
+            addNodeView: function () {
                 return {
-                    codeBlock: function(attrs) {
+                    codeBlock: function (attrs) {
                         var currentLanguage = (typeof attrs.language === 'string' && attrs.language.length > 0) ?
                             attrs.language : 'plaintext';
                         var select = document.createElement('input');
@@ -130,10 +130,10 @@ this.default = function() {
                         button.type = 'button';
                         button.className = 'e-code-block-copy e-icons';
                         button.setAttribute('aria-label', 'Copy code');
-                        window.setTimeout(function() {
+                        window.setTimeout(function () {
                             try {
                                 new ej.dropdowns.DropDownList({
-                                    dataSource: DEMO_LANGUAGES.map(function(language) {
+                                    dataSource: DEMO_LANGUAGES.map(function (language) {
                                         return {
                                             text: getLanguageDisplayName(language),
                                             value: language
@@ -145,7 +145,7 @@ this.default = function() {
                                     },
                                     value: currentLanguage,
                                     width: '260px',
-                                    change: function(args) {
+                                    change: function (args) {
                                         var nextLanguage = (typeof args.value === 'string') ? args.value : currentLanguage;
                                         headlessEditor.commands.setCodeBlockLanguage({
                                             language: nextLanguage
@@ -156,12 +156,12 @@ this.default = function() {
                                     cssClass: 'e-icons e-copy e-flat',
                                     isPrimary: false
                                 }).appendTo(button);
-                            } catch (error) {}
+                            } catch (error) { }
                         }, 0);
-                        button.addEventListener('click', function() {
+                        button.addEventListener('click', function () {
                             var text = headlessEditor.getCodeBlockContent();
                             if (navigator.clipboard && navigator.clipboard.writeText) {
-                                navigator.clipboard.writeText(text).catch(function() {});
+                                navigator.clipboard.writeText(text).catch(function () { });
                             }
                         });
                         var header = document.createElement('div');
@@ -194,24 +194,24 @@ this.default = function() {
             var cfg = ext && ext.prototype ? null : ext;
             var saveFormat = cfg && (
                 cfg.saveFormat != null ? cfg.saveFormat :
-                cfg.saveformat != null ? cfg.saveformat :
-                cfg.defaultSaveFormat != null ? cfg.defaultSaveFormat :
-                cfg.defaultSaveformat != null ? cfg.defaultSaveformat : undefined
+                    cfg.saveformat != null ? cfg.saveformat :
+                        cfg.defaultSaveFormat != null ? cfg.defaultSaveFormat :
+                            cfg.defaultSaveformat != null ? cfg.defaultSaveformat : undefined
             );
             if (typeof saveFormat === 'string' && saveFormat.toLowerCase() === 'blob') {
                 return 'blob';
             }
-        } catch (_e) {}
+        } catch (_e) { }
         return 'base64';
     }
 
     function readFileAsDataURL(file) {
-        return new Promise(function(resolve, reject) {
+        return new Promise(function (resolve, reject) {
             var reader = new FileReader();
-            reader.onload = function() {
+            reader.onload = function () {
                 resolve(reader.result);
             };
-            reader.onerror = function() {
+            reader.onerror = function () {
                 reject(reader.error);
             };
             reader.readAsDataURL(file);
@@ -226,7 +226,7 @@ this.default = function() {
     }
 
     function buildLocalImagePayload(file) {
-        return resolveImageFileSource(file).then(function(src) {
+        return resolveImageFileSource(file).then(function (src) {
             return {
                 src: src,
                 alt: '',
@@ -261,7 +261,7 @@ this.default = function() {
         { id: 'font-size-48', text: '48', value: '48px' }
     ];
     var editorPaletteColors = [
-        'transparent', '#d9d9d9', '#dc2626', '#b45309', '#8a6d00', '#4c2496', '#365c0b', '#216b3a', '#205f57',
+        '#00000000', '#d9d9d9', '#dc2626', '#b45309', '#8a6d00', '#4c2496', '#365c0b', '#216b3a', '#205f57',
         '#21636b', '#1f6074', '#315b8c', '#37599c', '#384b8f', '#55358f', '#6d2d8c', '#92266d', '#a62c42',
         '#9e3232', '#70491f', '#6d5728', '#4f5b20', '#455568', '#505356', '#303b52'
     ];
@@ -301,56 +301,68 @@ this.default = function() {
         { id: 'lowercase', prefixIcon: 'e-icons e-lower-case', tooltipText: 'Lowercase', align: 'Left' },
         { type: 'Separator', align: 'Left' },
         /* Style */
-        { id: 'paragraph', type: 'Button', tooltipText: 'Formats', align: 'Left', template: new ej.splitbuttons.DropDownButton({
-            content: 'Formats', cssClass: 'e-headless-dropdown',
-            items: [{ id: 'format-paragraph', text: 'Paragraph' }, { id: 'format-h1', text: 'Heading 1' }, { id: 'format-h2', text: 'Heading 2' }, { id: 'format-h3', text: 'Heading 3' }, { id: 'format-h4', text: 'Heading 4' }],
-            select: function(args) {
-                if (args.item.id === 'format-paragraph') { headlessEditor.commands.setParagraph(); }
-                else { headlessEditor.commands.setHeading({ level: Number(args.item.id.replace('format-h', '')) }); }
-                refresh();
-            },
-            close: function() { headlessEditor.focusView(); }
-        }) },
-        { id: 'fontFamily', type: 'Button', tooltipText: 'Font Family', align: 'Left', template: new ej.splitbuttons.DropDownButton({
-            content: 'Font Family', cssClass: 'e-headless-dropdown', items: fontFamilyItems,
-            select: function(args) {
-                if (args.item && args.item.id === 'font-family-default') { headlessEditor.commands.unsetFontFamily(); }
-                else { headlessEditor.commands.setFontFamily({ family: args.item.value }); }
-                refresh();
-            },
-            close: function() { headlessEditor.focusView(); }
-        }) },
-        { id: 'fontSize', type: 'Button', tooltipText: 'Font Size', align: 'Left', template: new ej.splitbuttons.DropDownButton({
-            content: 'Font Size', cssClass: 'e-headless-dropdown', items: fontSizeItems,
-            select: function(args) {
-                if (args.item && args.item.id === 'font-size-default') { headlessEditor.commands.unsetFontSize(); }
-                else { headlessEditor.commands.setFontSize({ size: args.item.value }); }
-                refresh();
-            },
-            close: function() { headlessEditor.focusView(); }
-        }) },
+        {
+            id: 'paragraph', type: 'Button', tooltipText: 'Formats', align: 'Left', template: new ej.splitbuttons.DropDownButton({
+                content: 'Formats', cssClass: 'e-headless-dropdown',
+                items: [{ id: 'format-paragraph', text: 'Paragraph' }, { id: 'format-h1', text: 'Heading 1' }, { id: 'format-h2', text: 'Heading 2' }, { id: 'format-h3', text: 'Heading 3' }, { id: 'format-h4', text: 'Heading 4' }],
+                select: function (args) {
+                    if (args.item.id === 'format-paragraph') { headlessEditor.commands.setParagraph(); }
+                    else { headlessEditor.commands.setHeading({ level: Number(args.item.id.replace('format-h', '')) }); }
+                    refresh();
+                },
+                close: function () { headlessEditor.focusView(); }
+            })
+        },
+        {
+            id: 'fontFamily', type: 'Button', tooltipText: 'Font Family', align: 'Left', template: new ej.splitbuttons.DropDownButton({
+                content: 'Font Family', cssClass: 'e-headless-dropdown', items: fontFamilyItems,
+                select: function (args) {
+                    if (args.item && args.item.id === 'font-family-default') { headlessEditor.commands.unsetFontFamily(); }
+                    else { headlessEditor.commands.setFontFamily({ family: args.item.value }); }
+                    refresh();
+                },
+                close: function () { headlessEditor.focusView(); }
+            })
+        },
+        {
+            id: 'fontSize', type: 'Button', tooltipText: 'Font Size', align: 'Left', template: new ej.splitbuttons.DropDownButton({
+                content: 'Font Size', cssClass: 'e-headless-dropdown', items: fontSizeItems,
+                select: function (args) {
+                    if (args.item && args.item.id === 'font-size-default') { headlessEditor.commands.unsetFontSize(); }
+                    else { headlessEditor.commands.setFontSize({ size: args.item.value }); }
+                    refresh();
+                },
+                close: function () { headlessEditor.focusView(); }
+            })
+        },
         { type: 'Separator', align: 'Left' },
         /* Colors */
-        { id: 'fontColor', type: 'Button', tooltipText: 'Font Color', align: 'Left', template: new ej.inputs.ColorPicker({
-            value: '#dc2626', cssClass: 'e-headless-dropdown', mode: 'Palette', showButtons: true, columns: 5,
-            presetColors: { EditorPalette: editorPaletteColors },
-            beforeTileRender: function(args) { args.element.style.width = '28px'; args.element.style.height = '28px'; args.element.style.margin = '4px'; args.element.style.borderRadius = '50%'; args.element.style.overflow = 'hidden'; args.element.style.boxSizing = 'border-box'; },
-            change: function(args) { if (args.value !== undefined && args.value !== null) { headlessEditor.commands.setColor({ color: args.value }); refresh(); } }
-        }) },
-        { id: 'backgroundColor', type: 'Button', tooltipText: 'Background Color', align: 'Left', template: new ej.inputs.ColorPicker({
-            value: '#ffff00', cssClass: 'e-headless-dropdown', mode: 'Palette', showButtons: true, columns: 5,
-            presetColors: { EditorPalette: editorBackgroundPaletteColors },
-            beforeTileRender: function(args) { args.element.style.width = '28px'; args.element.style.height = '28px'; args.element.style.margin = '4px'; args.element.style.borderRadius = '50%'; args.element.style.overflow = 'hidden'; args.element.style.boxSizing = 'border-box'; },
-            change: function(args) { if (args.value !== undefined && args.value !== null) { headlessEditor.commands.setHighlight({ color: args.value }); refresh(); } }
-        }) },
+        {
+            id: 'fontColor', type: 'Button', tooltipText: 'Font Color', align: 'Left', template: new ej.inputs.ColorPicker({
+                value: '#dc2626', cssClass: 'e-headless-dropdown', mode: 'Palette', showButtons: true, columns: 5,
+                presetColors: { EditorPalette: editorPaletteColors },
+                beforeTileRender: function (args) { args.element.style.width = '28px'; args.element.style.height = '28px'; args.element.style.margin = '4px'; args.element.style.borderRadius = '50%'; args.element.style.overflow = 'hidden'; args.element.style.boxSizing = 'border-box'; },
+                change: function (args) { if (args.value !== undefined && args.value !== null) { headlessEditor.commands.setColor({ color: args.value }); refresh(); } }
+            })
+        },
+        {
+            id: 'backgroundColor', type: 'Button', tooltipText: 'Background Color', align: 'Left', template: new ej.inputs.ColorPicker({
+                value: '#ffff00', cssClass: 'e-headless-dropdown', mode: 'Palette', showButtons: true, columns: 5,
+                presetColors: { EditorPalette: editorBackgroundPaletteColors },
+                beforeTileRender: function (args) { args.element.style.width = '28px'; args.element.style.height = '28px'; args.element.style.margin = '4px'; args.element.style.borderRadius = '50%'; args.element.style.overflow = 'hidden'; args.element.style.boxSizing = 'border-box'; },
+                change: function (args) { if (args.value !== undefined && args.value !== null) { headlessEditor.commands.setHighlight({ color: args.value }); refresh(); } }
+            })
+        },
         { type: 'Separator', align: 'Left' },
         /* Alignment & Indentation */
-        { id: 'align', type: 'Button', tooltipText: 'Alignments', align: 'Left', template: new ej.splitbuttons.DropDownButton({
-            iconCss: 'e-icons e-align-left', cssClass: 'e-headless-dropdown',
-            items: [{ id: 'left', text: 'Align Left', iconCss: 'e-icons e-align-left' }, { id: 'center', text: 'Align Center', iconCss: 'e-icons e-align-center' }, { id: 'right', text: 'Align Right', iconCss: 'e-icons e-align-right' }, { id: 'justify', text: 'Justify', iconCss: 'e-icons e-justify' }],
-            select: function(args) { headlessEditor.commands.setTextAlign({ align: args.item.id }); refresh(); },
-            close: function() { headlessEditor.focusView(); }
-        }) },
+        {
+            id: 'align', type: 'Button', tooltipText: 'Alignments', align: 'Left', template: new ej.splitbuttons.DropDownButton({
+                iconCss: 'e-icons e-align-left', cssClass: 'e-headless-dropdown',
+                items: [{ id: 'left', text: 'Align Left', iconCss: 'e-icons e-align-left' }, { id: 'center', text: 'Align Center', iconCss: 'e-icons e-align-center' }, { id: 'right', text: 'Align Right', iconCss: 'e-icons e-align-right' }, { id: 'justify', text: 'Justify', iconCss: 'e-icons e-justify' }],
+                select: function (args) { headlessEditor.commands.setTextAlign({ align: args.item.id }); refresh(); },
+                close: function () { headlessEditor.focusView(); }
+            })
+        },
         { id: 'indent', prefixIcon: 'e-icons e-increase-indent', tooltipText: 'Indent (Tab)', align: 'Left' },
         { id: 'outdent', prefixIcon: 'e-icons e-decrease-indent', disabled: true, tooltipText: 'Outdent (Shift+Tab)', align: 'Left' },
         { type: 'Separator', align: 'Left' },
@@ -360,16 +372,16 @@ this.default = function() {
             template: new ej.splitbuttons.SplitButton({
                 iconCss: 'e-icons e-list-ordered',
                 cssClass: 'e-headless-dropdown',
-                items: orderedListTypeItems.map(function(item) {
+                items: orderedListTypeItems.map(function (item) {
                     return { id: item.id, text: item.text };
                 }),
-                click: function() {
+                click: function () {
                     if (headlessEditor.can().toggleOrderedList()) {
                         headlessEditor.commands.toggleOrderedList();
                     }
                     refresh();
                 },
-                select: function(args) {
+                select: function (args) {
                     var id = args.item && args.item.id;
                     var value;
                     for (var i = 0; i < orderedListTypeItems.length; i++) {
@@ -378,12 +390,12 @@ this.default = function() {
                             break;
                         }
                     }
-                        if (value && headlessEditor.can().toggleOrderedList({ listStyleType: value })) {
+                    if (value && headlessEditor.can().toggleOrderedList({ listStyleType: value })) {
                         headlessEditor.commands.toggleOrderedList({ listStyleType: value });
                     }
                     refresh();
                 },
-                close: function() {
+                close: function () {
                     headlessEditor.focusView();
                 }
             })
@@ -393,16 +405,16 @@ this.default = function() {
             template: new ej.splitbuttons.SplitButton({
                 iconCss: 'e-icons e-list-unordered',
                 cssClass: 'e-headless-dropdown',
-                items: bulletListTypeItems.map(function(item) {
+                items: bulletListTypeItems.map(function (item) {
                     return { id: item.id, text: item.text };
                 }),
-                click: function() {
+                click: function () {
                     if (headlessEditor.can().toggleBulletList()) {
                         headlessEditor.commands.toggleBulletList();
                     }
                     refresh();
                 },
-                select: function(args) {
+                select: function (args) {
                     var id = args.item && args.item.id;
                     var value;
                     for (var i = 0; i < bulletListTypeItems.length; i++) {
@@ -411,12 +423,12 @@ this.default = function() {
                             break;
                         }
                     }
-                        if (value && headlessEditor.can().toggleBulletList({ listStyleType: value })) {
+                    if (value && headlessEditor.can().toggleBulletList({ listStyleType: value })) {
                         headlessEditor.commands.toggleBulletList({ listStyleType: value });
                     }
                     refresh();
                 },
-                close: function() {
+                close: function () {
                     headlessEditor.focusView();
                 }
             })
@@ -428,54 +440,64 @@ this.default = function() {
         { id: 'unlink', prefixIcon: 'e-icons e-link-remove', tooltipText: 'Remove Link', align: 'Left' },
         { type: 'Separator', align: 'Left' },
         { id: 'insertImage', prefixIcon: 'e-icons e-image', align: 'Left', tooltipText: 'Insert Image' },
-        { id: 'image', type: 'Button', disabled: true, tooltipText: 'Edit Image', align: 'Left', template: new ej.splitbuttons.DropDownButton({
-            created: createdImageMenu,
-            target: '#image-menu-items', iconCss: 'e-icons e-replace', iconPosition: 'Left', cssClass: 'e-headless-dropdown'
-        }) },
+        {
+            id: 'image', type: 'Button', disabled: true, tooltipText: 'Edit Image', align: 'Left', template: new ej.splitbuttons.DropDownButton({
+                created: createdImageMenu,
+                target: '#image-menu-items', iconCss: 'e-icons e-replace', iconPosition: 'Left', cssClass: 'e-headless-dropdown'
+            })
+        },
         { type: 'Separator', align: 'Left' },
         /* Tables */
         { id: 'insertTable', prefixIcon: 'e-icons e-table', align: 'Left', tooltipText: 'Insert Table' },
-        { id: 'table', type: 'Button', disabled: true, tooltipText: 'Table Options', align: 'Left', template: new ej.splitbuttons.DropDownButton({
-            created: createdTableMenu,
-            target: '#table-menu-items', iconCss: 'e-icons e-table', iconPosition: 'Left', cssClass: 'e-headless-dropdown'
-        }) },
+        {
+            id: 'table', type: 'Button', disabled: true, tooltipText: 'Table Options', align: 'Left', template: new ej.splitbuttons.DropDownButton({
+                created: createdTableMenu,
+                target: '#table-menu-items', iconCss: 'e-icons e-table', iconPosition: 'Left', cssClass: 'e-headless-dropdown'
+            })
+        },
         { type: 'Separator', align: 'Left' },
         /* Blocks */
         { id: 'horizontalRule', prefixIcon: 'e-icons e-horizontal-line', tooltipText: 'Horizontal Line', align: 'Left' },
         { id: 'blockquote', prefixIcon: 'e-icons e-blockquote', tooltipText: 'Blockquote (Ctrl+Alt+Q)', align: 'Left' },
-        { id: 'callout', type: 'Button', tooltipText: 'Callout (Ctrl+Shift+C)', align: 'Left', template: new ej.splitbuttons.DropDownButton({
-            content: '', iconCss: 'e-icons e-callout', cssClass: 'e-headless-dropdown',
-            items: [{ id: 'info', text: 'Info', iconCss: 'e-icons e-circle-info' }, { id: 'warning', text: 'Warning', iconCss: 'e-icons e-warning' }, { id: 'error', text: 'Error', iconCss: 'e-icons e-circle-close' }, { id: 'success', text: 'Success', iconCss: 'e-icons e-circle-check' }, { id: 'note', text: 'Note', iconCss: 'e-icons e-notes' }, { id: 'tip', text: 'Tip', iconCss: 'e-icons e-objects' }],
-            select: function(args) { headlessEditor.commands.toggleCallout({ variant: args.item.id }); refresh(); },
-            close: function() { headlessEditor.focusView(); }
-        }) },
+        {
+            id: 'callout', type: 'Button', tooltipText: 'Callout (Ctrl+Shift+C)', align: 'Left', template: new ej.splitbuttons.DropDownButton({
+                content: '', iconCss: 'e-icons e-callout', cssClass: 'e-headless-dropdown',
+                items: [{ id: 'info', text: 'Info', iconCss: 'e-icons e-circle-info' }, { id: 'warning', text: 'Warning', iconCss: 'e-icons e-warning' }, { id: 'error', text: 'Error', iconCss: 'e-icons e-circle-close' }, { id: 'success', text: 'Success', iconCss: 'e-icons e-circle-check' }, { id: 'note', text: 'Note', iconCss: 'e-icons e-notes' }, { id: 'tip', text: 'Tip', iconCss: 'e-icons e-objects' }],
+                select: function (args) { headlessEditor.commands.toggleCallout({ variant: args.item.id }); refresh(); },
+                close: function () { headlessEditor.focusView(); }
+            })
+        },
         { id: 'codeBlock', prefixIcon: 'e-icons e-preformat-code', tooltipText: 'Code Block (Ctrl+Alt+C)', align: 'Left' },
         { type: 'Separator', align: 'Left' },
         /* Special structures */
-        { id: 'collapsible', type: 'Button', tooltipText: 'Collapsible Heading', align: 'Left', template: new ej.splitbuttons.DropDownButton({
-            content: 'Collapsible', cssClass: 'e-headless-dropdown',
-            items: [{ id: 'collapsible-paragraph', text: 'Collapsible Paragraph', iconCss: 'e-icons e-paragraph' }, { id: 'collapsible-h1', text: 'Collapsible Heading 1', iconCss: 'e-icons e-collapsible-heading-1' }, { id: 'collapsible-h2', text: 'Collapsible Heading 2', iconCss: 'e-icons e-collapsible-heading-2' }, { id: 'collapsible-h3', text: 'Collapsible Heading 3', iconCss: 'e-icons e-collapsible-heading-3' }, { id: 'collapsible-h4', text: 'Collapsible Heading 4', iconCss: 'e-icons e-collapsible-heading-4' }],
-            select: function(args) {
-                if (args.item.id === 'collapsible-paragraph') { headlessEditor.commands.toggleCollapsible({ triggerType: 'paragraph' }); }
-                else { headlessEditor.commands.toggleCollapsible({ triggerType: 'heading', level: Number(args.item.id.replace('collapsible-h', '')) }); }
-                refresh();
-            },
-            close: function() { headlessEditor.focusView(); }
-        }) },
+        {
+            id: 'collapsible', type: 'Button', tooltipText: 'Collapsible Heading', align: 'Left', template: new ej.splitbuttons.DropDownButton({
+                content: 'Collapsible', cssClass: 'e-headless-dropdown',
+                items: [{ id: 'collapsible-paragraph', text: 'Collapsible Paragraph', iconCss: 'e-icons e-paragraph' }, { id: 'collapsible-h1', text: 'Collapsible Heading 1', iconCss: 'e-icons e-collapsible-heading-1' }, { id: 'collapsible-h2', text: 'Collapsible Heading 2', iconCss: 'e-icons e-collapsible-heading-2' }, { id: 'collapsible-h3', text: 'Collapsible Heading 3', iconCss: 'e-icons e-collapsible-heading-3' }, { id: 'collapsible-h4', text: 'Collapsible Heading 4', iconCss: 'e-icons e-collapsible-heading-4' }],
+                select: function (args) {
+                    if (args.item.id === 'collapsible-paragraph') { headlessEditor.commands.toggleCollapsible({ triggerType: 'paragraph' }); }
+                    else { headlessEditor.commands.toggleCollapsible({ triggerType: 'heading', level: Number(args.item.id.replace('collapsible-h', '')) }); }
+                    refresh();
+                },
+                close: function () { headlessEditor.focusView(); }
+            })
+        },
         { type: 'Separator', align: 'Left' },
         /* Cleanup & Export */
         { id: 'clearFormat', prefixIcon: 'e-icons e-clear-format', tooltipText: 'Clear Format', align: 'Left' },
-        { id: 'export', type: 'Button', tooltipText: 'Export', align: 'Left', template: new ej.splitbuttons.DropDownButton({
-            content: '', iconCss: 'e-icons e-export', cssClass: 'e-headless-dropdown',
-            items: [{ id: 'export-html', text: 'Export as HTML' }, { id: 'export-text', text: 'Export as Text' }, { id: 'export-json', text: 'Export as JSON' }],
-            select: function(args) { onExportMenuSelect(args); }
-        }) }
+        {
+            id: 'export', type: 'Button', tooltipText: 'Export', align: 'Left', template: new ej.splitbuttons.DropDownButton({
+                content: '', iconCss: 'e-icons e-export', cssClass: 'e-headless-dropdown',
+                items: [{ id: 'export-html', text: 'Export as HTML' }, { id: 'export-text', text: 'Export as Text' }, { id: 'export-json', text: 'Export as JSON' }],
+                select: function (args) { onExportMenuSelect(args); }
+            })
+        }
     ];
     var toolbar = new ej.navigations.Toolbar({
         items: toolbarItems,
         width: '100%',
         overflowMode: 'MultiRow',
-        clicked: function(args) {
+        clicked: function (args) {
             switch (args.item.id) {
                 case 'undo':
                     headlessEditor.commands.undo();
@@ -579,15 +601,17 @@ this.default = function() {
         if (!headlessEditor) {
             return;
         }
-        var activeMarks = headlessEditor.getActiveMarks();
+        var activeMarks = new Set(headlessEditor.getSelectionContext().marks
+            .filter(function (mark) { return mark.state === 'active'; })
+            .map(function (mark) { return mark.type; }));
         var markButtonMap = {
-            'bold': 'bold', 'italic': 'italic','underline': 'underline','strikethrough': 'strikethrough',
+            'bold': 'bold', 'italic': 'italic', 'underline': 'underline', 'strikethrough': 'strikethrough',
             'inlineCode': 'code', 'link': 'link', 'superscript': 'superscript', 'subscript': 'subscript'
         };
         var blockButtonMap = {
-            'blockquote': 'blockquote','callout': 'callout','collapsible': 'collapsible','codeBlock': 'codeBlock'
+            'blockquote': 'blockquote', 'callout': 'callout', 'collapsible': 'collapsible', 'codeBlock': 'codeBlock'
         };
-        var updateButtonState = function(itemId, isActive) {
+        var updateButtonState = function (itemId, isActive) {
             var btn = document.querySelector('.e-toolbar button[id="' + itemId + '"]');
             if (!btn) {
                 return;
@@ -606,7 +630,7 @@ this.default = function() {
         }
         if (toolbar && toolbar.items && headlessEditor) {
             var cmds = headlessEditor.can();
-            var setToolbarItemEnabled = function(element, enabled) {
+            var setToolbarItemEnabled = function (element, enabled) {
                 var toolbarItem = element && element.closest ? element.closest('.e-toolbar-item') : null;
                 if (toolbarItem) {
                     toolbar.enableItems(toolbarItem, enabled);
@@ -632,9 +656,8 @@ this.default = function() {
             if (tableMenu) {
                 tableMenu.setProperties({ disabled: !inTable });
             }
-            var img = (headlessEditor.getSelectedImage && headlessEditor.getSelectedImage()) ||
-                (headlessEditor.getSelectedNode && headlessEditor.getSelectedNode());
-            var imageType = img && img.node && img.node.type;
+            var selectedNode = headlessEditor.getSelectedNode && headlessEditor.getSelectedNode();
+            var imageType = selectedNode && selectedNode.node && selectedNode.node.type;
             imageType = imageType && imageType.name ? imageType.name : imageType;
             var isImage = imageType === 'image' || imageType === 'imageInline';
             var imageHost = document.getElementById('image-menu-items');
@@ -705,40 +728,22 @@ this.default = function() {
                 headlessEditor.commands.toggleHeaderColumn();
                 break;
             case 'cell-align-left':
-                headlessEditor.commands.setCellAttribute({
-                    attribute: 'align',
-                    value: 'left'
-                });
+                headlessEditor.commands.setCellAttributes({align : 'left'});
                 break;
             case 'cell-align-center':
-                headlessEditor.commands.setCellAttribute({
-                    attribute: 'align',
-                    value: 'center'
-                });
+                headlessEditor.commands.setCellAttributes({align:'center'});
                 break;
             case 'cell-align-right':
-                headlessEditor.commands.setCellAttribute({
-                    attribute: 'align',
-                    value: 'right'
-                });
+                headlessEditor.commands.setCellAttributes({align:'right'});
                 break;
             case 'cell-valign-top':
-                headlessEditor.commands.setCellAttribute({
-                    attribute: 'verticalAlign',
-                    value: 'top'
-                });
+                headlessEditor.commands.setCellAttributes({verticalAlign:'top'});
                 break;
             case 'cell-valign-middle':
-                headlessEditor.commands.setCellAttribute({
-                    attribute: 'verticalAlign',
-                    value: 'middle'
-                });
+                headlessEditor.commands.setCellAttributes({verticalAlign:'middle'});
                 break;
             case 'cell-valign-bottom':
-                headlessEditor.commands.setCellAttribute({
-                    attribute: 'verticalAlign',
-                    value: 'bottom'
-                });
+                headlessEditor.commands.setCellAttributes({verticalAlign:'bottom'});
                 break;
             case 'table-delete':
                 headlessEditor.commands.deleteTable();
@@ -749,10 +754,7 @@ this.default = function() {
                     var attribute = parts[2];
                     var slug = parts.slice(3).join('-');
                     var value = cellColorValueBySlug[slug] != null ? cellColorValueBySlug[slug] : '';
-                    headlessEditor.commands.setCellAttribute({
-                        attribute: attribute,
-                        value: value
-                    });
+                    headlessEditor.commands.setCellAttributes({[attribute]: value});
                 }
                 break;
             }
@@ -764,9 +766,9 @@ this.default = function() {
             tableElement.innerHTML = '';
             tableMenu = new ej.navigations.Menu({
                 items: [{
-                text: 'Rows',
-                iconCss: 'e-icons e-insert-row-before',
-                items: [{
+                    text: 'Rows',
+                    iconCss: 'e-icons e-insert-row-before',
+                    items: [{
                         text: 'Insert Row Before',
                         id: 'table-row-before',
                         iconCss: 'e-icons e-insert-row-before'
@@ -781,12 +783,12 @@ this.default = function() {
                         id: 'table-row-delete',
                         iconCss: 'e-icons e-delete-row'
                     }
-                ]
-            },
-            {
-                text: 'Columns',
-                iconCss: 'e-icons e-insert-left',
-                items: [{
+                    ]
+                },
+                {
+                    text: 'Columns',
+                    iconCss: 'e-icons e-insert-left',
+                    items: [{
                         text: 'Insert Column Before',
                         id: 'table-col-before',
                         iconCss: 'e-icons e-insert-left'
@@ -801,12 +803,12 @@ this.default = function() {
                         id: 'table-col-delete',
                         iconCss: 'e-icons e-delete-column'
                     }
-                ]
-            },
-            {
-                text: 'Headers',
-                iconCss: 'e-icons e-table-header',
-                items: [{
+                    ]
+                },
+                {
+                    text: 'Headers',
+                    iconCss: 'e-icons e-table-header',
+                    items: [{
                         text: 'Toggle Header Row',
                         id: 'table-header-row',
                         iconCss: 'e-icons e-table-header'
@@ -816,12 +818,12 @@ this.default = function() {
                         id: 'table-header-col',
                         iconCss: 'e-icons e-columns'
                     }
-                ]
-            },
-            {
-                text: 'Cell Alignment',
-                iconCss: 'e-icons e-align-left',
-                items: [{
+                    ]
+                },
+                {
+                    text: 'Cell Alignment',
+                    iconCss: 'e-icons e-align-left',
+                    items: [{
                         text: 'Align Left',
                         id: 'cell-align-left',
                         iconCss: 'e-icons e-align-left'
@@ -836,12 +838,12 @@ this.default = function() {
                         id: 'cell-align-right',
                         iconCss: 'e-icons e-align-right'
                     }
-                ]
-            },
-            {
-                text: 'Cell Vertical Alignment',
-                iconCss: 'e-icons e-align-top',
-                items: [{
+                    ]
+                },
+                {
+                    text: 'Cell Vertical Alignment',
+                    iconCss: 'e-icons e-align-top',
+                    items: [{
                         text: 'Align Top',
                         id: 'cell-valign-top',
                         iconCss: 'e-icons e-align-top'
@@ -856,31 +858,31 @@ this.default = function() {
                         id: 'cell-valign-bottom',
                         iconCss: 'e-icons e-align-bottom'
                     }
-                ]
-            },
-            {
-                text: 'Background Color',
-                iconCss: 'e-icons e-highlight-color',
-                items: buildColorSubmenu('backgroundColor')
-            },
-            {
-                text: 'Text Color',
-                iconCss: 'e-icons e-font-color',
-                items: buildColorSubmenu('color')
-            },
-            {
-                text: 'Border Color',
-                iconCss: 'e-icons e-border-all',
-                items: buildColorSubmenu('borderColor')
-            },
-            {
-                text: 'Delete Table',
-                id: 'table-delete',
-                iconCss: 'e-icons e-trash'
-            }
-        ],
+                    ]
+                },
+                {
+                    text: 'Background Color',
+                    iconCss: 'e-icons e-highlight-color',
+                    items: buildColorSubmenu('backgroundColor')
+                },
+                {
+                    text: 'Text Color',
+                    iconCss: 'e-icons e-font-color',
+                    items: buildColorSubmenu('color')
+                },
+                {
+                    text: 'Border Color',
+                    iconCss: 'e-icons e-border-all',
+                    items: buildColorSubmenu('borderColor')
+                },
+                {
+                    text: 'Delete Table',
+                    id: 'table-delete',
+                    iconCss: 'e-icons e-trash'
+                }
+                ],
                 orientation: 'Vertical',
-                select: function(args) {
+                select: function (args) {
                     onTableMenuSelect(args);
                 }
             }, tableElement);
@@ -948,10 +950,10 @@ this.default = function() {
         if (filesDisplayEl) {
             filesDisplayEl.textContent = '';
         }
-        var getInsertButton = function() {
+        var getInsertButton = function () {
             return document.querySelector('#image-insert-dialog .e-primary');
         };
-        var updateInsertEnabled = function() {
+        var updateInsertEnabled = function () {
             var hasUrl = ((urlInput && urlInput.value) || '').trim().length > 0;
             var hasFiles = !!(fileInput && fileInput.files && fileInput.files.length > 0);
             var canInsert = (hasUrl && !hasFiles) || (!hasUrl && hasFiles);
@@ -964,13 +966,13 @@ this.default = function() {
             urlInput.oninput = updateInsertEnabled;
         }
         if (fileInput) {
-            fileInput.onchange = function() {
+            fileInput.onchange = function () {
                 var files = fileInput.files ? Array.from(fileInput.files) : [];
                 if (filesDisplayEl) {
                     if (files.length === 1) {
                         filesDisplayEl.textContent = files[0].name;
                     } else if (files.length > 1) {
-                        var names = files.map(function(f) {
+                        var names = files.map(function (f) {
                             return f.name;
                         }).join(', ');
                         filesDisplayEl.textContent = files.length + ' files selected: ' + names;
@@ -982,7 +984,7 @@ this.default = function() {
             };
         }
         if (browseBtn && fileInput) {
-            browseBtn.onclick = function() {
+            browseBtn.onclick = function () {
                 fileInput.value = '';
                 fileInput.click();
                 updateInsertEnabled();
@@ -1006,59 +1008,59 @@ this.default = function() {
                 Y: 'center'
             },
             target: document.body,
-            open: function() {
+            open: function () {
                 initImageDialogFileUI();
             },
             buttons: [{
-                    click: function() {
-                        var urlInput = document.getElementById('img-insert-url');
-                        var altInput = document.getElementById('img-insert-alt');
-                        var captionInput = document.getElementById('img-insert-caption');
-                        var fileInput = document.getElementById('img-insert-file-input');
-                        var alt = (altInput && altInput.value.trim()) || '';
-                        var caption = (captionInput && captionInput.value.trim()) || '';
-                        var urlSrc = (urlInput && urlInput.value.trim()) || '';
-                        var hasUrl = urlSrc.length > 0;
-                        var files = fileInput ? pickLocalImageFiles(fileInput) : [];
-                        var hasFiles = files.length > 0;
-                        if (!hasUrl && !hasFiles) {
-                            return;
-                        }
-                        if (hasUrl && hasFiles) {
-                            return;
-                        }
-                        if (hasUrl) {
-                            headlessEditor.commands.insertImage([{
-                                src: urlSrc,
-                                alt: alt,
-                                caption: caption,
-                                display: 'block',
-                                align: 'none',
-                                wrap: 'none'
-                            }]);
-                            imageInsertDialog.hide();
-                            return;
-                        }
-                        Promise.all(files.map(buildLocalImagePayload)).then(function(payloads) {
-                            headlessEditor.commands.insertImage(payloads.map(function(payload) {
-                                return Object.assign({}, payload, { caption: caption });
-                            }));
-                            imageInsertDialog.hide();
-                        });
-                    },
-                    buttonModel: {
-                        content: 'Insert',
-                        isPrimary: true
+                click: function () {
+                    var urlInput = document.getElementById('img-insert-url');
+                    var altInput = document.getElementById('img-insert-alt');
+                    var captionInput = document.getElementById('img-insert-caption');
+                    var fileInput = document.getElementById('img-insert-file-input');
+                    var alt = (altInput && altInput.value.trim()) || '';
+                    var caption = (captionInput && captionInput.value.trim()) || '';
+                    var urlSrc = (urlInput && urlInput.value.trim()) || '';
+                    var hasUrl = urlSrc.length > 0;
+                    var files = fileInput ? pickLocalImageFiles(fileInput) : [];
+                    var hasFiles = files.length > 0;
+                    if (!hasUrl && !hasFiles) {
+                        return;
                     }
-                },
-                {
-                    click: function() {
+                    if (hasUrl && hasFiles) {
+                        return;
+                    }
+                    if (hasUrl) {
+                        headlessEditor.commands.insertImage([{
+                            src: urlSrc,
+                            alt: alt,
+                            caption: caption,
+                            display: 'block',
+                            align: 'none',
+                            wrap: 'none'
+                        }]);
                         imageInsertDialog.hide();
-                    },
-                    buttonModel: {
-                        content: 'Cancel'
+                        return;
                     }
+                    Promise.all(files.map(buildLocalImagePayload)).then(function (payloads) {
+                        headlessEditor.commands.insertImage(payloads.map(function (payload) {
+                            return Object.assign({}, payload, { caption: caption });
+                        }));
+                        imageInsertDialog.hide();
+                    });
+                },
+                buttonModel: {
+                    content: 'Insert',
+                    isPrimary: true
                 }
+            },
+            {
+                click: function () {
+                    imageInsertDialog.hide();
+                },
+                buttonModel: {
+                    content: 'Cancel'
+                }
+            }
             ]
         });
         imageInsertDialog.appendTo(imageInsertHost);
@@ -1082,9 +1084,14 @@ this.default = function() {
         '  <div class="form-group"><label>Height</label><input id="img-update-height" class="e-input" type="number" min="0" placeholder="Auto"/></div>' +
         '</div>';
     function readSelectedImageAttrs() {
-        var selected = (headlessEditor.getSelectedImage && headlessEditor.getSelectedImage()) ||
-            (headlessEditor.getSelectedNode && headlessEditor.getSelectedNode());
-        return selected && selected.node && selected.node.attrs ? selected.node.attrs : null;
+        var selectedNode = headlessEditor.getSelectedNode && headlessEditor.getSelectedNode();
+        var node = selectedNode && selectedNode.node;
+        var imageType = node && node.type;
+        imageType = imageType && imageType.name ? imageType.name : imageType;
+        if ((imageType === 'image' || imageType === 'imageInline') && node && node.attrs) {
+            return node.attrs;
+        }
+        return null;
     }
     function readInputValue(id) {
         var element = document.getElementById(id);
@@ -1111,7 +1118,7 @@ this.default = function() {
             payload.src = url;
         }
         var update = pendingUpdateFile ? resolvePendingImageSource(pendingUpdateFile) : Promise.resolve(null);
-        update.then(function(src) {
+        update.then(function (src) {
             if (src) {
                 payload.src = src;
             }
@@ -1127,7 +1134,7 @@ this.default = function() {
         imagePropertiesDialog = new ej.popups.Dialog({
             header: 'Update Image', content: imagePropertiesDialogContent, width: '460px', isModal: true,
             showCloseIcon: true, closeOnEscape: true, visible: false, position: { X: 'center', Y: 'center' }, target: document.body,
-            beforeOpen: function() {
+            beforeOpen: function () {
                 var selected = readSelectedImageAttrs() || {};
                 setElementValue('img-update-url', typeof selected.src === 'string' ? selected.src : '');
                 setElementValue('img-update-alt', typeof selected.alt === 'string' ? selected.alt : '');
@@ -1135,15 +1142,15 @@ this.default = function() {
                 pendingUpdateFile = null;
                 setElementValue('img-update-file-name', '');
             },
-            open: function() {
+            open: function () {
                 var input = document.getElementById('img-update-file-input');
                 var button = document.getElementById('img-update-browse');
-                if (button && input) { button.onclick = function() { input.click(); }; }
-                if (input) { input.onchange = function() { pendingUpdateFile = input.files && input.files[0]; setElementValue('img-update-file-name', pendingUpdateFile ? pendingUpdateFile.name : ''); }; }
+                if (button && input) { button.onclick = function () { input.click(); }; }
+                if (input) { input.onchange = function () { pendingUpdateFile = input.files && input.files[0]; setElementValue('img-update-file-name', pendingUpdateFile ? pendingUpdateFile.name : ''); }; }
             },
             buttons: [
                 { click: applyImageProperties, buttonModel: { content: 'Save', isPrimary: true } },
-                { click: function() { imagePropertiesDialog.hide(); }, buttonModel: { content: 'Cancel' } }
+                { click: function () { imagePropertiesDialog.hide(); }, buttonModel: { content: 'Cancel' } }
             ]
         });
         imagePropertiesDialog.appendTo(imagePropertiesHost);
@@ -1155,14 +1162,14 @@ this.default = function() {
         imageDimensionsDialog = new ej.popups.Dialog({
             header: 'Image Dimensions', content: imageDimensionsDialogContent, width: '380px', isModal: true,
             showCloseIcon: true, closeOnEscape: true, visible: false, position: { X: 'center', Y: 'center' }, target: document.body,
-            beforeOpen: function() {
+            beforeOpen: function () {
                 var selected = readSelectedImageAttrs() || {};
                 setElementValue('img-update-width', typeof selected.width === 'number' ? String(selected.width) : '');
                 setElementValue('img-update-height', typeof selected.height === 'number' ? String(selected.height) : '');
             },
             buttons: [
-                { click: function() { headlessEditor.commands.setImageDimension({ width: Number(readInputValue('img-update-width')) || null, height: Number(readInputValue('img-update-height')) || null }); imageDimensionsDialog.hide(); }, buttonModel: { content: 'Save', isPrimary: true } },
-                { click: function() { imageDimensionsDialog.hide(); }, buttonModel: { content: 'Cancel' } }
+                { click: function () { headlessEditor.commands.setImageDimension({ width: Number(readInputValue('img-update-width')) || null, height: Number(readInputValue('img-update-height')) || null }); imageDimensionsDialog.hide(); }, buttonModel: { content: 'Save', isPrimary: true } },
+                { click: function () { imageDimensionsDialog.hide(); }, buttonModel: { content: 'Cancel' } }
             ]
         });
         imageDimensionsDialog.appendTo(imageDimensionsHost);
@@ -1173,9 +1180,9 @@ this.default = function() {
             imageElement.innerHTML = '';
             imageMenu = new ej.navigations.Menu({
                 items: [{
-                text: 'Align',
-                iconCss: 'e-icons e-align-left',
-                items: [{
+                    text: 'Align',
+                    iconCss: 'e-icons e-align-left',
+                    items: [{
                         text: 'Left',
                         id: 'image-align-left',
                         iconCss: 'e-icons e-align-left'
@@ -1190,12 +1197,12 @@ this.default = function() {
                         id: 'image-align-right',
                         iconCss: 'e-icons e-align-right'
                     }
-                ]
-            },
-            {
-                text: 'Wrap',
-                iconCss: 'e-icons e-left-wrap',
-                items: [{
+                    ]
+                },
+                {
+                    text: 'Wrap',
+                    iconCss: 'e-icons e-left-wrap',
+                    items: [{
                         text: 'Float Left',
                         id: 'image-wrap-left',
                         iconCss: 'e-icons e-left-wrap'
@@ -1205,39 +1212,39 @@ this.default = function() {
                         id: 'image-wrap-right',
                         iconCss: 'e-icons e-right-wrap'
                     }
-                ]
-            },
-            {
-                text: 'Display Mode',
-                iconCss: 'e-icons e-image',
-                items: [
-                    { text: 'Block', id: 'image-display-block' },
-                    { text: 'Inline', id: 'image-display-inline' }
-                ]
-            },
-            {
-                text: 'Dimensions',
-                id: 'image-dimensions',
-                iconCss: 'e-icons e-resize'
-            },
-            {
-                text: 'Add/Remove Caption',
-                id: 'image-caption',
-                iconCss: 'e-icons e-alt-text e-icons'
-            },
-            {
-                text: 'Update Image',
-                id: 'image-update',
-                iconCss: 'e-icons e-edit'
-            },
-            {
-                text: 'Delete Image',
-                id: 'image-delete',
-                iconCss: 'e-icons e-trash'
-            }
-        ],
+                    ]
+                },
+                {
+                    text: 'Display Mode',
+                    iconCss: 'e-icons e-image',
+                    items: [
+                        { text: 'Block', id: 'image-display-block' },
+                        { text: 'Inline', id: 'image-display-inline' }
+                    ]
+                },
+                {
+                    text: 'Dimensions',
+                    id: 'image-dimensions',
+                    iconCss: 'e-icons e-resize'
+                },
+                {
+                    text: 'Add/Remove Caption',
+                    id: 'image-caption',
+                    iconCss: 'e-icons e-alt-text e-icons'
+                },
+                {
+                    text: 'Update Image',
+                    id: 'image-update',
+                    iconCss: 'e-icons e-edit'
+                },
+                {
+                    text: 'Delete Image',
+                    id: 'image-delete',
+                    iconCss: 'e-icons e-trash'
+                }
+                ],
                 orientation: 'Vertical',
-                select: function(args) {
+                select: function (args) {
                     onImageMenuSelect(args);
                 }
             }, imageElement);
@@ -1336,7 +1343,7 @@ this.default = function() {
     if (exportElement) {
         new ej.navigations.Menu({
             items: exportMenuItems,
-            select: function(args) {
+            select: function (args) {
                 onExportMenuSelect(args);
             }
         }, exportElement);
@@ -1352,7 +1359,7 @@ this.default = function() {
                     return result;
                 }
             }
-        } catch (_e) {}
+        } catch (_e) { }
         return '';
     }
 
@@ -1382,46 +1389,46 @@ this.default = function() {
                 isModal: true,
                 visible: false,
                 buttons: [{
-                        buttonModel: {
-                            content: 'Cancel'
-                        },
-                        click: function() {
-                            if (linkDialog) {
-                                linkDialog.hide();
-                            }
-                        }
+                    buttonModel: {
+                        content: 'Cancel'
                     },
-                    {
-                        buttonModel: {
-                            content: 'Insert',
-                            isPrimary: true
-                        },
-                        click: function() {
-                            var textElement = document.getElementById('link-text');
-                            var urlElement = document.getElementById('link-url');
-                            var titleElement = document.getElementById('link-title');
-                            var text = (textElement && textElement.value.trim()) || '';
-                            var url = (urlElement && urlElement.value.trim()) || '';
-                            var title = (titleElement && titleElement.value.trim()) || '';
-                            if (!url) {
-                                return;
-                            }
-                            headlessEditor.commands.setLink({
-                                href: url,
-                                title: title || undefined,
-                                displayText: text || url
-                            });
-                            if (linkDialog) {
-                                linkDialog.hide();
-                            }
+                    click: function () {
+                        if (linkDialog) {
+                            linkDialog.hide();
                         }
                     }
+                },
+                {
+                    buttonModel: {
+                        content: 'Insert',
+                        isPrimary: true
+                    },
+                    click: function () {
+                        var textElement = document.getElementById('link-text');
+                        var urlElement = document.getElementById('link-url');
+                        var titleElement = document.getElementById('link-title');
+                        var text = (textElement && textElement.value.trim()) || '';
+                        var url = (urlElement && urlElement.value.trim()) || '';
+                        var title = (titleElement && titleElement.value.trim()) || '';
+                        if (!url) {
+                            return;
+                        }
+                        headlessEditor.commands.setLink({
+                            href: url,
+                            title: title || undefined,
+                            displayText: text || url
+                        });
+                        if (linkDialog) {
+                            linkDialog.hide();
+                        }
+                    }
+                }
                 ]
             });
             linkDialog.appendTo('#link-dialog');
             var textInput = document.getElementById('link-text');
             var urlInput = document.getElementById('link-url');
-            var updateInsertEnabled = function() {
+            var updateInsertEnabled = function () {
                 var urlVal = ((urlInput && urlInput.value) || '').trim();
                 var enabled = urlVal.length > 0;
                 var insertBtn = document.querySelector('#link-dialog .e-primary');

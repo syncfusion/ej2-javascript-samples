@@ -36,6 +36,7 @@ this.default = function () {
         diagram.dataBind();
     }
     //Initializes diagram control
+    var diagramCreated = false;
     var diagram = new ej.diagrams.Diagram({
         width: '100%', height: 580,
         //Configrues hierarchical tree layout
@@ -71,7 +72,15 @@ this.default = function () {
         //Disables all interactions except zoom/pan
         tool: ej.diagrams.DiagramTools.ZoomPan,
         snapSettings: { constraints: 0 },
-        created: function () { diagram.fitToPage({ mode: 'Width' }); }
+        created: function () {
+            diagramCreated = true;
+            diagram.fitToPage({ mode: 'Width' });
+        },
+        load: function () {
+            if (diagramCreated) {
+                setTimeout(function () { diagram.fitToPage(); }, 100);
+            }
+        }
     });
     diagram.appendTo('#diagram');
 

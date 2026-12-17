@@ -50,6 +50,7 @@ this.default = function () {
         column.children.push(getTextElement(node.data.endDate, 'Right', 70));
     }
     //Initializes diagram control
+    var diagramCreated = false;
     var diagram = new ej.diagrams.Diagram({
         width: '100%', height: '499px', snapSettings: { constraints: ej.diagrams.SnapConstraints.None },
         dataSourceSettings: {
@@ -70,8 +71,16 @@ this.default = function () {
         },
         //used to customize template of the node.
         setNodeTemplate: function (node) { return getNodeTemplate(node); },
-        tool: ej.diagrams.DiagramTools.ZoomPan
+        tool: ej.diagrams.DiagramTools.ZoomPan,
+        created: function () {
+            diagramCreated = true;
+            diagram.fitToPage();
+        },
+        load: function () {
+            if (diagramCreated) {
+                setTimeout(function () { diagram.fitToPage(); }, 100);
+            }
+        }
     });
     diagram.appendTo('#diagram');
-    diagram.fitToPage();
 };

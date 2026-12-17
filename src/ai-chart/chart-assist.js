@@ -2385,6 +2385,23 @@ this.default = function () {
         });
         return blocks;
     }
+    function getBlocksText(blocks) {
+        return blocks.filter(function (block) {
+            return block.blockType === 'text';
+        }).map(function (block) {
+            return block.content;
+        }).join('\n\n');
+    }
+    function writeResponseBlocks(writer, blocks) {
+        var text = getBlocksText(blocks);
+        writer.addPromptResponse(text, false);
+        blocks.filter(function (block) {
+            return block.blockType === 'tool';
+        }).forEach(function (block) {
+            writer.showUi({ type: block.toolName, data: block.props }, false);
+        });
+        writer.addPromptResponse(text, true);
+    }
     function cloneChartResponse(payload) {
         return JSON.parse(JSON.stringify(payload));
     }
@@ -3047,9 +3064,7 @@ this.default = function () {
                     ? `Exported "${(currentChartConfig === null || currentChartConfig === void 0 ? void 0 : currentChartConfig.title) || 'the latest chart'}" as ${exportRequest.type}.`
                     : 'Create or select a chart before exporting.'
             };
-            aiAssist === null || aiAssist === void 0 ? void 0 : aiAssist.addPromptResponse({
-                blocks: buildResponseBlocks(payload)
-            });
+            writeResponseBlocks(args.responseWriter, buildResponseBlocks(payload));
             appendSessionMessage(prompt, payload);
             return;
         }
@@ -3061,17 +3076,13 @@ this.default = function () {
                     ? 'Opened the print dialog for the latest chart.'
                     : 'Create or select a chart before printing.'
             };
-            aiAssist === null || aiAssist === void 0 ? void 0 : aiAssist.addPromptResponse({
-                blocks: buildResponseBlocks(payload)
-            });
+            writeResponseBlocks(args.responseWriter, buildResponseBlocks(payload));
             appendSessionMessage(prompt, payload);
             return;
         }
         try {
             var payload = await fetchChartConfig(prompt);
-            aiAssist === null || aiAssist === void 0 ? void 0 : aiAssist.addPromptResponse({
-                blocks: buildResponseBlocks(payload)
-            });
+            writeResponseBlocks(args.responseWriter, buildResponseBlocks(payload));
             appendSessionMessage(prompt, payload);
         }
         catch (error) {
@@ -3085,9 +3096,7 @@ this.default = function () {
                 CHART: false,
                 Text: `AI service error: ${message}`
             };
-            aiAssist === null || aiAssist === void 0 ? void 0 : aiAssist.addPromptResponse({
-                blocks: buildResponseBlocks(payload)
-            });
+            writeResponseBlocks(args.responseWriter, buildResponseBlocks(payload));
             appendSessionMessage(prompt, payload);
         }
     }
@@ -3139,6 +3148,21 @@ this.default = function () {
             };
         }
     }
+    var toolUIRenderCount = 0;
+    function createToolUITemplate(template, handler) {
+        return function (ctx) {
+            toolUIRenderCount += 1;
+            var toolUIId = 'tool-ui-' + toolUIRenderCount;
+            var args = (ctx && ctx.data) || {};
+            window.setTimeout(function () {
+                var container = document.querySelector('[data-tool-ui-id="' + toolUIId + '"]');
+                if (container) {
+                    handler(container, args);
+                }
+            }, 0);
+            return '<div data-tool-ui-id="' + toolUIId + '">' + template + '</div>';
+        };
+    }
     function createAIAssist(messages = []) {
         var host = document.getElementById('ai-assist-container');
         if (host) {
@@ -3147,7 +3171,7 @@ this.default = function () {
         var restoredPrompts = messages.map(function (message) {
             return {
                 prompt: message.prompt,
-                blocks: buildResponseBlocks(message.payload)
+                response: getBlocksText(buildResponseBlocks(message.payload))
             };
         });
         aiAssist = new ej.interactivechat.AIAssistView({
@@ -3190,21 +3214,15 @@ this.default = function () {
                     }
                 ]
             },
-            promptRequest: onPromptRequest
-        });
-        aiAssist.registerToolUI({
-            toolName: 'change-summary-tool',
-            template: [
+            promptRequest: onPromptRequest,
+            uiTemplates: {
+                'change-summary-tool': createToolUITemplate([
                 '<div class="change-summary-container">',
                 '  <strong>Changes applied</strong>',
                 '  <ul class="change-summary-list"></ul>',
                 '</div>'
-            ].join(''),
-            handler: onChangeSummaryToolHandler
-        });
-        aiAssist.registerToolUI({
-            toolName: 'code-tool',
-            template: [
+            ].join(''), onChangeSummaryToolHandler),
+                'code-tool': createToolUITemplate([
                 '<div class="generated-code-container">',
                 '  <div class="generated-code-header">',
                 '    <div class="generated-code-heading">',
@@ -3223,12 +3241,8 @@ this.default = function () {
                 '  </div>',
                 '  <pre class="generated-code-wrapper" role="tabpanel"><code class="generated-code"></code></pre>',
                 '</div>'
-            ].join(''),
-            handler: onCodeToolHandler
-        });
-        aiAssist.registerToolUI({
-            toolName: 'chart-tool',
-            template: [
+            ].join(''), onCodeToolHandler),
+                'chart-tool': createToolUITemplate([
                 '<div class="generated-chart-container">',
                 '  <div class="generated-chart-header">',
                 '    <strong>Chart preview</strong>',
@@ -3248,8 +3262,8 @@ this.default = function () {
                 '  <div class="chart-preview-status" role="status" aria-live="polite"></div>',
                 '  <div class="chart-tool-container"></div>',
                 '</div>'
-            ].join(''),
-            handler: onChartToolHandler
+            ].join(''), onChartToolHandler)
+            }
         });
         aiAssist.refresh = function () {
             if (!aiAssist || aiAssist.isDestroyed) {

@@ -3,7 +3,7 @@
     "directory": "headless-editor",
     "category": "File Viewers & Editors",
     "ftName": "HeadlessEditor",
-    "type": "preview",
+    "type": "update",
     "samples": [{
             "url": "basic-editing",
             "name": "Basic Editing",
@@ -26,6 +26,7 @@
             "url": "full-featured-editing",
             "name": "Full-Featured Editing",
             "category": "Headless Editor",
+            "type": "update",
             "api": {
                 "HeadlessEditor": ["content"]
             },

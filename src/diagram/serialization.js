@@ -178,14 +178,11 @@ this.default = function () {
             }
             else if (args.item.text === 'Load') {
                 document.getElementsByClassName('e-file-select-wrap')[0].querySelector('button').click();
-            } else if (args.item.id === 'palette-icon') {
-                openPalette();
             } else {
                 download(diagram.saveDiagram());
             }
         },
         items: [
-            { id: 'palette-icon', prefixIcon: 'e-ddb-icons2 e-toggle-palette', align: 'Right' },
             { text: 'New', tooltipText: 'New', prefixIcon: 'e-icons e-plus' },
             { type: 'Separator' }, { text: 'Save', tooltipText: 'Save', prefixIcon: 'e-icons e-save' },
             { type: 'Separator' }, { text: 'Load', tooltipText: 'Load', prefixIcon: 'e-icons e-folder-open' }
@@ -224,6 +221,7 @@ this.default = function () {
         width: '100%', height: '645px', symbolHeight: 60, symbolWidth: 60,
     });
     palette.appendTo('#symbolpalette');
+    document.getElementById('palette-icon').addEventListener('click', openPalette, false);
     var uploadObj = new ej.inputs.Uploader({
         asyncSettings: {
             saveUrl: 'https://services.syncfusion.com/js/production/api/FileUploader/Save',

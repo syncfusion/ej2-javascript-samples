@@ -44,6 +44,7 @@ this.default = function () {
                 dialogContent.appendChild(contentDiv);
 
                 editorObj = new ej.richtexteditorui.RichTextEditorUI({
+                    height: 166,
                     placeholder: 'Write your message...',
                     toolbarSettings: {
                         items: [
@@ -51,15 +52,24 @@ this.default = function () {
                             'Italic',
                             'Underline',
                             '|',
+                            'FontColor', 'BackgroundColor',  '|',
                             'Formats',
                             'BulletFormatList',
                             'NumberFormatList',
+                            'Checklist',
                             '|',
                             'Link',
+                            'Image', 'Table', '|',
                             'Undo',
                             'Redo'
                         ]
-                    }
+                    },
+                    dialogSettings: {
+                        modalMode: ej.richtexteditorui.ModalMode.Auto,
+                        target: 'body',
+                        zIndex: 10001
+                    },
+                    extensions: [ej.richtexteditorui.basicExtension, ej.richtexteditorui.backgroundColorExtension, ej.richtexteditorui.fontColorExtension, ej.richtexteditorui.checklistExtension, ej.richtexteditorui.imageExtension, ej.richtexteditorui.tableExtension]
                 });
 
                 editorObj.appendTo('#dialogEditorContent');

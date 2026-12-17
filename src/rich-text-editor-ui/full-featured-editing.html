@@ -16,6 +16,22 @@
         configurations are used:
     </p>
 
+    <p>The <code>SourceCode</code> toolbar item switches between the editor and the HTML source code view.
+        The <code>VersionHistory</code> toolbar item opens the History panel, where you can save the current revision and restore an earlier version.
+        The <code>FullScreen</code> toolbar item expands the editor to fill the screen and restores its
+        previous size when toggled again.</p>
+
+    <p>
+        <strong>Enabling Extensions</strong><br>
+        Every feature is provided as an extension, and the extensions are loaded through the
+        <code>extensions</code> collection of the editor. The editor is configured using the
+        <code>standardExtension</code> preset, which provides a comprehensive set of commonly used
+        editing, formatting, and content insertion features. Additional feature can be enabled by configuring the
+        required extensions
+        based on your application needs, such as Track Changes, Comments, Collaboration,
+        Version History, and other advanced editing capabilities.
+    </p>
+
     <ul>
         <li>
             <code>toolbarSettings.items</code> - Configures the toolbar with text
@@ -23,9 +39,22 @@
             and editing tools.
         </li>
         <li>
-            <code>slashCommandSettings.enable</code> - Enables Slash Command support,
-            allowing users to access editor commands by typing <code>/</code> within
-            the editor.
+            <code>quickToolbarSettings.text</code> - Configures the items shown in the quick
+            toolbar that appears when the text content is selected.
+        </li>
+        <li>
+            <code>clearFormatSettings.clearInlineFormat</code> - Removes inline marks such as bold,
+            italic, underline, strikethrough, font family, font size, font color and background color
+            when the Clear Format command is executed.
+        </li>
+        <li>
+            <code>clearFormatSettings.clearBlockFormat</code> - Normalizes eligible block nodes,
+            such as headings, blockquotes, alignment, indentation and lists, back to the default
+            paragraph.
+        </li>
+        <li>
+            <code>clearFormatSettings.clearProtectedFormat</code> - Also removes the marks that are
+            normally preserved by the Clear Format command, such as hyperlinks.
         </li>
         <li>
             <code>imageSettings.uploadUrl</code> - Specifies the server URL used to
@@ -62,7 +91,11 @@
             and background color options.
         </li>
         <li>
-            <code>Lists</code> - Provides bulleted and numbered list options.
+            <code>Line Height</code> - Sets the line spacing of the selected
+            content using the <code>LineHeight</code> dropdown.
+        </li>
+        <li>
+            <code>Lists</code> - Provides bulleted, numbered, and checklist options.
         </li>
         <li>
             <code>Content Insertion</code> - Allows users to insert links, images,
@@ -80,12 +113,30 @@
             <code>Editing</code> - Provides Undo, Redo, and Clear Format operations.
         </li>
         <li>
+            <code>Document Operations</code> - Provides options to print the editor content, view its underlying HTML source
+            code, and expand the editor to full screen.
+        </li>
+        <li>
             <code>Additional Content</code> - Provides options for inserting
-            horizontal lines, quotes, and code blocks.
+            horizontal lines, quotes, code blocks, and callouts.
         </li>
         <li>
             <code>Case Conversion</code> - Converts selected text to lowercase
             or uppercase.
         </li>
     </ul>
+    <p><strong>Mention Support</strong></p>
+    <p>
+        The <code>mentionSettings</code> property configures the mention feature using
+        a custom user data source. Users can search and insert mentions from the
+        suggestion list, which displays user names and avatars through a customized
+        item template.
+    </p>
+
+    <p>
+        The <code>TrackChanges</code> toolbar item, placed after the Comments items, records insertions, deletions,
+        replacements, and formatting changes as pending changes. The <code>trackChangesSettings</code> property identifies
+        the author. Tracking starts off and is turned on from the TrackChanges toolbar item. Each change can be accepted or
+        discarded from the Changes panel.
+    </p>
 </div>

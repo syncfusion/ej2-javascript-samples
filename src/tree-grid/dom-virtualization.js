@@ -81,18 +81,19 @@ var flagSvg = '';
 '</div>';
 };
 
-    if (!Window.domVirtualizationData) {
+       if (!Window.domVirtualizationData) {
         if (typeof (window.domVirtualizationDataSource) === 'function') {
             window.domVirtualizationDataSource();
         }
     }
-    
 
     var treegrid = new ej.treegrid.TreeGrid({
         dataSource: window.domVirtualizationData,
         treeColumnIndex: 2,
         idMapping: 'ItemID',
         parentIdMapping: 'ParentItemID',
+        filterSettings: { type: 'CheckBox' },
+        allowFiltering: true,
         allowSorting: true,
         enableVirtualization: true,
         enableDomVirtualization: true,

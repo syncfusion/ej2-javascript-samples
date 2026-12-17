@@ -7,8 +7,8 @@
 <style>
 
 .mermaid-aiassistview {
-    height: 600px;
-    width: 60vw;
+    height: 620px;
+    width: 70vw;
     margin: 0 auto;
 }
 
@@ -33,8 +33,9 @@
 </style>
 
 <div id="action-description">
-    <p>This sample demonstrates the integration of the AI AssistView with Mermaid diagram rendering. The generated Mermaid diagrams are rendered directly within the response for visualizations.</p>
+    <p>This sample demonstrates Mermaid diagrams in AI AssistView. Ask for a diagram or pick a suggestion, and a mermaid block in the answer is rendered in the response.</p>
 </div>
 <div id="description">
-    <p>In this example, the <a target="_blank" href="https://ej2.syncfusion.com/javascript/documentation/api/ai-assistview#bannertemplate">bannerTemplate</a> customizes the banner content, and <a target="_blank" href="https://ej2.syncfusion.com/javascript/documentation/api/ai-assistview#toolbarsettings">toolbarSettings</a> adds a right-aligned <code>Refresh</code> button. The <a target="_blank" href="https://ej2.syncfusion.com/javascript/documentation/api/ai-assistview#promptsuggestions">promptSuggestions</a> provide quick-start diagram examples, and <a target="_blank" href="https://ej2.syncfusion.com/javascript/documentation/api/ai-assistview#promptrequest">promptRequest</a> handles user prompts using a system prompt that guides AI responses. The sample generates Mermaid diagram code and renders it using the <code>Mermaid</code> library, supporting six diagram types: <strong>Flowchart</strong>, <strong>Sequence Diagram</strong>, <strong>Class Diagram</strong>, <strong>State Diagram</strong>, <strong>Entity-Relationship Diagram</strong>, and <strong>XY Chart</strong>.</p>
+    <p>In this example, <a target="_blank" href="https://ej2.syncfusion.com/javascript/documentation/api/ai-assistview#promptrequest">promptRequest</a> sends the prompt with a system prompt that asks for Mermaid. The sample then replaces each <code>mermaid</code> code block with SVG from the Mermaid library before calling <code>addPromptResponse</code>. <code>stopRespondingClick</code> aborts the request.</p>
+    <p><a target="_blank" href="https://ej2.syncfusion.com/javascript/documentation/api/ai-assistview#bannertemplate">bannerTemplate</a> customizes the banner, and <a target="_blank" href="https://ej2.syncfusion.com/javascript/documentation/api/ai-assistview#promptsuggestions">promptSuggestions</a> offers diagram examples. <code>conversationStorage</code> set to <code>Memory</code> keeps the conversation for the session.</p>
 </div>

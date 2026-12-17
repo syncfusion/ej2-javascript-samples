@@ -24,7 +24,7 @@ this.default = function () {
         },
         columns: [
             { field: 'TaskID', headerText: 'Task ID', visible: false },
-            { field: 'SerialNumber', headerText: 'S.No', width: '100px', allowFiltering: false },
+            { field: 'SerialNumber', headerText: 'S.No', width: '100px'  },
             { field: 'TaskName', headerText: 'Task Name', allowReordering: false, width: '280px'  },
             { field: 'StartDate', headerText: 'Start Date', width: '140px'  },
             { field: 'Predecessor', headerText: 'Predecessor', width: '190px' },

@@ -1,0 +1,323 @@
+<div class="col-lg-8 control-section" style="width: 64%">
+    <style>
+        .column-style {
+            display: table;
+            height: 35px;
+            padding-right: 4px;
+            padding-left: 0px;
+            width: calc((100% - 12px) / 3);
+        }
+
+        .row {
+            margin-left: 0px;
+            margin-right: 0px;
+        }
+
+        .row-header {
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .labelstyle {
+            padding-top: 10px;
+            float: left;
+            padding-right: 10px
+        }
+
+        .propertystyle {
+            padding-top: 22px;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .sb-child-row {
+            margin-top: 8px;
+        }
+
+        .center {
+            margin-left: 14px;
+            margin-right: 17px;
+            margin-top: 14px;
+            min-width: 280px;
+            width: auto;
+            border: 2px solid lightgray;
+            min-height: 40%;
+            padding-top: 35px;
+        }
+
+        .rightProperty {
+            margin-top: 10px;
+            width: 16.66666667%;
+            float: left;
+            position: relative;
+            min-height: 1px;
+            padding-right: 15px;
+            padding-left: 15px;
+        }
+
+        .textProperty {
+            width: 81%;
+            padding-left: 0px;
+            padding-right: 0;
+            float: left;
+            position: relative;
+            min-height: 1px;
+        }
+
+        .sb-mobile-prop-pane .svgTextClass {
+            width: 40px;
+            padding-left: 24px;
+        }
+
+        .svgTextClass {
+            width: 100px;
+            float: left;
+            position: relative;
+            min-height: 1px;
+            padding-right: 15px;
+            padding-left: 15px;
+        }
+
+        .sb-mobile-prop-pane .rightProperty {
+            padding-left: 2px;
+        }
+
+        .sb-mobile-prop-pane .textPropertyClass {
+            padding-left: 30px;
+        }
+
+        .sb-mobile-prop-pane .textProperty {
+            padding-left: 30px;
+            width: 77%
+        }
+
+        .textPropertyClass {
+            width: 83.33333333%;
+            float: left;
+            padding-left: 0px;
+            position: relative;
+            min-height: 1px;
+            padding-right: 15px;
+        }
+
+        .allowedText {
+            margin-left: 14px;
+            margin-right: 17px;
+            margin-top: 14px;
+            width: auto;
+            height: auto;
+        }
+
+        .errorMessage {
+            margin-left: 14px;
+            margin-right: 17px;
+            margin-top: 14px;
+            width: auto;
+            height: auto;
+        }
+
+        .top {
+            margin-top: 10px;
+        }
+
+        .centercontrol {
+            margin: auto;
+            width: 400px;
+            height: 300px;
+        }
+
+        .barcode-panel-left {
+            padding-left: 0px;
+        }
+
+        @media (max-width: 550px) {
+            .sb-mobile-right-pane {
+                width: 100% !important;
+            }
+
+            .e-sidebar.e-right.e-open, .e-sidebar.e-left.e-open {
+                width: 85% !important;
+            }
+        }
+
+    </style>
+    <div class="content-wrapper" style="width: 100%; height: 500px;">
+        <div class='center'>
+            <div class='centercontrol' id="barcode_pdf417"></div>
+        </div>
+        <p id="symbol-info" class="symbol-info" role="status"></p>
+        <div id="invalid-message" role="alert"></div>
+    </div>
+    <style>
+        .symbol-info {
+            margin: 12px 0 0;
+            min-height: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        #invalid-message {
+            display: none;
+            margin-top: 12px;
+            padding: 8px 10px;
+            border-radius: 4px;
+            color: #d9534f;
+            background: #fce8e6;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        #invalid-message.visible {
+            display: block;
+        }
+    </style>
+</div>
+
+<div class="col-lg-4 property-section" style="padding-right: 0px; min-width: 36%;">
+    <div class="property-panel-header">
+        Properties
+    </div>
+    <div id="propertypanel_pdf417" class="e-remove-selection">
+        <div class="property-section-content">
+            <div class="row sb-child-row">
+                <div class="col-xs-2 top barcode-panel-left">
+                    Value
+                </div>
+                <div class="col-xs-10 barcode-panel-left">
+                    <div id='barcodevaluediv_pdf417'>
+                        <input type="text" id="barcodeValue_pdf417" class="form-control" />
+                    </div>
+                </div>
+            </div>
+            <div class="row sb-child-row" style="padding-bottom: 10px">
+                <div>
+                    <div class="col-xs-2 top barcode-panel-left">
+                        Width
+                    </div>
+                    <div class="col-xs-4 barcode-panel-left">
+                        <input type="text" id='width_pdf417' />
+                    </div>
+                </div>
+                <div>
+                    <div class="col-xs-2 top barcode-panel-left">
+                        Height
+                    </div>
+                    <div class="col-xs-4 barcode-panel-left">
+                        <input type="text" id='height_pdf417' />
+                    </div>
+                </div>
+            </div>
+            <div class="row sb-child-row">
+                <div class="col-xs-4 top barcode-panel-left">
+                    Size Mode
+                </div>
+                <div class="col-xs-8 barcode-panel-left">
+                    <input type="text" id="sizeMode_pdf417" />
+                </div>
+            </div>
+            
+            <div class="row sb-child-row">
+                <div class="col-xs-4 top barcode-panel-left">
+                    XDimension
+                </div>
+                <div class="col-xs-8 barcode-panel-left">
+                    <input type="text" id="xDimension_pdf417" />
+                </div>
+            </div>
+            <div class="row sb-child-row" style="padding-top: 10px">
+                <div>
+                    <div class="col-xs-2 top barcode-panel-left">
+                        Rows
+                    </div>
+                    <div class="col-xs-4 barcode-panel-left">
+                        <input type="text" id='rows_pdf417' />
+                    </div>
+                </div>
+                <div>
+                    <div class="col-xs-2 top barcode-panel-left">
+                        Columns
+                    </div>
+                    <div class="col-xs-4 barcode-panel-left">
+                        <input type="text" id='columns_pdf417' />
+                    </div>
+                </div>
+            </div>
+
+            <div class="row sb-child-row" style="padding-top: 10px;">
+                <div class="col-xs-3 top barcode-panel-left">Display Text</div>
+                <div class="col-xs-9 barcode-panel-left">
+                    <input id='displayText_pdf417' />
+                </div>
+            </div>
+            <div class="row sb-child-row" style="padding-top: 10px;">
+                <div class="col-xs-6 barcode-panel-left">
+                    <div class="col-xs-12 barcode-panel-left">
+                        <input type="checkbox" id="textVisibility_pdf417" unchecked="false">
+                        <div style="display: inline-block; vertical-align: middle; padding-left: 4px;">Text Visibility</div>
+                    </div>
+                </div>
+                <div class="col-xs-6 barcode-panel-left">
+                    <div class="col-xs-12 barcode-panel-left">
+                        <input type="checkbox" id="isCompact_pdf417" unchecked="false">
+                        <div style="display: inline-block; vertical-align: middle; padding-left: 4px;">Is Compact</div>
+                    </div>
+                </div>
+            </div>
+            <div class="row sb-child-row">
+                <div style="padding-top: 10px;">
+                    <div class="col-xs-3 barcode-panel-left" style="padding-top: 5px;">BG Color</div>
+                    <div class="col-xs-3 barcode-panel-left">
+                        <input id='bgColor_pdf417' type="color" />
+                    </div>
+                    <div class="col-xs-3 barcode-panel-left" style="padding-top: 5px;">Fore Color</div>
+                    <div class="col-xs-3" style="padding-left: 2px;">
+                        <input id='foreColor_pdf417' type="color" />
+                    </div>
+                </div>
+            </div>
+        <div class="row sb-child-row">
+            <div class="col-xs-6 top barcode-panel-left">Error Correction Level</div>
+            <div class="col-xs-6 barcode-panel-left">
+                <div style="padding-bottom: 8px">
+                    <input type="text" id='errorCorrection_pdf417' />
+                </div>
+            </div>
+        </div>
+        <div class="row sb-child-row">
+            <div class="col-xs-6 top barcode-panel-left">Compaction Mode</div>
+            <div class="col-xs-6 barcode-panel-left">
+                <div style="padding-bottom: 8px">
+                    <input type="text" id='compactionMode_pdf417' />
+                </div>
+            </div>
+        </div>
+        <div class="row sb-child-row">
+            <div class="col-xs-6 top barcode-panel-left">Row Height Ratio</div>
+            <div class="col-xs-6 barcode-panel-left">
+                <div style="padding-bottom: 8px">
+                    <input type="text" id='rowHeightRatio_pdf417' />
+                </div>
+            </div>
+        </div>
+        <div class="row sb-child-row">
+            <div class="col-xs-6 top barcode-panel-left">
+                <button id="downloadBtn_pdf417">Download</button>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div id="action-description">
+    <p>
+        This sample demonstrates how to generate a PDF417 barcode for an inventory tag. The barcode encodes item details such as the SKU, category, batch number, serial number, storage location, quantity, received date, and availability status. Invalid values and row/column combinations display an error below the barcode. Valid settings show the generated symbol dimensions.
+    </p>
+</div>
+<div id="description">
+    <p>
+        Use the property panel to customize the barcode&rsquo;s encoded value, dimensions, colors, error-correction level, compaction mode, row-height ratio, and display text. You can also show or hide the display text and enable or disable compact rendering to observe how each configuration affects the PDF417 barcode.
+    </p>
+    <br>
+</div>

@@ -118,6 +118,7 @@ this.default = function() {
         } else {
             rteContainer.classList.add('e-rte-code-mirror-enabled');
             rteContainer.classList.remove('e-source-code-enabled');
+            rteContainer.classList.remove('e-count-enabled');
             var editorValue = editor.element.querySelector('.e-rte-srctextarea').value;
             if (!mirrorView) {
                 mirrorView = ej.base.createElement('div', { className: 'rte-code-mirror', id: id, styles: 'display: none;' });

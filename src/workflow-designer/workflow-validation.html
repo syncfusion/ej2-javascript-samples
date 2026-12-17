@@ -1,0 +1,30 @@
+<div class="col-lg-12 control-section">
+    <div class="wf-layout">
+        <div class="wf-designer">
+            <div id="workflow" style="border: 1px solid #e5e7eb;"></div>
+        </div>
+        <aside class="wf-panel" aria-label="Validation">
+            <div class="wf-section">
+                <span class="wf-label">Validation Actions</span>
+                <div class="wf-row wf-row-1">
+                    <button id="wf-load-broken">Load Workflow With Errors</button>
+                    <button id="wf-load-fixed">Load Corrected Workflow</button>
+                </div>
+            </div>
+            <div class="wf-section">
+                <span class="wf-label">Validation Results</span>
+                <p id="wf-validation-status" class="wf-status is-ok" role="status"></p>
+                <ul id="wf-validation-list" class="validation-list"></ul>
+            </div>
+        </aside>
+    </div>
+</div>
+
+<div id="action-description">
+    <p>This sample demonstrates how to validate a workflow in the JavaScript Workflow Designer. A large-order alert with configuration errors lists each problem next to the step it belongs to.</p>
+</div>
+
+<div id="description">
+    <p><code>validateWorkflow</code> checks a workflow without running it and returns <code>isValid</code> with a list of messages. Each message has a severity (<code>Error</code>, <code>Warning</code>, or <code>Info</code>), a code, a readable message, and the <code>stepId</code> and <code>propertyPath</code> it concerns. It reports problems such as missing settings, incomplete condition rules, invalid expressions, and unreachable steps. <strong>Execute</strong> performs the same validation first and does not start a workflow that contains errors.</p>
+    <p>The <strong>Validation Results</strong> panel lists the errors and warnings in the loaded workflow. Whenever a workflow property changes, the <code>workflowChanged</code> event calls the <code>validateWorkflow</code> method automatically and displays the validation details in the log. Select the affected step and correct the issue in the Properties panel. Click <strong>Load Corrected Workflow</strong> to compare the workflow with the corrected version, or <strong>Load Workflow With Errors</strong> to start over.</p>
+</div>

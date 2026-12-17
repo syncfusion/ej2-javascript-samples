@@ -237,7 +237,8 @@
             "form-validator",
             "ai-querybuilder",
             "ai-combo-box",
-            "ai-image-editor"
+            "ai-image-editor",
+            "emoji-picker"
         ],
         "sampleOrder": {
             "Forms": [
@@ -285,7 +286,8 @@
                 "In-place Editor",
                 "Rating",
                 "OTP Input",
-                "Speech To Text"
+                "Speech To Text",
+                "Emoji Picker"
             ],
             "Notifications": [
                 "Badge",

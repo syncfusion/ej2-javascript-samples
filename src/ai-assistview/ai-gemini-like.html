@@ -125,24 +125,15 @@
 </style>
 
 <div id="action-description">
-    <p> This sample demonstrates a Gemini-inspired AI AssistView that provides a focused conversational experience with attachment support, simulated AI responses, and a configurable AI model selector embedded within the chat footer.</p>
+    <p>This sample demonstrates a Gemini-like AI AssistView. Attach files, speak a prompt, or pick a model from the footer. The microphone is shown when the prompt is empty, and Send is shown when it has text.</p>
 </div>
 <div id="description">
-    <p>
-        The AI AssistView in this sample showcases how a branded, lightweight assistant interface can be
-        created using Syncfusion’s <code>AIAssistView</code> control while offering essential interaction
-        features and UI customization options:
-    </p>
+    <p>In this example, the sample demonstrates the following:</p>
     <ul>
-        <li>Minimal header-less chat layout for distraction-free conversations.</li>
-        <li>Custom banner template displaying branded assistant visuals and contextual messaging.</li>
-        <li>Simulated AI response handling using the <code>promptRequest</code> callback.</li>
-        <li>File attachment support with configurable save and remove endpoints.</li>
-        <li>Footer toolbar customization with attachment actions and a model selector.</li>
-        <li>Speech-to-text input for hands-free interaction.</li>
-        <li>Dropdown-based AI model switching (Fast, Thinking, Pro).</li>
+        <li><code>showHeader</code> is <code>false</code>. <code>promptPlaceholder</code> and <code>bannerTemplate</code> set the greeting. The footer starts centered and moves to the bottom on the first prompt.</li>
+        <li><code>enableAttachments</code> and <code>attachmentSettings</code> allow file upload and removal. <code>speechToTextSettings</code> enables the microphone.</li>
+        <li><code>promptChanged</code> swaps the microphone and Send button based on whether the prompt has text.</li>
+        <li>The <code>created</code> handler builds a Fast, Thinking, and Pro model menu, but does not append it. Image, callout, play, and write buttons are appended in the page.</li>
+        <li><code>footerToolbarSettings</code> places the footer toolbar at the bottom. <code>promptRequest</code> adds the answer with <code>addPromptResponse</code>, and <code>stopRespondingClick</code> aborts the request.</li>
     </ul>
-    <p>
-        This example serves as a foundation for integrating real LLM services and building branded conversational interfaces with modular UI controls.
-    </p>
 </div>

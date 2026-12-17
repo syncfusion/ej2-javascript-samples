@@ -88,13 +88,14 @@ this.default = function () {
                     'Formats', 'Alignment', '|',
                     'Table', 'Image', 'Link', '|',
                     'FontName', 'FontSize', '|',
-                    'NumberFormatList', 'BulletFormatList', '|',
+                    'NumberFormatList', 'BulletFormatList', 'Checklist', '|',
                     'Subscript', 'Superscript', '|',
                     'ClearFormat'
                 ],
                 type: 'Expanded',
                 position: 'Top'
-            }
+            },
+            extensions: [ej.richtexteditorui.basicExtension, ej.richtexteditorui.fontFamilyExtension, ej.richtexteditorui.fontSizeExtension, ej.richtexteditorui.alignmentExtension, ej.richtexteditorui.backgroundColorExtension, ej.richtexteditorui.clearFormatExtension, ej.richtexteditorui.fontColorExtension, ej.richtexteditorui.imageExtension, ej.richtexteditorui.subscriptExtension, ej.richtexteditorui.superscriptExtension, ej.richtexteditorui.tableExtension, ej.richtexteditorui.checklistExtension]
         });
 
         toolbarRTE.appendTo('#editor');

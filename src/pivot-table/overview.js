@@ -146,6 +146,8 @@ this.default = function () {
         allowConditionalFormatting: true,
         allowNumberFormatting: true,
         allowPdfExport: true,
+        allowHtmlExport: true,
+        allowImageExport: true,
         showToolbar: true,
         allowCalculatedField: true,
         enableVirtualization: true,

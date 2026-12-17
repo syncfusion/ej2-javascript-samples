@@ -2,6 +2,7 @@
     "name": "File Manager",
     "directory": "file-manager",
     "category": "Navigation",
+    "type": "update",
     "ftName": "file-manager",
     "samples": [
         {
@@ -15,6 +16,7 @@
             "url": "default",
             "name": "Default Functionalities",
             "category": "File Manager",
+            "type": "update",
             "api": { "FileManager": [ "ajaxSettings", "view" ] },
             "description": "FileManager for JavaScript(ES5) with full view of the File Manager like a windows explorer User Interface."
         },

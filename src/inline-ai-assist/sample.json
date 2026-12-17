@@ -3,7 +3,6 @@
     "directory": "inline-ai-assist",
     "category": "Interactive Chat",
     "ftName": "inline-ai-assist",
-    "type": "update",
     "samples": [
         {
             "url": "ai-overview",
@@ -21,7 +20,6 @@
             "url": "ai-speech-to-text",
             "name": "Speech To Text",
             "category": "Speech",
-            "type": "new",
             "api":{ "InlineAIAssist": ["promptRequest", "relateTo", "commandSettings", "responseSettings", "speechToTextSettings"] },
             "description": "Demonstrates the Inline AI Assist component with built-in speech-to-text support for voice input.",
             "sourceFiles": [

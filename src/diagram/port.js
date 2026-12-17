@@ -196,6 +196,7 @@ this.default = function () {
         createConnector('connector11', 'node7', 'port22', 'node1', 'port1')
     ];
     //Initialize diagram control
+    var diagramCreated = false;
     diagram = new ej.diagrams.Diagram({
         width: '100%', height: 580,
         nodes: nodes, connectors: connectors, selectionChange: selectionChange,
@@ -234,7 +235,13 @@ this.default = function () {
             connector.targetDecorator = { width: 5, height: 5, style: { fill: '#8cdcef', strokeColor: '#8cdcef' } };
         },
         created: function (args) {
+            diagramCreated = true;
             diagram.fitToPage();
+        },
+        load: function () {
+            if (diagramCreated) {
+                setTimeout(function () { diagram.fitToPage(); }, 100);
+            }
         }
     });
     diagram.appendTo('#diagram');

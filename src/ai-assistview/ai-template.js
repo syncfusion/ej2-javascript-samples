@@ -1,9 +1,17 @@
 this.default = function() {
 
     var abortController;
+    var bannerPrompts = [
+        'How do I prioritize tasks effectively?',
+        'How do I set daily goals in my work day?',
+        'Steps to publish a e-book with marketing strategy',
+        'What tools or apps can help me prioritize tasks?'
+    ];
     var templateAIAssistView = new ej.interactivechat.AIAssistView({
+        showConversationHistory: true,
         bannerTemplate: bannerContent,
-        enableStreaming: true,
+        conversationStorage: 'Memory',
+        showResponseAvatar: false,
         promptItemTemplate: promptItemContent,
         responseItemTemplate: responseItemContent,
         responseAnimationTemplate: responseAnimationContent,
@@ -23,8 +31,13 @@ this.default = function() {
     async function onPromptRequest(args) {
         abortController = new AbortController();
         var foundPrompt = window.defaultPromptResponseData.find((promptObj) => promptObj.prompt === args.prompt);
-        var response = await window.getAIResponse(args, abortController);
-        templateAIAssistView.addPromptResponse(response);
+        var result = foundPrompt && bannerPrompts.indexOf(args.prompt) !== -1
+            ? { response: foundPrompt.response }
+            : await window.getOpenAIModelAssistview(args, abortController);
+        if (!result) {
+            return;
+        }
+        templateAIAssistView.addPromptResponse(result.response);
         templateAIAssistView.promptSuggestions = foundPrompt?.suggestions || window.defaultSuggestions;
     }
 
@@ -54,7 +67,7 @@ this.default = function() {
                 </div>`;
     }
 
-      function responseAnimationContent(){
+    function responseAnimationContent() {
         return `<div class="assistview-loading-status">
                     <div class="assistview-grid-icon">
                         <span></span><span></span><span></span>

@@ -191,6 +191,7 @@ function segmentDecoratorShapeChange(args)
             targetID: 'node5', targetPortID: 'portOut'
         }
     ];
+    var diagramCreated = false;
     //Initializes diagram control
    var diagram = new ej.diagrams.Diagram({
         width: '100%', height: 680, nodes: nodes,
@@ -259,7 +260,13 @@ function segmentDecoratorShapeChange(args)
             return null;
         },
         created: function () {
+            diagramCreated = true;
             diagram.fitToPage();
+        },
+        load: function () {
+            if (diagramCreated) {
+                setTimeout(function () { diagram.fitToPage(); }, 100);
+            }
         },
     });
     diagram.appendTo('#diagram');

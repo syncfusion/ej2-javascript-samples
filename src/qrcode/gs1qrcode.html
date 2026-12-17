@@ -1,0 +1,161 @@
+<div class="col-lg-8 control-section" style="width:64%">
+    <style>
+        .barcode-sample-gs1qrcode-preview {
+            margin: 14px 17px;
+            min-width: 280px;
+            min-height: 280px;
+            display: grid;
+            place-items: center;
+            border: 2px solid lightgray;
+            padding: 24px
+        }
+        
+        .barcode-sample-gs1qrcode-preview .centercontrol {
+            margin: auto
+        }
+        
+        #propertypanel_gs1qrcode .sb-child-row {
+            margin-top: 8px
+        }
+        
+        #propertypanel_gs1qrcode .top {
+            margin-top: 10px
+        }
+        
+        #symbol-info-gs1qrcode {
+            margin: 12px 0 0;
+            min-height: 20px;
+            font-size: 13px;
+            font-weight: 600
+        }
+        
+        .barcode-sample-gs1qrcode-preview .centercontrol {
+            overflow: visible
+        }
+
+        .barcode-sample-gs1qrcode-preview .centercontrol svg {
+            overflow: visible
+        }
+
+        #invalid-message-gs1qrcode {
+            display: none;
+            margin: 12px 14px;
+            padding: 8px 10px;
+            color: #a4262c;
+            background: #fde7e9
+        }
+        
+        #invalid-message-gs1qrcode.visible {
+            display: block
+        }
+    </style>
+    <div class="content-wrapper" style="width: 100%; height: 615px;">
+        <div class="barcode-sample-gs1qrcode-preview">
+            <div class="centercontrol" id="barcode_gs1qrcode"></div>
+        </div>
+        <p id="symbol-info-gs1qrcode" class="symbol-info" role="status"></p>
+        <div id="invalid-message-gs1qrcode" role="alert"></div>
+    </div>
+</div>
+<div class="col-lg-4 property-section" style="padding-right:0;min-width:36%">
+    <div class="property-panel-header">Properties</div>
+    <div id="propertypanel_gs1qrcode" class="e-remove-selection">
+        <div class="property-section-content">
+            <div class="row sb-child-row">
+                <div class="col-xs-2 top barcode-panel-left">Value</div>
+                <div class="col-xs-10 barcode-panel-left">
+                    <input id="barcodeValue_gs1qrcode" type="text" class="form-control" />
+                </div>
+            </div>
+            <div class="row sb-child-row">
+                <div class="col-xs-2 top barcode-panel-left">Width</div>
+                <div class="col-xs-4 barcode-panel-left">
+                    <input id="width_gs1qrcode" />
+                </div>
+                <div class="col-xs-2 top barcode-panel-left">Height</div>
+                <div class="col-xs-4 barcode-panel-left">
+                    <input id="height_gs1qrcode" />
+                </div>
+            </div>
+            <div class="row sb-child-row">
+                <div class="col-xs-3 top barcode-panel-left">Display Text</div>
+                <div class="col-xs-9 barcode-panel-left">
+                    <input id="displayText_gs1qrcode" />
+                </div>
+            </div>
+            <div class="row sb-child-row">
+                <div class="col-xs-6 barcode-panel-left">
+                    <input type="checkbox" id="textVisibility_gs1qrcode" checked="checked" />
+                    <label for="textVisibility_gs1qrcode">Text Visibility</label>
+                </div>
+                <div class="col-xs-6 barcode-panel-left">
+                    <input type="checkbox" id="svgMode_gs1qrcode" checked="checked" />
+                    <label for="svgMode_gs1qrcode">SVG Mode</label>
+                </div>
+            </div>
+            <div class="row sb-child-row">
+                <div class="col-xs-3 barcode-panel-left">Background</div>
+                <div class="col-xs-3 barcode-panel-left">
+                    <input id="bgColor_gs1qrcode" type="color" />
+                </div>
+                <div class="col-xs-3 barcode-panel-left">Foreground</div>
+                <div class="col-xs-3 barcode-panel-left">
+                    <input id="foreColor_gs1qrcode" type="color" />
+                </div>
+            </div>
+            <div class="row sb-child-row">
+                <div class="col-xs-6 top barcode-panel-left">Error Correction Level</div>
+                <div class="col-xs-6 barcode-panel-left">
+                    <input id="errorCorrectionLevel_gs1qrcode" />
+                </div>
+            </div>
+            <div class="row sb-child-row">
+                <div class="col-xs-6 top barcode-panel-left">Version</div>
+                <div class="col-xs-6 barcode-panel-left">
+                    <input id="version_gs1qrcode" />
+                </div>
+            </div>
+            <div class="property-panel-header">Margin</div>
+            <div class="row sb-child-row">
+                <div class="col-xs-2 top barcode-panel-left">Left</div>
+                <div class="col-xs-4 barcode-panel-left">
+                    <input id="marginLeft_gs1qrcode" />
+                </div>
+                <div class="col-xs-2 top barcode-panel-left">Right</div>
+                <div class="col-xs-4 barcode-panel-left">
+                    <input id="marginRight_gs1qrcode" />
+                </div>
+            </div>
+            <div class="row sb-child-row">
+                <div class="col-xs-2 top barcode-panel-left">Top</div>
+                <div class="col-xs-4 barcode-panel-left">
+                    <input id="marginTop_gs1qrcode" />
+                </div>
+                <div class="col-xs-2 top barcode-panel-left">Bottom</div>
+                <div class="col-xs-4 barcode-panel-left">
+                    <input id="marginBottom_gs1qrcode" />
+                </div>
+            </div>
+            <div class="row sb-child-row">
+                <div class="col-xs-6 top barcode-panel-left">
+                    <button id="downloadBtn_gs1qrcode">Download PNG</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="action-description">
+    <p>This sample demonstrates how to generate a GS1 QR Code. It encodes GS1 application identifiers in a two-dimensional symbol that can carry product and traceability data for supply-chain use.</p>
+</div>
+<div id="description">
+    <p>Customize the barcode with the following options:</p>
+    <ul>
+        <li>GS1 data: Enter a GS1 element string in <code>value</code>.</li>
+        <li>Size: Adjust <code>width</code> and <code>height</code> to control the QR Code dimensions.</li>
+        <li>Error correction and version: Set <code>errorCorrectionLevel</code> and <code>version</code> to configure error recovery and symbol capacity.</li>
+        <li>Colors: Set <code>backgroundColor</code> and <code>foreColor</code> to customize the symbol.</li>
+        <li>Text display: Edit <code>displayText.text</code> and toggle <code>displayText.visibility</code>.</li>
+        <li>Spacing: Adjust the left, right, top, and bottom values in <code>margin</code>.</li>
+        <li>Export: Use Download PNG to save the generated QR Code as an image.</li>
+    </ul>
+</div>

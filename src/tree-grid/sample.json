@@ -356,7 +356,6 @@
          "url": "checkbox-column",
          "name": "Checkbox Column",
          "category": "Columns",
-         "type": "update",
          "api": {
             "TreeGrid": [
                "dataSource",
@@ -407,6 +406,7 @@
          "url": "dragdrop-between-treegrid",
          "name": "Drag and Drop",
          "category": "Rows",
+         "type": "update",
          "api": {
             "TreeGrid": [
                "dataSource",
@@ -547,7 +547,6 @@
          "url": "cell-edit",
          "name": "Cell Editing",
          "category": "Editing",
-         "type": "new",
          "api": {
             "TreeGrid": [
                "dataSource",
@@ -828,7 +827,7 @@
          }
       },
       {
-        "url": "dom-virtualization", "name": "DOM Virtualization",  "type": "new","description":"This demo showcases DOM virtualization in the Tree Grid by rendering only the rows needed for the current viewport while working with a large self-referential data source.", "category":"Scrolling","api":{"TreeGrid":["dataSource","enableDomVirtualization","domVirtualizationSettings","idMapping","parentIdMapping","height","rowHeight","columns"] }
+        "url": "dom-virtualization", "name": "DOM Virtualization", "description":"This demo showcases DOM virtualization in the Tree Grid by rendering only the rows needed for the current viewport while working with a large self-referential data source.", "category":"Scrolling","api":{"TreeGrid":["dataSource","enableDomVirtualization","domVirtualizationSettings","idMapping","parentIdMapping","height","rowHeight","columns"] }
       },
       {
          "url": "loadonchilddemand",

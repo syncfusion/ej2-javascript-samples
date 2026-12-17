@@ -15,21 +15,23 @@ this.default = function () {
                        '</div>'
     };
     var currentAnimationTemplate = loadingTypeTemplates[selectedLoadingType];
-     function bannerContent() {
+
+    function bannerContent() {
         return `<div class="banner-content">
                     <div class="e-icons e-assistview-icon">
                     </div><h3>AI Assistance</h3>
-                    <i>Explore different loading indicator types displayed while AI-generated responses are being processed.</i>
+                    <p>Explore different loading indicator types displayed while AI-generated responses are being processed.</p>
                 </div>`;
     }
 
     var loadingAIAssistView = new ej.interactivechat.AIAssistView({
+        showConversationHistory: true,
+        conversationStorage: 'Memory',
         bannerTemplate: bannerContent,
         toolbarSettings: {
             items: [{ iconCss: 'e-icons e-refresh', align: 'Right' }],
             itemClicked: toolbarItemClicked
         },
-        enableStreaming: true,
         promptSuggestions: window.defaultSuggestions,
         responseAnimationTemplate: currentAnimationTemplate,
         stopRespondingClick: stopAIResponse,
@@ -51,8 +53,11 @@ this.default = function () {
 
     async function onPromptRequest(args) {
         abortController = new AbortController();
-        var aiResponse = await window.getAIResponse(args, abortController);
-        loadingAIAssistView.addPromptResponse(aiResponse);
+        var result = await window.getOpenAIModelAssistview(args, abortController);
+        if (!result) {
+            return;
+        }
+        loadingAIAssistView.addPromptResponse(result.response);
         loadingAIAssistView.promptSuggestions = window.defaultSuggestions;
     }
 
